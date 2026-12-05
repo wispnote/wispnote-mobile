@@ -1,0 +1,65 @@
+import { TextStyle } from 'react-native';
+
+import { lightTheme } from './index';
+
+export type TTheme = typeof lightTheme;
+
+export type TThemeColorKey =
+  | 'textPrimary'
+  | 'textSecondary'
+  | 'textTertiary'
+  | 'textInverted'
+  | 'textLink'
+  | 'backgroundPrimary'
+  | 'backgroundSecondary'
+  | 'backgroundSecondaryActive'
+  | 'backgroundTertiary'
+  | 'backgroundElevated'
+  | 'backgroundElevatedHover'
+  | 'borderDivider'
+  | 'borderOutline'
+  | 'buttonPrimary'
+  | 'buttonPrimaryHover'
+  | 'buttonPrimaryOnTap'
+  | 'buttonGhost'
+  | 'statusPositivePrimary'
+  | 'statusPositiveGhost'
+  | 'statusWarningPrimary'
+  | 'statusWarningGhost'
+  | 'statusErrorPrimary'
+  | 'statusErrorGhost'
+  | 'sourceWeb'
+  | 'sourcePdf'
+  | 'sourceMail'
+  | 'sourceApp'
+  | 'sourceFile'
+  | 'shadowTint'
+  | 'transparent';
+
+export type TThemePrimitives = Record<TThemeColorKey, string>;
+
+export type TSpacing = {
+  none: number;
+  xxs: number;
+  xs: number;
+  s: number;
+  sm: number;
+  m: number;
+  ml: number;
+  l: number;
+  xl: number;
+  xxl: number;
+};
+
+export type TTextVariantKeys =
+  | 'titleSection'
+  | 'titleSubsection'
+  | 'textBodyBold'
+  | 'textBody'
+  | 'textBodySubBold'
+  | 'textBodySub'
+  | 'textBodySmallBold'
+  | 'textBodySmall'
+  | 'caption';
+
+export type TTextVariants = Record<TTextVariantKeys, TextStyle> & { defaults: TextStyle };

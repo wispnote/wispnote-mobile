@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "WispNote",
+    "slug": "wispnote-mobile",
+    "scheme": "wispnote",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "app.wispnote.mobile",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "app.wispnote.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#edede9",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-build-properties",
+      "react-native-localize",
+      "@react-native-google-signin/google-signin"
+    ]
+  }
+}

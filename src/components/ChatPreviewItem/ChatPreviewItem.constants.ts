@@ -1,0 +1,3 @@
+export const CHAT_PREVIEW_ICON_BOX_SIZE = 48;
+export const CHAT_PREVIEW_BORDER_RADIUS = 16;
+export const CHAT_PREVIEW_PRESSED_OPACITY = 0.7;

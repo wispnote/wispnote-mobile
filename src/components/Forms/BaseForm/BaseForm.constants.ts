@@ -1,0 +1,1 @@
+export const KEYBOARD_BOTTOM_OFFSET = 96;

@@ -1,0 +1,52 @@
+# Local planning docs (PRD, drafts): kept out of git on purpose
+.ai/docs/
+.ai/analysis/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Node
+node_modules/
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+*.log
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Expo / Metro
+.expo/
+dist/
+*.tsbuildinfo
+
+# Native build output
+ios/Pods/
+ios/build/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.keystore
+!debug.keystore
+
+# Expo generated
+expo-env.d.ts
+.metro-health-check*
+.kotlin/
+
+# Signing material
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Local agent rules and settings
+CLAUDE.local.md
+.claude/settings.local.json
