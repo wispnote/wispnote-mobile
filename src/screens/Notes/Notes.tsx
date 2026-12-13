@@ -1,20 +1,105 @@
 import React from 'react';
+import { ListRenderItemInfo } from '@shopify/flash-list';
+import { useBottomTabBarHeight } from 'react-native-bottom-tabs';
 
-import ListEmptyContent from 'components/ListEmptyContent';
-import ScrollView from 'components/ScrollView';
+import BottomSearchBar from 'components/core/BottomSearchBar';
+import FlashList, { ListItemCard } from 'components/FlashList';
+import { isFirstItem, isLastItem, isSection } from 'components/FlashList/FlashList.helpers';
+import { SparklesIcon } from 'components/Icons';
+import ListErrorContent from 'components/ListErrorContent';
+import NoteItem from 'components/NoteItem';
 
+import { IS_IOS } from 'constants/platform';
+import useSemanticSearchSetting from 'hooks/useSemanticSearchSetting';
 import useTabHeaderOptions from 'hooks/useTabHeaderOptions';
 
+import { END_REACHED_THRESHOLD } from './Notes.constants';
+import { useNotesList, useNotesSearch } from './Notes.hooks';
+import { TNotesListItem } from './Notes.types';
+import NotesListEmpty from './views/NotesListEmpty';
+import NotesListFooter from './views/NotesListFooter';
+import NotesSectionHeader from './views/NotesSectionHeader';
+
 function Notes() {
+  const tabBarHeight = useBottomTabBarHeight();
+  const { search, setSearchText, clearSearch } = useNotesSearch();
+  const {
+    isSemanticSearchAvailable,
+    isSemanticSearchEnabled,
+    isUpdating,
+    handleSemanticSearchChange,
+  } = useSemanticSearchSetting();
+  const { listItems, isLoading, isError, refetch, moreLoading, handleEndReached } = useNotesList({
+    search,
+    isSemantic: isSemanticSearchAvailable && isSemanticSearchEnabled,
+  });
+
   useTabHeaderOptions();
 
+  function handleSemanticSearchToggle() {
+    handleSemanticSearchChange(!isSemanticSearchEnabled);
+  }
+
+  function getItemKey(item: TNotesListItem) {
+    return isSection(item) ? item.labelId : item.note.id;
+  }
+
+  function renderItem({ item, index }: ListRenderItemInfo<TNotesListItem>) {
+    if (isSection(item)) {
+      return <NotesSectionHeader labelId={item.labelId} count={item.count} isFirst={index === 0} />;
+    }
+
+    return (
+      <ListItemCard
+        isFirstItem={isFirstItem(listItems, index)}
+        isLastItem={isLastItem(listItems, index)}>
+        <NoteItem note={item.note} source={item.source} />
+      </ListItemCard>
+    );
+  }
+
+  if (isError && !search) {
+    return (
+      <ListErrorContent buttonProps={{ labelId: 'button.tryAgain', onPress: () => refetch() }} />
+    );
+  }
+
   return (
-    <ScrollView>
-      <ListEmptyContent
-        titleId="screens.notes.empty.title"
-        descriptionId="screens.notes.empty.description"
+    <>
+      <FlashList
+        data={listItems}
+        keyExtractor={getItemKey}
+        renderItem={renderItem}
+        ItemSeparatorComponent={null}
+        ListEmptyComponent={
+          <NotesListEmpty isLoading={isLoading} isError={isError} isSearching={!!search} />
+        }
+        ListFooterComponent={<NotesListFooter moreLoading={moreLoading} />}
+        onEndReached={handleEndReached}
+        onEndReachedThreshold={END_REACHED_THRESHOLD}
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
+        testID="notesList"
       />
-    </ScrollView>
+      <BottomSearchBar
+        placeholderId="placeholder.searchNotes"
+        onSearch={setSearchText}
+        onClear={clearSearch}
+        bottomOffset={IS_IOS ? tabBarHeight : 0}
+        keyboardOffset={tabBarHeight}
+        leftButton={
+          isSemanticSearchAvailable
+            ? {
+                icon: SparklesIcon,
+                onPress: handleSemanticSearchToggle,
+                isActive: isSemanticSearchEnabled,
+                disabled: isUpdating,
+                accessibilityLabelId: 'screens.settings.semanticSearch.title',
+              }
+            : undefined
+        }
+      />
+    </>
   );
 }
 

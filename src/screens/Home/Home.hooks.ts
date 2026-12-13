@@ -5,11 +5,12 @@ import { useNoteGroups } from 'api/noteGroups';
 import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
 import { useNotes } from 'api/notes';
 import { useSources } from 'api/sources';
+import { NOTE_SOURCES_SIZE } from 'constants/notes';
 import { useChatContext } from 'context/ChatProvider';
 import getNotesWithSources from 'helpers/getNotesWithSources';
 import useHeaderButtons from 'hooks/useHeaderButtons';
 
-import { LATEST_NOTE_SOURCES_SIZE, LATEST_NOTES_SIZE } from './Home.constants';
+import { LATEST_NOTES_SIZE } from './Home.constants';
 
 export function useHomeNavigation() {
   const navigation = useNavigation();
@@ -48,7 +49,7 @@ export function useHomeHeader() {
 export function useHomeData() {
   const { data: noteGroups } = useNoteGroups();
   const { data: notes } = useNotes({ options: { size: LATEST_NOTES_SIZE } });
-  const { data: sources } = useSources({ options: { size: LATEST_NOTE_SOURCES_SIZE } });
+  const { data: sources } = useSources({ options: { size: NOTE_SOURCES_SIZE } });
 
   return {
     noteGroups,

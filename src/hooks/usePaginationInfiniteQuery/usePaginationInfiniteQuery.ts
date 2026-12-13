@@ -19,6 +19,7 @@ function usePaginationInfiniteQuery<T>(
   return {
     ...result,
     data: allRows,
+    totalElements: result?.data?.pages?.[0]?.result?.totalElements,
   };
 }
 

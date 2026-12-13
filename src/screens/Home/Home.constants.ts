@@ -1,5 +1,4 @@
 export const LATEST_NOTES_SIZE = 6;
-export const LATEST_NOTE_SOURCES_SIZE = 50;
 
 export const SECTION_TITLE_ICON_SIZE = 20;
 export const SECTION_TITLE_PRESSED_OPACITY = 0.7;

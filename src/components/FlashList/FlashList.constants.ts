@@ -10,3 +10,5 @@ export const FLASH_LIST_DEFAULT_INSET_BEHAVIOR: ScrollViewProps['contentInsetAdj
 export const FLASH_LIST_SCROLL_EVENT_THROTTLE = 16;
 
 export const FLASH_LIST_ITEM_GAP = 12;
+
+export const FLASH_LIST_SECTION_KEY = 'flash-list-section';
