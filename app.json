@@ -24,7 +24,8 @@
     "plugins": [
       "expo-build-properties",
       "react-native-localize",
-      "@react-native-google-signin/google-signin"
+      "@react-native-google-signin/google-signin",
+      "react-native-bottom-tabs"
     ]
   }
 }

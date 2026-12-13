@@ -1,25 +1,20 @@
 import React, { memo } from 'react';
 import { Pressable } from 'react-native';
 
-import Box from 'components/core/Box';
-
-import {
-  ICON_BUTTON_DISABLED_OPACITY,
-  ICON_BUTTON_HIT_SLOP,
-  ICON_BUTTON_SIZE_MAP,
-  ICON_BUTTON_VARIANT_MAP,
-} from './IconButton.constants';
+import { ICON_BUTTON_HIT_SLOP } from './IconButton.constants';
+import { getIconButtonContentColor, getIconButtonSize } from './IconButton.helpers';
 import { TIconButtonProps } from './IconButton.types';
+import IconButtonContainer from './views/IconButtonContainer';
 
 function IconButton({
   icon: Icon,
   variant = 'ghost',
   size = 'medium',
   disabled,
+  glassTintColor,
   ...rest
 }: TIconButtonProps) {
-  const buttonSize = ICON_BUTTON_SIZE_MAP[size];
-  const buttonStyle = ICON_BUTTON_VARIANT_MAP[variant];
+  const buttonSize = getIconButtonSize(size);
 
   return (
     <Pressable
@@ -28,20 +23,18 @@ function IconButton({
       disabled={disabled}
       {...rest}>
       {({ pressed }) => (
-        <Box
-          width={buttonSize.size}
-          height={buttonSize.size}
-          borderRadius={buttonSize.size / 2}
-          alignItems="center"
-          justifyContent="center"
-          backgroundColor={pressed ? buttonStyle.backgroundOnTap : buttonStyle.background}
-          opacity={disabled ? ICON_BUTTON_DISABLED_OPACITY : 1}>
+        <IconButtonContainer
+          variant={variant}
+          size={buttonSize}
+          pressed={pressed}
+          disabled={disabled}
+          glassTintColor={glassTintColor}>
           <Icon
             width={buttonSize.iconSize}
             height={buttonSize.iconSize}
-            iconColor={buttonStyle.icon}
+            iconColor={getIconButtonContentColor({ variant, glassTintColor })}
           />
-        </Box>
+        </IconButtonContainer>
       )}
     </Pressable>
   );

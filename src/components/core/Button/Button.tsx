@@ -2,12 +2,11 @@ import React, { memo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
 import ActivityIndicator from 'components/core/ActivityIndicator';
-import Box from 'components/core/Box';
 import Text from 'components/core/Text';
 
-import { BUTTON_DISABLED_OPACITY } from './Button.constants';
-import { getButtonSize, getButtonStyle } from './Button.helpers';
+import { getButtonSize, getButtonTextColor } from './Button.helpers';
 import { TButtonProps } from './Button.types';
+import ButtonContainer from './views/ButtonContainer';
 
 function Button({
   labelId,
@@ -18,6 +17,7 @@ function Button({
   loading = false,
   disabled,
   block = true,
+  glassTintColor,
   ...rest
 }: TButtonProps) {
   const buttonSize = getButtonSize(size);
@@ -29,35 +29,38 @@ function Button({
       disabled={disabled || loading}
       {...rest}>
       {({ pressed }) => {
-        const buttonStyle = getButtonStyle({ variant, pressed, disabled, loading });
+        const textColor = getButtonTextColor({
+          variant,
+          pressed,
+          disabled,
+          loading,
+          glassTintColor,
+        });
 
         return (
-          <Box
-            flexDirection="row"
-            alignItems="center"
-            justifyContent="center"
-            gap="s"
-            minHeight={buttonSize.minHeight}
-            px={buttonSize.paddingHorizontal}
-            borderRadius={buttonSize.borderRadius}
-            backgroundColor={buttonStyle.background}
-            opacity={disabled ? BUTTON_DISABLED_OPACITY : 1}>
-            {loading && <ActivityIndicator color={buttonStyle.text} />}
+          <ButtonContainer
+            variant={variant}
+            buttonSize={buttonSize}
+            pressed={pressed}
+            disabled={disabled}
+            loading={loading}
+            glassTintColor={glassTintColor}>
+            {loading && <ActivityIndicator color={textColor} />}
             {!loading && LeftIcon && (
               <LeftIcon
                 width={buttonSize.iconSize}
                 height={buttonSize.iconSize}
-                iconColor={buttonStyle.text}
+                iconColor={textColor}
               />
             )}
             <Text
               textId={labelId}
               values={labelValues}
               variant={buttonSize.textVariant}
-              color={buttonStyle.text}
+              color={textColor}
               numberOfLines={1}
             />
-          </Box>
+          </ButtonContainer>
         );
       }}
     </Pressable>

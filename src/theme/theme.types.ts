@@ -34,6 +34,13 @@ export type TThemeColorKey =
   | 'sourceApp'
   | 'sourceFile'
   | 'shadowTint'
+  | 'accent'
+  | 'headerHomeStart'
+  | 'headerHomeEnd'
+  | 'headerProfileStart'
+  | 'glassFallbackFill'
+  | 'glassFallbackShadow'
+  | 'buttonGlassForeground'
   | 'transparent';
 
 export type TThemePrimitives = Record<TThemeColorKey, string>;

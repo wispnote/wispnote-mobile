@@ -31,4 +31,12 @@ export function getStatusBarStyleByTheme(theme?: Theme) {
   return theme === Theme.DARK ? 'light' : 'dark';
 }
 
+export function getBlurViewTintByTheme(theme?: Theme) {
+  return theme === Theme.DARK ? 'dark' : 'light';
+}
+
+export function getHeaderBlurStyleByTheme(theme?: Theme) {
+  return theme === Theme.DARK ? 'systemUltraThinMaterialDark' : 'systemUltraThinMaterialLight';
+}
+
 export default Theme;

@@ -48,5 +48,8 @@ const styles = StyleSheet.create({
 - Colours: the keys of `TThemeColorKey` in `src/theme/theme.types.ts`. They are the desktop Linen
   palette, light and dark. Add a colour by adding the key to the type and to **both** primitives
   files.
+- Glass surfaces (header buttons, the header avatar) are `GlassView` from `components/core/GlassView`:
+  native liquid glass on iOS 26, a translucent `glassFallbackFill` view elsewhere. It takes `Box`
+  props. Do not build a translucent surface out of a `Box` with an rgba colour.
 
 No inline `style={{…}}` objects with colours or spacing numbers.

@@ -12,6 +12,7 @@
 3. **Register** it in `src/screens/AppNavigation.tsx`: import from `screens/[Module]/[ScreenName]`
    and add a `<RootStack.Screen>` in that module's group. The title is a translation:
    `options={{ title: t('screens.notes.title') }}`.
+   A tab's first screen is registered in its tab stack instead (see Tabs).
 
 ## The component
 
@@ -55,6 +56,19 @@ its child.
 `ListErrorContent`. Build each the first time a screen needs it, rather than using the
 raw library component in a screen.
 
+## Header
+
+Every stack takes `DEFAULT_STACK_NAVIGATION_OPTIONS` from `theme/navigation`: a transparent header
+with a centred title and no native back button. Content starts under the header.
+
+- `ScrollView` and `BaseForm` handle that themselves: iOS insets the content, Android gets the
+  header height as top padding, and the header blurs once content scrolls under it
+  (`hooks/useScrollBlurHeader`).
+- A screen whose root is neither (Chat, with its own list and input) registers with
+  `headerTransparent: false` and a `headerStyle` background instead.
+- The back button is a header button like any other; the groups in `AppNavigation.tsx` set it for
+  all their screens. A screen that must not have one clears the side: `options={renderLeftButtons([])}`.
+
 ## Header buttons
 
 Screens never set `headerLeft` / `headerRight` directly; everything goes through
@@ -70,19 +84,53 @@ useLayoutEffect(() => {
 }, []);
 ```
 
-A spec has an `icon` **or** a `labelId`, never both; `{ type: 'custom', element }` wraps anything
-else; `[]` clears a side.
+- A spec has an `icon` **or** a `labelId`, never both; `{ type: 'custom', element }` wraps anything
+  else; `[]` clears a side.
+- `icon` is a key of `HEADER_ICONS` in `hooks/useHeaderButtons/useHeaderButtons.constants.ts`. Adding
+  one takes three things: the SVG component in `components/Icons`, a PNG in three densities
+  (24, 48, 72 px, black on transparent) under `assets/headerIcons` exported from
+  `constants/images`, and the registry entry with its `labelId` (what a screen reader says) and
+  `testID`. Only `backIcon` exists so far.
+- On iOS 26 (`LIQUID_GLASS.SUPPORTED` from `constants/liquidGlass`) the specs become native
+  liquid-glass header items, which is why an icon needs a PNG. Everywhere else
+  `views/HeaderFallbackButtons` draws them: `IconButton variant="glass"` for an icon, `Button
+  variant="glass"` for a label, and one shared `IconButtonGroup` capsule when a side holds several
+  icons.
+- `tintColor` on a spec is a key of `GLASS_TINT_CONTENT_COLOR` in `constants/glass`.
 
-This repo has a first, smaller version of the hook (`hooks/useHeaderButtons`): a button spec is
-`{ type: 'button', icon: <Icon component>, onPress, accessibilityLabel }`, rendered through
-`components/Navigation/NavigationHeaderButtons` as classic `headerLeft` / `headerRight`. It has no
-`labelId` buttons, no `HEADER_ICONS` registry and no native iOS 26 items yet. `Chat.hooks.tsx` is
-the example.
+## Tabs
+
+`components/BottomTabBarNavigator` is the native tab bar (`react-native-bottom-tabs`): Home · Notes ·
+Sources · Groups. It is the `Dashboard` screen of the root stack.
+
+- Each tab is a stack with **one** screen, in `BottomTabBarNavigator/views/[Name]Stack.tsx`, where
+  that screen gets its translated title. Everything opened from a tab is registered in
+  `AppNavigation.tsx` on the root stack, so it covers the tab bar.
+- A tab's first screen calls `useTabHeaderOptions()` (`hooks/useTabHeaderOptions`), which puts the
+  profile avatar on the left; pressing it opens Settings.
+- Tab icons are PNGs in three densities under `assets/tabBarIcons`, listed in `TAB_BAR_ICONS`; the
+  tab bar tints them. A new tab adds its route to `TBottomTabParams`, an icon, a `label.…` key and a
+  `Tab.Screen`.
+
+## Screen gradients
+
+The soft glow at the top of a screen comes from `SCREEN_GRADIENTS` in
+`screens/AppNavigation.constants.ts`, keyed by screen name:
+
+```ts
+Home: { variant: 'home', size: 'half' },
+```
+
+`NavigationScreenGradientLayout` is the `screenLayout` of every stack and draws
+`DashboardBackgroundGradient` behind a listed screen. A screen never renders the gradient itself.
+A `screenGradient` route param, when a screen has one, wins over the table.
+The gradient only shows through a transparent screen: `ScrollView` is transparent by default, so do
+not give a listed screen an opaque root. A new colour is a new variant in
+`DashboardBackgroundGradient.constants.ts`.
 
 ## Navigation
 
-- React Navigation 7, native stack. Tabs, when added, are native (`react-native-bottom-tabs`):
-  Notes · Groups · Settings.
+- React Navigation 7: a native root stack, with the native tab bar as its first screen.
 - Navigate with the typed `navigation` prop, or `useNavigation()` inside hooks and views.
 - Outside React (interceptors, helpers), use the exported `navigationRef` from
   `screens/AppNavigation`.
@@ -95,6 +143,7 @@ the example.
 - [ ] Folder under the right module, with `index.ts`
 - [ ] Params in `[Module]Navigation.types.ts`
 - [ ] Registered in `AppNavigation.tsx` with a translated title
+- [ ] No opaque root on a screen listed in `SCREEN_GRADIENTS`
 - [ ] `TNavigationProps<'ScreenName'>`
 - [ ] Wrapped in `ScrollView`, a form, or `FlashList`
 - [ ] Loading, empty and error states handled, as views
