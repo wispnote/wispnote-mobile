@@ -8,7 +8,7 @@ import ListEmptyContent from 'components/ListEmptyContent';
 
 import { useChatContext } from 'context/ChatProvider';
 
-import { useChatComposer } from './Chat.hooks';
+import { useChatComposer, useChatHeader } from './Chat.hooks';
 import ChatInput from './views/ChatInput';
 import ChatMessageList from './views/ChatMessageList';
 
@@ -17,19 +17,22 @@ function Chat() {
   const { chatState } = useChatContext();
   const { sharedDraft, handleSharedDraftApplied, handleSend, retryMessage } = useChatComposer();
 
+  useChatHeader({ messages: chatState.messages });
+
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior="padding"
-      keyboardVerticalOffset={headerHeight}>
-      <Box flex={1} backgroundColor="backgroundSecondary">
+    <KeyboardAvoidingView style={styles.container} behavior="padding">
+      <Box flex={1}>
         {chatState.isLoaded && chatState.messages.length === 0 ? (
           <ListEmptyContent
             titleId="screens.chat.empty.title"
             descriptionId="screens.chat.empty.description"
           />
         ) : (
-          <ChatMessageList messages={chatState.messages} onRetry={retryMessage} />
+          <ChatMessageList
+            messages={chatState.messages}
+            topInset={headerHeight}
+            onRetry={retryMessage}
+          />
         )}
       </Box>
       <ChatInput

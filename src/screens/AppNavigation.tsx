@@ -80,11 +80,7 @@ function AppNavigation() {
         <RootStack.Screen
           name="Chat"
           component={Chat}
-          options={{
-            title: t('screens.chat.title'),
-            headerTransparent: false,
-            headerStyle: { backgroundColor: colors.backgroundPrimary },
-          }}
+          options={{ title: t('screens.chat.title') }}
         />
         <RootStack.Screen
           name="GroupCreate"

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import Box from 'components/core/Box';
 
 import { isChatMessageFailed } from 'enums/ChatMessageStatus';
+import { splitTextAndUrl } from 'helpers/chatNote';
 
 import {
   MESSAGE_BORDER_RADIUS,
@@ -12,10 +13,12 @@ import {
 } from '../Chat.constants';
 import { TChatMessageProps } from '../Chat.types';
 import ChatMessageFooter from './ChatMessageFooter';
+import ChatMessageLink from './ChatMessageLink';
 import ChatMessageText from './ChatMessageText';
 
 function ChatMessage({ message, onRetry }: TChatMessageProps) {
   const isFailed = isChatMessageFailed(message.status);
+  const { url, text } = splitTextAndUrl(message.text);
 
   function handlePress() {
     onRetry?.(message);
@@ -28,12 +31,18 @@ function ChatMessage({ message, onRetry }: TChatMessageProps) {
       onPress={handlePress}
       testID="chatMessage">
       <Box
-        px="sm"
-        py="s"
-        backgroundColor={isFailed ? 'statusErrorGhost' : 'backgroundElevated'}
+        p="xs"
+        pb="s"
+        gap="xs"
+        backgroundColor={isFailed ? 'statusErrorGhost' : 'chatBubble'}
         borderRadius={MESSAGE_BORDER_RADIUS}
         borderBottomRightRadius={MESSAGE_TAIL_BORDER_RADIUS}>
-        <ChatMessageText text={message.text} />
+        {url && <ChatMessageLink url={url} />}
+        {!!text && (
+          <Box px="s" pt="xs">
+            <ChatMessageText text={text} />
+          </Box>
+        )}
         <ChatMessageFooter status={message.status} createdAt={message.createdAt} />
       </Box>
     </Pressable>

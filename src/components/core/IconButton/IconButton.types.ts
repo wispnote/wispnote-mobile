@@ -5,7 +5,7 @@ import { TGlassTintColor } from 'constants/glass';
 import { TThemeColorKey } from 'theme/theme.types';
 import { TIconProps } from 'types/icon';
 
-export type TIconButtonVariants = 'primary' | 'ghost' | 'glass';
+export type TIconButtonVariants = 'primary' | 'accent' | 'ghost' | 'glass';
 export type TIconButtonSolidVariants = Exclude<TIconButtonVariants, 'glass'>;
 export type TIconButtonSize = 'small' | 'medium';
 

@@ -37,10 +37,10 @@
   "label.or": "or",
   "button.continueWithGoogle": "Continue with Google",
   "errors.googleSignIn.failed": "Google sign-in could not be completed. Please try again.",
-  "screens.chat.title": "Note to self",
+  "screens.chat.title": "Quick note",
   "screens.chat.empty.title": "Nothing here yet",
   "screens.chat.empty.description": "Type a thought or share a link here. Every message is saved as a note.",
-  "placeholder.chatMessage": "Write a note…",
+  "placeholder.chatMessage": "Write a note",
   "button.send": "Send",
   "label.chatMessage.sending": "Saving…",
   "label.chatMessage.failed": "Not saved. Tap to retry",
@@ -121,5 +121,8 @@
   "screens.sourceDetail.notes.empty": "No notes from this source yet.",
   "label.linkCopied": "Link copied",
   "screens.groupCreate.created": "Group created",
-  "screens.groupDetail.deleted": "Group deleted"
+  "screens.groupDetail.deleted": "Group deleted",
+  "screens.chat.status": "{{count}} note today · only from this phone",
+  "screens.chat.status_other": "{{count}} notes today · only from this phone",
+  "screens.chat.addingNoteTo": "Adding a note to"
 }

@@ -9,5 +9,6 @@ export const SCREEN_GRADIENTS: Partial<
   Notes: { variant: 'home', size: 'half' },
   Sources: { variant: 'home', size: 'half' },
   Groups: { variant: 'home', size: 'half' },
+  Chat: { variant: 'home', size: 'half' },
   Settings: { variant: 'profile' },
 };
