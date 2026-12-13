@@ -38,7 +38,7 @@ expired session does the same through `onSessionExpired` from `configs/requestCo
 holding anything tied to the signed-in member exposes a `clear()` dispatch that resets to
 `INITIAL_STATE`, and `hooks/useSignOut` calls it before `authDispatch.signOut()`. Screens sign out
 through `useSignOut`, never through `authDispatch` directly. `ChatProvider` is the example. Device-level
-state (theme) is exempt.
+state (theme and palette, stored under `STORAGE_KEYS.APPEARANCE`) is exempt.
 
 ## Local storage
 

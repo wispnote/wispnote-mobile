@@ -45,9 +45,11 @@ const styles = StyleSheet.create({
 - Spacing: `none 0`, `xxs 2`, `xs 4`, `s 8`, `sm 12`, `m 16`, `ml 20`, `l 24`, `xl 32`, `xxl 40`.
 - Text variants: `titleSection`, `titleSubsection`, `textBodyBold`, `textBody`, `textBodySubBold`,
   `textBodySub`, `textBodySmallBold`, `textBodySmall`, `caption`.
-- Colours: the keys of `TThemeColorKey` in `src/theme/theme.types.ts`. They are the desktop Linen
-  palette, light and dark. Add a colour by adding the key to the type and to **both** primitives
-  files.
+- Colours: the keys of `TThemeColorKey` in `src/theme/theme.types.ts`. There are three palettes
+  (Graphite, Linen, Ink & Alabaster), each light and dark, in `src/theme/palettes/`, mirroring the
+  desktop's palettes. Add a colour by adding the key to the type and to the light **and** dark
+  section of **every** palette file. The user picks palette and theme in Settings; `ThemeProvider`
+  keeps the choice on the device.
 - Glass surfaces (header buttons, the header avatar) are `GlassView` from `components/core/GlassView`:
   native liquid glass on iOS 26, a translucent `glassFallbackFill` view elsewhere. It takes `Box`
   props. Do not build a translucent surface out of a `Box` with an rgba colour.

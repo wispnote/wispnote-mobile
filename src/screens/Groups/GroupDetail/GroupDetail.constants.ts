@@ -1,5 +1,2 @@
 export const GROUP_NOTES_SIZE = 5;
 export const GROUP_NOTE_SOURCES_SIZE = 50;
-
-export const DELETE_BUTTON_MIN_HEIGHT = 52;
-export const DELETE_BUTTON_PRESSED_OPACITY = 0.7;
