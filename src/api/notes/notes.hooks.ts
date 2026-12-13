@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { keepPreviousData, useMutation } from '@tanstack/react-query';
 import queryString from 'query-string';
 
 import mutateAsyncPromise from 'helpers/mutateAsyncPromise';
@@ -24,16 +24,26 @@ export function useCreateNote() {
 export function useNotes({ queryParams, options }: TQueryHookParams<TNotesListOptions>) {
   const filterParams = queryString.stringify(options);
 
-  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    usePaginationInfiniteQuery<TNote>({
-      queryKey: filterParams ? noteKeys.filters(filterParams) : noteKeys.list(),
-      queryFn: ({ pageParam }) => requestNotes({ pageParam: pageParam as number, ...options }),
-      initialPageParam: 0,
-      ...queryParams,
-    });
+  const {
+    data,
+    totalElements,
+    isLoading,
+    isError,
+    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = usePaginationInfiniteQuery<TNote>({
+    queryKey: filterParams ? noteKeys.filters(filterParams) : noteKeys.list(),
+    queryFn: ({ pageParam }) => requestNotes({ pageParam: pageParam as number, ...options }),
+    initialPageParam: 0,
+    placeholderData: keepPreviousData,
+    ...queryParams,
+  });
 
   return {
     data,
+    totalElements,
     isLoading,
     isError,
     refetch,

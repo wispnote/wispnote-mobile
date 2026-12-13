@@ -6,10 +6,10 @@ import ScrollView from 'components/ScrollView';
 
 import { useMember } from 'api/auth';
 import { useThemeContext } from 'context/ThemeProvider';
+import useSemanticSearchSetting from 'hooks/useSemanticSearchSetting';
 import useSignOut from 'hooks/useSignOut';
 import spacing from 'theme/spacing';
 
-import useSemanticSearchSetting from './Settings.hooks';
 import SettingsAccount from './views/SettingsAccount';
 import SettingsPalettes from './views/SettingsPalettes';
 import SettingsSearch from './views/SettingsSearch';

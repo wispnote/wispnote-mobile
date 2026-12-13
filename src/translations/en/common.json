@@ -94,5 +94,13 @@
   "label.palette.linen": "Linen",
   "label.palette.ink": "Ink & Alabaster",
   "screens.settings.semanticSearch.title": "Search by meaning",
-  "screens.settings.semanticSearch.description": "Find notes by what they are about, not only by their words"
+  "screens.settings.semanticSearch.description": "Find notes by what they are about, not only by their words",
+  "label.today": "Today",
+  "label.yesterday": "Yesterday",
+  "label.earlier": "Earlier",
+  "label.clear": "Clear",
+  "placeholder.searchNotes": "Search notes",
+  "screens.notes.section.closestInMeaning": "Closest in meaning",
+  "screens.notes.searchEmpty.title": "No notes found",
+  "screens.notes.searchEmpty.description": "Try other words."
 }

@@ -56,6 +56,13 @@ All three exist, as does `ListErrorContent` for the error state. `FlashList` tak
 props as `ScrollView` and puts a 12 px gap between items. A list with nothing in it returns an
 empty view (`ScrollView` + `ListEmptyContent`) before the list; `screens/Groups` is the example.
 
+A list in sections (`screens/Notes`) is one flat array: a section header is an item with
+`flashListType: FLASH_LIST_SECTION_KEY` (`types/list.ts`), told apart with `isSection`, and each row
+is wrapped in `ListItemCard` with `isFirstItem` / `isLastItem` from `FlashList.helpers`, so a
+section's rows read as one card. Such a list passes `ItemSeparatorComponent={null}`. A list with
+search puts `core/BottomSearchBar` after the list and adds `BOTTOM_SEARCH_BAR_LIST_OFFSET` of space
+in the list footer.
+
 ## Header
 
 Every stack takes `DEFAULT_STACK_NAVIGATION_OPTIONS` from `theme/navigation`: a transparent header

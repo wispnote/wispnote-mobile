@@ -6,9 +6,10 @@ import noteGroupKeys from 'api/noteGroups/noteGroups.queries';
 import { useNotes } from 'api/notes';
 import { useSources } from 'api/sources';
 import { popconfirmRef } from 'App';
+import { NOTE_SOURCES_SIZE } from 'constants/notes';
 import getNotesWithSources from 'helpers/getNotesWithSources';
 
-import { GROUP_NOTE_SOURCES_SIZE, GROUP_NOTES_SIZE } from './GroupDetail.constants';
+import { GROUP_NOTES_SIZE } from './GroupDetail.constants';
 import { TUseGroupDetailParams } from './GroupDetail.types';
 
 export function useGroupDetail({ noteGroupId }: TUseGroupDetailParams) {
@@ -19,7 +20,7 @@ export function useGroupDetail({ noteGroupId }: TUseGroupDetailParams) {
     refetch,
   } = useNoteGroupDetail({ options: { noteGroupId } });
   const { data: notes } = useNotes({ options: { noteGroupId, size: GROUP_NOTES_SIZE } });
-  const { data: sources } = useSources({ options: { size: GROUP_NOTE_SOURCES_SIZE } });
+  const { data: sources } = useSources({ options: { size: NOTE_SOURCES_SIZE } });
 
   return {
     noteGroup,

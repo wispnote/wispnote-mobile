@@ -11,5 +11,7 @@ export { default as Mail01Icon } from './views/Mail01Icon';
 export { default as Monitor01Icon } from './views/Monitor01Icon';
 export { default as PlusIcon } from './views/PlusIcon';
 export { default as SearchMdIcon } from './views/SearchMdIcon';
+export { default as SparklesIcon } from './views/SparklesIcon';
 export { default as User01Icon } from './views/User01Icon';
 export { default as WispLogoIcon } from './views/WispLogoIcon';
+export { default as XCloseIcon } from './views/XCloseIcon';
