@@ -1,16 +1,19 @@
 # Modals
 
-Three kinds. Pick the first that fits. None are built yet; build each with the first feature
-that needs it.
+Pick the first that fits. `PopconfirmModal` is built; `AlertModal`, custom modals and `Toaster` are
+not, so build each with the first feature that needs it.
 
 | Need | Use | How |
 | --- | --- | --- |
 | Tell the user something (success, error) | **AlertModal** | `alertModal.success / error / natural({ titleId, descriptionId, icon, buttons, onDismiss })` from `helpers/alertModal` |
-| Ask the user to confirm | **PopconfirmModal** | `popconfirmRef.current?.show({ type, titleId, confirmButtonId, onConfirm, showCancel, cancelButtonId })` |
+| Ask the user to confirm | **PopconfirmModal** | `popconfirmRef.current?.show({ type, titleId, descriptionId, confirmButtonId, onConfirm, showCancel, cancelButtonId })`, with `popconfirmRef` imported from `App`. `type: 'danger'` gives the confirm button the error look. `GroupDetail.hooks.ts` is the example |
 | Custom content, a form, a picker | **Custom modal** | A component in `src/modals/[Name]Modal/` |
 | A brief, non-blocking notice | **Toaster** | `toaster.success / error / warning / natural(…)` from `helpers/toaster` |
 
 ## How the global ones work
+
+Sheets are `@gorhom/bottom-sheet`: `core/BottomSheetModalBase` wraps `BottomSheetModal`, and
+`core/DetachModal` is the floating card every modal uses. `BottomSheetModalProvider` sits in `App.tsx`.
 
 `AlertModal`, `PopconfirmModal` and `Toaster` are mounted once in `App.tsx`, each with a ref created
 there (`export const alertModalRef = createRef<TAlertModalRef>()`). Code talks to them through

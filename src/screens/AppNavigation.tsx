@@ -21,6 +21,8 @@ import Register from 'screens/Auth/Register';
 import SignIn from 'screens/Auth/SignIn';
 import VerifyEmail from 'screens/Auth/VerifyEmail';
 import Chat from 'screens/Chat';
+import GroupCreate from 'screens/Groups/GroupCreate';
+import GroupDetail from 'screens/Groups/GroupDetail';
 import Settings from 'screens/Settings';
 import {
   DEFAULT_STACK_NAVIGATION_OPTIONS,
@@ -82,6 +84,16 @@ function AppNavigation() {
             headerTransparent: false,
             headerStyle: { backgroundColor: colors.backgroundPrimary },
           }}
+        />
+        <RootStack.Screen
+          name="GroupCreate"
+          component={GroupCreate}
+          options={{ title: t('screens.groupCreate.title') }}
+        />
+        <RootStack.Screen
+          name="GroupDetail"
+          component={GroupDetail}
+          options={{ title: t('screens.groupDetail.title') }}
         />
         <RootStack.Screen
           name="Settings"

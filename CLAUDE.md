@@ -99,7 +99,7 @@ Read the matching file before writing or changing code.
 10. **Enum** → `enums.md`
 11. **New dependency** → `npx expo install <pkg>`
 
-Several rules mention pieces not built yet (the `FlashList` wrapper, `AlertModal`, `Toaster`). Build the piece when it is first needed
+Several rules mention pieces not built yet (`AlertModal`, `Toaster`, custom modals). Build the piece when it is first needed
 instead of working around its absence.
 
 ## Commands

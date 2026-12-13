@@ -1,9 +1,9 @@
 import React from 'react';
 
 import Card from 'components/core/Card';
+import NoteItem from 'components/NoteItem';
 
 import { THomeLatestNotesProps } from '../Home.types';
-import HomeLatestNoteItem from './HomeLatestNoteItem';
 import HomeSectionTitle from './HomeSectionTitle';
 
 function HomeLatestNotes({ latestNotes, onSeeAllPress }: THomeLatestNotesProps) {
@@ -14,8 +14,8 @@ function HomeLatestNotes({ latestNotes, onSeeAllPress }: THomeLatestNotesProps) 
         onPress={onSeeAllPress}
         testID="homeLatestNotesTitle"
       />
-      {latestNotes.map((latestNote) => (
-        <HomeLatestNoteItem key={latestNote.note.id} latestNote={latestNote} />
+      {latestNotes.map(({ note, source }) => (
+        <NoteItem key={note.id} note={note} source={source} />
       ))}
     </Card>
   );

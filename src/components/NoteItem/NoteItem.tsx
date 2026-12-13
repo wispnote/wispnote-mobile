@@ -7,22 +7,21 @@ import Text from 'components/core/Text';
 import { getIconBySourceKind } from 'enums/SourceKind';
 import formatNoteDate from 'helpers/formatNoteDate';
 
-import { LATEST_NOTE_MIN_HEIGHT } from '../Home.constants';
-import { getLatestNoteDescription, getLatestNoteTitle } from '../Home.helpers';
-import { THomeLatestNoteItemProps } from '../Home.types';
+import { NOTE_ITEM_MIN_HEIGHT } from './NoteItem.constants';
+import { getNoteItemDescription, getNoteItemTitle } from './NoteItem.helpers';
+import { TNoteItemProps } from './NoteItem.types';
 
-function HomeLatestNoteItem({ latestNote }: THomeLatestNoteItemProps) {
-  const { note, source } = latestNote;
-  const description = getLatestNoteDescription(latestNote);
+function NoteItem({ note, source }: TNoteItemProps) {
+  const description = getNoteItemDescription({ note, source });
 
   return (
     <Box
       flexDirection="row"
       alignItems="center"
       gap="sm"
-      minHeight={LATEST_NOTE_MIN_HEIGHT}
+      minHeight={NOTE_ITEM_MIN_HEIGHT}
       py="sm"
-      testID="homeLatestNoteItem">
+      testID="noteItem">
       <Avatar
         size="small"
         icon={getIconBySourceKind(source?.kind)}
@@ -32,7 +31,7 @@ function HomeLatestNoteItem({ latestNote }: THomeLatestNoteItemProps) {
       />
       <Box flex={1}>
         <Text variant="textBodyBold" numberOfLines={1}>
-          {getLatestNoteTitle(latestNote)}
+          {getNoteItemTitle({ note, source })}
         </Text>
         {description && (
           <Text variant="textBodySub" color="textSecondary" numberOfLines={1}>
@@ -47,4 +46,4 @@ function HomeLatestNoteItem({ latestNote }: THomeLatestNoteItemProps) {
   );
 }
 
-export default memo(HomeLatestNoteItem);
+export default memo(NoteItem);

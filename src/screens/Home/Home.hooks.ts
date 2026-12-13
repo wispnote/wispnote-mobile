@@ -2,13 +2,14 @@ import { useEffect, useLayoutEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
 import { useNoteGroups } from 'api/noteGroups';
+import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
 import { useNotes } from 'api/notes';
 import { useSources } from 'api/sources';
 import { useChatContext } from 'context/ChatProvider';
+import getNotesWithSources from 'helpers/getNotesWithSources';
 import useHeaderButtons from 'hooks/useHeaderButtons';
 
 import { LATEST_NOTE_SOURCES_SIZE, LATEST_NOTES_SIZE } from './Home.constants';
-import { getLatestNotes } from './Home.helpers';
 
 export function useHomeNavigation() {
   const navigation = useNavigation();
@@ -25,7 +26,11 @@ export function useHomeNavigation() {
     navigation.navigate('Dashboard', { screen: 'GroupsStack' });
   }
 
-  return { openChat, openNotes, openGroups };
+  function openNoteGroup(noteGroup: TNoteGroup) {
+    navigation.navigate('GroupDetail', { noteGroupId: noteGroup.id });
+  }
+
+  return { openChat, openNotes, openGroups, openNoteGroup };
 }
 
 export function useHomeHeader() {
@@ -47,7 +52,7 @@ export function useHomeData() {
 
   return {
     noteGroups,
-    latestNotes: getLatestNotes(notes, sources),
+    latestNotes: getNotesWithSources(notes, sources),
   };
 }
 

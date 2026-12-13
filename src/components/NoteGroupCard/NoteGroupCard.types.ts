@@ -1,0 +1,6 @@
+import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
+
+export type TNoteGroupCardProps = {
+  noteGroup: TNoteGroup;
+  onPress?: (noteGroup: TNoteGroup) => void;
+};
