@@ -1,7 +1,11 @@
+import { TGlassEffectStyle } from 'components/core/GlassView/GlassView.types';
+
+import { TThemeColorKey } from 'theme/theme.types';
+
 import {
   TIconButtonSize,
   TIconButtonSizeProperty,
-  TIconButtonVariants,
+  TIconButtonSolidVariants,
   TIconButtonVariantStyle,
 } from './IconButton.types';
 
@@ -13,7 +17,7 @@ export const ICON_BUTTON_SIZE_MAP: Record<TIconButtonSize, TIconButtonSizeProper
   medium: { size: 44, iconSize: 22 },
 };
 
-export const ICON_BUTTON_VARIANT_MAP: Record<TIconButtonVariants, TIconButtonVariantStyle> = {
+export const ICON_BUTTON_VARIANT_MAP: Record<TIconButtonSolidVariants, TIconButtonVariantStyle> = {
   primary: {
     background: 'buttonPrimary',
     backgroundOnTap: 'buttonPrimaryOnTap',
@@ -25,3 +29,7 @@ export const ICON_BUTTON_VARIANT_MAP: Record<TIconButtonVariants, TIconButtonVar
     icon: 'textPrimary',
   },
 };
+
+export const ICON_BUTTON_GLASS_EFFECT_STYLE: TGlassEffectStyle = 'regular';
+export const ICON_BUTTON_GLASS_TINT_COLOR: TThemeColorKey = 'buttonGlassForeground';
+export const ICON_BUTTON_GLASS_FALLBACK_FILL: TThemeColorKey = 'glassFallbackFill';

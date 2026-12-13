@@ -1,3 +1,7 @@
+import { TGlassEffectStyle } from 'components/core/GlassView/GlassView.types';
+
+import { TThemeColorKey } from 'theme/theme.types';
+
 import { TButtonSizeMap, TButtonVariantMap } from './Button.types';
 
 export const BUTTON_DISABLED_OPACITY = 0.5;
@@ -48,3 +52,7 @@ export const BUTTON_VARIANT_MAP: TButtonVariantMap = {
     disabled: { background: 'statusErrorGhost', text: 'statusErrorPrimary' },
   },
 };
+
+export const BUTTON_GLASS_EFFECT_STYLE: TGlassEffectStyle = 'regular';
+export const BUTTON_GLASS_TINT_COLOR: TThemeColorKey = 'buttonGlassForeground';
+export const BUTTON_GLASS_FALLBACK_FILL: TThemeColorKey = 'glassFallbackFill';

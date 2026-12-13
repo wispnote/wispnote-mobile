@@ -30,10 +30,7 @@ function BaseForm({
   }
 
   return (
-    <Box
-      flex={1}
-      backgroundColor="backgroundPrimary"
-      style={{ paddingBottom: isSubmitButtonVisible ? bottomPadding : 0 }}>
+    <Box flex={1} style={{ paddingBottom: isSubmitButtonVisible ? bottomPadding : 0 }}>
       <ScrollView
         keyboardAware
         bottomOffset={KEYBOARD_BOTTOM_OFFSET}

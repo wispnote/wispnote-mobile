@@ -1,16 +1,32 @@
 import React from 'react';
-import { createNavigationContainerRef, NavigationContainer } from '@react-navigation/native';
+import {
+  createNavigationContainerRef,
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from '@shopify/restyle';
 import { useTranslation } from 'react-i18next';
 
+import BottomTabBarNavigator from 'components/BottomTabBarNavigator';
+import { NavigationScreenGradientLayout } from 'components/Navigation';
+
 import { useAuthContext } from 'context/AuthProvider';
+import { useThemeContext } from 'context/ThemeProvider';
+import Theme, { getHeaderBlurStyleByTheme } from 'enums/Theme';
+import useHeaderButtons from 'hooks/useHeaderButtons';
 import useSharedContentListener from 'hooks/useSharedContentListener';
 import Register from 'screens/Auth/Register';
 import SignIn from 'screens/Auth/SignIn';
 import VerifyEmail from 'screens/Auth/VerifyEmail';
 import Chat from 'screens/Chat';
-import Home from 'screens/Home';
+import Settings from 'screens/Settings';
+import {
+  DEFAULT_STACK_NAVIGATION_OPTIONS,
+  HEADER_TITLE_STYLE,
+  SLIDE_FROM_RIGHT_ANIMATION,
+} from 'theme/navigation';
 import { TTheme } from 'theme/theme.types';
 
 import { TRootStackParams } from './AppNavigation.types';
@@ -23,13 +39,22 @@ function AppNavigation() {
   const { colors } = useTheme<TTheme>();
   const { t } = useTranslation();
   const { authState } = useAuthContext();
+  const { themeState } = useThemeContext();
+  const { renderLeftButtons } = useHeaderButtons();
+  const navigationTheme = themeState.activeTheme === Theme.DARK ? DarkTheme : DefaultTheme;
 
   useSharedContentListener();
 
   function renderAuthScreens() {
     return (
-      <RootStack.Group screenOptions={{ title: '' }}>
-        <RootStack.Screen name="SignIn" component={SignIn} />
+      <RootStack.Group
+        screenOptions={({ navigation }) => ({
+          title: '',
+          ...renderLeftButtons([
+            { type: 'button', icon: 'backIcon', onPress: () => navigation.goBack() },
+          ]),
+        })}>
+        <RootStack.Screen name="SignIn" component={SignIn} options={renderLeftButtons([])} />
         <RootStack.Screen name="Register" component={Register} />
         <RootStack.Screen name="VerifyEmail" component={VerifyEmail} />
       </RootStack.Group>
@@ -38,16 +63,30 @@ function AppNavigation() {
 
   function renderAppScreens() {
     return (
-      <RootStack.Group>
+      <RootStack.Group
+        screenOptions={({ navigation }) =>
+          renderLeftButtons([
+            { type: 'button', icon: 'backIcon', onPress: () => navigation.goBack() },
+          ])
+        }>
         <RootStack.Screen
-          name="Home"
-          component={Home}
-          options={{ title: t('screens.home.title') }}
+          name="Dashboard"
+          component={BottomTabBarNavigator}
+          options={{ headerShown: false }}
         />
         <RootStack.Screen
           name="Chat"
           component={Chat}
-          options={{ title: t('screens.chat.title') }}
+          options={{
+            title: t('screens.chat.title'),
+            headerTransparent: false,
+            headerStyle: { backgroundColor: colors.backgroundPrimary },
+          }}
+        />
+        <RootStack.Screen
+          name="Settings"
+          component={Settings}
+          options={{ title: t('screens.settings.title') }}
         />
       </RootStack.Group>
     );
@@ -58,15 +97,25 @@ function AppNavigation() {
   }
 
   return (
-    <NavigationContainer ref={navigationRef}>
+    <NavigationContainer
+      ref={navigationRef}
+      theme={{
+        ...navigationTheme,
+        colors: {
+          ...navigationTheme.colors,
+          background: colors.backgroundPrimary,
+        },
+      }}>
       <RootStack.Navigator
         screenOptions={{
-          headerStyle: { backgroundColor: colors.backgroundPrimary },
-          headerTintColor: colors.textPrimary,
-          headerShadowVisible: false,
-          headerBackButtonDisplayMode: 'minimal',
-          contentStyle: { backgroundColor: colors.backgroundPrimary },
-        }}>
+          ...DEFAULT_STACK_NAVIGATION_OPTIONS,
+          animation: SLIDE_FROM_RIGHT_ANIMATION,
+          presentation: 'card',
+          headerStyle: { backgroundColor: colors.transparent },
+          headerTitleStyle: { ...HEADER_TITLE_STYLE, color: colors.textPrimary },
+          headerBlurEffect: getHeaderBlurStyleByTheme(themeState.activeTheme),
+        }}
+        screenLayout={NavigationScreenGradientLayout}>
         {authState.isSignedIn ? renderAppScreens() : renderAuthScreens()}
       </RootStack.Navigator>
     </NavigationContainer>

@@ -78,6 +78,9 @@ Read the matching file before writing or changing code.
   `mutateAsyncPromise`.
 - **State**: server data in the TanStack Query cache, never in context. Context is for client state,
   with the `{ featureState, featureDispatch }` shape.
+- **Navigation**: transparent headers from `theme/navigation`; header buttons only through
+  `useHeaderButtons()`; native tabs in `components/BottomTabBarNavigator`; a screen's background
+  gradient is an entry in `SCREEN_GRADIENTS` (`screens/AppNavigation.constants.ts`).
 - **Enums**: explicit values, default export, private `MAP`, `get[Property]By[EnumName]` getters.
 - **Env**: `react-native-config`, files `.env.<name>`, typed in `env.d.ts`. The key `ENV` is refused
   by the Expo CLI; the app uses `APP_ENV`.

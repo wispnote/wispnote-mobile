@@ -31,6 +31,13 @@ const lightThemePrimitives: TThemePrimitives = {
   sourceApp: '#6f5fa8',
   sourceFile: '#778da9',
   shadowTint: 'rgba(0, 0, 0, 0.1)',
+  accent: '#3d7a5a',
+  headerHomeStart: '#3d7a5a',
+  headerHomeEnd: '#edede9',
+  headerProfileStart: '#415a77',
+  glassFallbackFill: 'rgba(247, 247, 245, 0.72)',
+  glassFallbackShadow: '#1c1917',
+  buttonGlassForeground: 'rgba(255, 255, 255, 0.56)',
   transparent: 'transparent',
 };
 
