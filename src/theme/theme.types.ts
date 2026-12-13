@@ -50,6 +50,7 @@ export type TThemeColorKey =
   | 'gradientShade'
   | 'brandBackground'
   | 'brandForeground'
+  | 'chatBubble'
   | 'glassFallbackFill'
   | 'glassFallbackShadow'
   | 'buttonGlassForeground'

@@ -4,17 +4,21 @@ import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
 import Box from 'components/core/Box';
 
 import spacing from 'theme/spacing';
-import { TChatMessage } from 'types/chat';
 
-import { TChatMessageListProps } from '../Chat.types';
+import { getChatListItems } from '../Chat.helpers';
+import { TChatListItem, TChatMessageListProps } from '../Chat.types';
+import ChatDayChip from './ChatDayChip';
 import ChatMessage from './ChatMessage';
 
-function ChatMessageList({ messages, onRetry }: TChatMessageListProps) {
-  // Inverted list: the newest message is first in the data and drawn at the bottom.
-  const newestFirst = useMemo(() => [...messages].reverse(), [messages]);
+function ChatMessageList({ messages, topInset, onRetry }: TChatMessageListProps) {
+  const listItems = useMemo(() => getChatListItems(messages), [messages]);
 
-  function renderMessage({ item }: ListRenderItemInfo<TChatMessage>) {
-    return <ChatMessage message={item} onRetry={onRetry} />;
+  function renderItem({ item }: ListRenderItemInfo<TChatListItem>) {
+    if (item.type === 'day') {
+      return <ChatDayChip labelId={item.labelId} label={item.label} />;
+    }
+
+    return <ChatMessage message={item.message} onRetry={onRetry} />;
   }
 
   function renderSeparator() {
@@ -24,10 +28,11 @@ function ChatMessageList({ messages, onRetry }: TChatMessageListProps) {
   return (
     <FlatList
       inverted
-      data={newestFirst}
-      keyExtractor={(item) => item.id}
-      renderItem={renderMessage}
+      data={listItems}
+      keyExtractor={(item) => item.key}
+      renderItem={renderItem}
       ItemSeparatorComponent={renderSeparator}
+      ListFooterComponent={<Box height={topInset} />}
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="interactive"

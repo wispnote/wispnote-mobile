@@ -5,10 +5,10 @@ import { useNotes } from 'api/notes';
 import { useSources } from 'api/sources';
 import { NOTE_SOURCES_SIZE } from 'constants/notes';
 import getNotesWithSources from 'helpers/getNotesWithSources';
+import isWebUrl from 'helpers/isWebUrl';
 import toaster from 'helpers/toaster';
 
 import { SOURCE_NOTES_SIZE } from './SourceDetail.constants';
-import { isWebUrl } from './SourceDetail.helpers';
 import { TUseSourceDetailParams, TUseSourceLinkActionsParams } from './SourceDetail.types';
 
 export function useSourceDetail({ sourceId }: TUseSourceDetailParams) {

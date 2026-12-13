@@ -8,6 +8,7 @@ import Box from 'components/core/Box';
 import IconButton from 'components/core/IconButton';
 import { ArrowUpIcon } from 'components/Icons';
 
+import { splitTextAndUrl } from 'helpers/chatNote';
 import spacing from 'theme/spacing';
 import { TTheme } from 'theme/theme.types';
 
@@ -19,23 +20,27 @@ import {
   INPUT_MIN_HEIGHT,
 } from '../Chat.constants';
 import { TChatInputProps } from '../Chat.types';
+import ChatInputAttachment from './ChatInputAttachment';
 
 function ChatInput({ onSend, sharedText, onSharedTextApplied }: TChatInputProps) {
   const { colors } = useTheme<TTheme>();
   const { t } = useTranslation();
   const { bottom: bottomInset } = useSafeAreaInsets();
   const [text, setText] = useState('');
+  const [attachedUrl, setAttachedUrl] = useState<string>();
   const [appliedSharedText, setAppliedSharedText] = useState<string>();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
-  const canSend = text.trim().length > 0;
+  const canSend = text.trim().length > 0 || !!attachedUrl;
 
-  // Shared content is added to whatever is already typed, never replacing it. State is adjusted
-  // during render when the prop changes, so the text is right on the first paint.
   if (sharedText !== appliedSharedText) {
     setAppliedSharedText(sharedText);
 
     if (sharedText) {
-      setText(text.trim() ? `${text}\n${sharedText}` : sharedText);
+      const shared = splitTextAndUrl(sharedText);
+      const canAttach = !!shared.url && !attachedUrl;
+
+      setAttachedUrl(canAttach ? shared.url : attachedUrl);
+      setText([text.trim(), canAttach ? shared.text : sharedText].filter(Boolean).join('\n'));
     }
   }
 
@@ -47,48 +52,49 @@ function ChatInput({ onSend, sharedText, onSharedTextApplied }: TChatInputProps)
   }, [sharedText]);
 
   function handleSendPress() {
-    onSend(text);
+    onSend([attachedUrl, text.trim()].filter(Boolean).join('\n'));
     setText('');
+    setAttachedUrl(undefined);
+  }
+
+  function handleAttachmentRemove() {
+    setAttachedUrl(undefined);
   }
 
   return (
-    <Box
-      flexDirection="row"
-      alignItems="flex-end"
-      gap="s"
-      px="sm"
-      pt="s"
-      backgroundColor="backgroundPrimary"
-      style={{ paddingBottom: bottomInset + spacing.s }}>
-      <Box
-        flex={1}
-        minHeight={INPUT_MIN_HEIGHT}
-        maxHeight={INPUT_MAX_HEIGHT}
-        justifyContent="center"
-        borderRadius={INPUT_BORDER_RADIUS}
-        borderWidth={1}
-        borderColor="borderOutline"
-        backgroundColor="backgroundElevated">
-        <TextInput
-          ref={inputRef}
-          style={[styles.input, { color: colors.textPrimary }]}
-          value={text}
-          onChangeText={setText}
-          placeholder={t('placeholder.chatMessage')}
-          placeholderTextColor={colors.textTertiary}
-          selectionColor={colors.textSecondary}
-          multiline
-          testID="chatInput"
+    <Box gap="s" px="sm" pt="s" style={{ paddingBottom: bottomInset + spacing.s }}>
+      {attachedUrl && <ChatInputAttachment url={attachedUrl} onRemove={handleAttachmentRemove} />}
+      <Box flexDirection="row" alignItems="flex-end" gap="s">
+        <Box
+          flex={1}
+          minHeight={INPUT_MIN_HEIGHT}
+          maxHeight={INPUT_MAX_HEIGHT}
+          justifyContent="center"
+          borderRadius={INPUT_BORDER_RADIUS}
+          borderWidth={1}
+          borderColor="borderDivider"
+          backgroundColor="backgroundElevated">
+          <TextInput
+            ref={inputRef}
+            style={[styles.input, { color: colors.textPrimary }]}
+            value={text}
+            onChangeText={setText}
+            placeholder={t('placeholder.chatMessage')}
+            placeholderTextColor={colors.textTertiary}
+            selectionColor={colors.accent}
+            multiline
+            testID="chatInput"
+          />
+        </Box>
+        <IconButton
+          icon={ArrowUpIcon}
+          variant="accent"
+          disabled={!canSend}
+          onPress={handleSendPress}
+          accessibilityLabel={t('button.send')}
+          testID="chatSendButton"
         />
       </Box>
-      <IconButton
-        icon={ArrowUpIcon}
-        variant="primary"
-        disabled={!canSend}
-        onPress={handleSendPress}
-        accessibilityLabel={t('button.send')}
-        testID="chatSendButton"
-      />
     </Box>
   );
 }

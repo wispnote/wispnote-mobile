@@ -71,8 +71,10 @@ with a centred title and no native back button. Content starts under the header.
 - `ScrollView` and `BaseForm` handle that themselves: iOS insets the content, Android gets the
   header height as top padding, and the header blurs once content scrolls under it
   (`hooks/useScrollBlurHeader`).
-- A screen whose root is neither (Chat, with its own list and input) registers with
-  `headerTransparent: false` and a `headerStyle` background instead.
+- A screen whose root is neither handles the header itself. Chat keeps the transparent header and
+  gives its inverted list a footer as tall as the header (`useHeaderHeight`), so the oldest message
+  rests below it. A screen that cannot do that registers with `headerTransparent: false` and a
+  `headerStyle` background.
 - The back button is a header button like any other; the groups in `AppNavigation.tsx` set it for
   all their screens. A screen that must not have one clears the side: `options={renderLeftButtons([])}`.
 

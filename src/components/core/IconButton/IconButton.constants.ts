@@ -23,6 +23,11 @@ export const ICON_BUTTON_VARIANT_MAP: Record<TIconButtonSolidVariants, TIconButt
     backgroundOnTap: 'buttonPrimaryOnTap',
     icon: 'textInverted',
   },
+  accent: {
+    background: 'accent',
+    backgroundOnTap: 'accent',
+    icon: 'textOnColor',
+  },
   ghost: {
     background: 'transparent',
     backgroundOnTap: 'buttonGhost',
