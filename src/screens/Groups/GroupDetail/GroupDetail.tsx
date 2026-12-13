@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
+import DangerCardButton from 'components/DangerCardButton';
 import ListErrorContent from 'components/ListErrorContent';
 import ListLoadingContent from 'components/ListLoadingContent';
 import NoteGroupCard from 'components/NoteGroupCard';
@@ -10,7 +11,6 @@ import { TNavigationProps } from 'screens/AppNavigation.types';
 import spacing from 'theme/spacing';
 
 import { useGroupDetail, useHandleDeleteNoteGroup } from './GroupDetail.hooks';
-import GroupDetailDeleteButton from './views/GroupDetailDeleteButton';
 import GroupDetailNotes from './views/GroupDetailNotes';
 
 function GroupDetail({ route: { params } }: TNavigationProps<'GroupDetail'>) {
@@ -31,7 +31,12 @@ function GroupDetail({ route: { params } }: TNavigationProps<'GroupDetail'>) {
     <ScrollView contentStyle={styles.content}>
       <NoteGroupCard noteGroup={noteGroup} />
       <GroupDetailNotes notes={notes} />
-      <GroupDetailDeleteButton onPress={handleDeletePressed} disabled={isDeleting} />
+      <DangerCardButton
+        labelId="button.deleteGroup"
+        onPress={handleDeletePressed}
+        disabled={isDeleting}
+        testID="deleteGroupButton"
+      />
     </ScrollView>
   );
 }

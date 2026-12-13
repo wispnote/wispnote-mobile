@@ -57,6 +57,12 @@ export type TThemeColorKey =
 
 export type TThemePrimitives = Record<TThemeColorKey, string>;
 
+export type TThemeScheme = 'light' | 'dark';
+
+export type TPalette = Record<TThemeScheme, TThemePrimitives> & {
+  swatch: string[];
+};
+
 export type TSpacing = {
   none: number;
   xxs: number;

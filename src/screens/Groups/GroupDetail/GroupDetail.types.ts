@@ -7,8 +7,3 @@ export type TUseGroupDetailParams = {
 export type TGroupDetailNotesProps = {
   notes: TNoteWithSource[];
 };
-
-export type TGroupDetailDeleteButtonProps = {
-  onPress: () => void;
-  disabled: boolean;
-};

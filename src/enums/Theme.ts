@@ -1,4 +1,3 @@
-import { darkTheme, lightTheme } from 'theme';
 import { TI18nId } from 'types/common';
 
 enum Theme {
@@ -23,10 +22,6 @@ export function getLabelIdByTheme(theme: Theme): TI18nId {
   return MAP[theme]?.labelId ?? 'label.system';
 }
 
-export function getColorsByTheme(theme?: Theme) {
-  return theme === Theme.DARK ? darkTheme : lightTheme;
-}
-
 export function getStatusBarStyleByTheme(theme?: Theme) {
   return theme === Theme.DARK ? 'light' : 'dark';
 }
@@ -37,6 +32,10 @@ export function getBlurViewTintByTheme(theme?: Theme) {
 
 export function getHeaderBlurStyleByTheme(theme?: Theme) {
   return theme === Theme.DARK ? 'systemUltraThinMaterialDark' : 'systemUltraThinMaterialLight';
+}
+
+export function isTheme(value: unknown): value is Theme {
+  return Object.values(Theme).includes(value as Theme);
 }
 
 export default Theme;

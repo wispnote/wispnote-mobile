@@ -86,5 +86,13 @@
   "screens.groupDetail.title": "Group",
   "screens.groupDetail.notes.empty": "No notes in this group yet.",
   "screens.groupDetail.delete.title": "Delete this group?",
-  "screens.groupDetail.delete.description": "The group and its automation are removed. Its notes stay in your notes."
+  "screens.groupDetail.delete.description": "The group and its automation are removed. Its notes stay in your notes.",
+  "label.account": "Account",
+  "label.palette": "Palette",
+  "label.theme": "Theme",
+  "label.palette.graphite": "Graphite",
+  "label.palette.linen": "Linen",
+  "label.palette.ink": "Ink & Alabaster",
+  "screens.settings.semanticSearch.title": "Search by meaning",
+  "screens.settings.semanticSearch.description": "Find notes by what they are about, not only by their words"
 }
