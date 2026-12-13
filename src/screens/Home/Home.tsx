@@ -1,26 +1,43 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 
 import ChatPreviewItem from 'components/ChatPreviewItem';
 import ScrollView from 'components/ScrollView';
 
 import { useChatContext } from 'context/ChatProvider';
 import useTabHeaderOptions from 'hooks/useTabHeaderOptions';
-import { TNavigationProps } from 'screens/AppNavigation.types';
+import spacing from 'theme/spacing';
 
-import useOpenChatOnShare from './Home.hooks';
+import { useHomeData, useHomeHeader, useHomeNavigation, useOpenChatOnShare } from './Home.hooks';
+import HomeGroups from './views/HomeGroups';
+import HomeLatestNotes from './views/HomeLatestNotes';
 
-function Home({ navigation }: TNavigationProps<'Home'>) {
+function Home() {
   const { chatState } = useChatContext();
+  const { noteGroups, latestNotes } = useHomeData();
+  const { openChat, openNotes, openGroups } = useHomeNavigation();
   const lastMessage = chatState.messages[chatState.messages.length - 1];
 
   useTabHeaderOptions();
+  useHomeHeader();
   useOpenChatOnShare();
 
   return (
-    <ScrollView>
-      <ChatPreviewItem lastMessage={lastMessage} onPress={() => navigation.navigate('Chat')} />
+    <ScrollView contentStyle={styles.content}>
+      <ChatPreviewItem lastMessage={lastMessage} onPress={openChat} />
+      {noteGroups.length > 0 && <HomeGroups noteGroups={noteGroups} onSeeAllPress={openGroups} />}
+      {latestNotes.length > 0 && (
+        <HomeLatestNotes latestNotes={latestNotes} onSeeAllPress={openNotes} />
+      )}
     </ScrollView>
   );
 }
 
 export default Home;
+
+const styles = StyleSheet.create({
+  content: {
+    gap: spacing.m,
+    paddingBottom: spacing.l,
+  },
+});

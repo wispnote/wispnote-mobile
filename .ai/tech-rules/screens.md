@@ -90,7 +90,7 @@ useLayoutEffect(() => {
   one takes three things: the SVG component in `components/Icons`, a PNG in three densities
   (24, 48, 72 px, black on transparent) under `assets/headerIcons` exported from
   `constants/images`, and the registry entry with its `labelId` (what a screen reader says) and
-  `testID`. Only `backIcon` exists so far.
+  `testID`. `backIcon` and `searchMdIcon` exist so far.
 - On iOS 26 (`LIQUID_GLASS.SUPPORTED` from `constants/liquidGlass`) the specs become native
   liquid-glass header items, which is why an icon needs a PNG. Everywhere else
   `views/HeaderFallbackButtons` draws them: `IconButton variant="glass"` for an icon, `Button

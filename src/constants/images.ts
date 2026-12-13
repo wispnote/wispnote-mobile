@@ -1,4 +1,5 @@
 import arrowLeftIcon from 'assets/headerIcons/arrowLeftIcon.png';
+import searchMdIcon from 'assets/headerIcons/searchMdIcon.png';
 import tabBarGroups from 'assets/tabBarIcons/groups.png';
 import tabBarHome from 'assets/tabBarIcons/home.png';
 import tabBarNotes from 'assets/tabBarIcons/notes.png';
@@ -10,6 +11,7 @@ const IMAGES = {
   tabBarSources,
   tabBarGroups,
   arrowLeftIcon,
+  searchMdIcon,
 };
 
 export default IMAGES;

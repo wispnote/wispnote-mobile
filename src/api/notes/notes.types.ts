@@ -30,6 +30,19 @@ export type TNote = {
   createdAt: string;
 };
 
+export type TNotesFilterParams = {
+  sortBy?: 'createdAt' | 'updatedAt' | 'pageNumber';
+  isAscending?: boolean;
+  sourceId?: string;
+  noteGroupId?: string;
+  kind?: NoteKind;
+  search?: string;
+};
+
+export type TNotesListOptions = TNotesFilterParams & {
+  size?: number;
+};
+
 export type TCreateNoteRequestParams = {
   source: TNoteSource;
   kind: NoteKind;

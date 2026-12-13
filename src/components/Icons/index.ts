@@ -1,6 +1,14 @@
 export { default as ArrowLeftIcon } from './views/ArrowLeftIcon';
+export { default as ArrowRightIcon } from './views/ArrowRightIcon';
 export { default as ArrowUpIcon } from './views/ArrowUpIcon';
+export { default as CheckIcon } from './views/CheckIcon';
 export { default as ChevronRightIcon } from './views/ChevronRightIcon';
 export { default as Edit05Icon } from './views/Edit05Icon';
+export { default as File06Icon } from './views/File06Icon';
+export { default as Globe01Icon } from './views/Globe01Icon';
 export { default as LogOut01Icon } from './views/LogOut01Icon';
+export { default as Mail01Icon } from './views/Mail01Icon';
+export { default as Monitor01Icon } from './views/Monitor01Icon';
+export { default as SearchMdIcon } from './views/SearchMdIcon';
 export { default as User01Icon } from './views/User01Icon';
+export { default as WispLogoIcon } from './views/WispLogoIcon';

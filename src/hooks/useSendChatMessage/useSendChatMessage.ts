@@ -1,4 +1,8 @@
+import { useQueryClient } from '@tanstack/react-query';
+
 import { useCreateNote } from 'api/notes';
+import noteKeys from 'api/notes/notes.queries';
+import sourceKeys from 'api/sources/sources.queries';
 import { useChatContext } from 'context/ChatProvider';
 import { TChatMessage } from 'types/chat';
 import ChatMessageStatus from 'enums/ChatMessageStatus';
@@ -12,6 +16,7 @@ import { TDeliverChatMessageParams, TSendChatMessageParams } from './useSendChat
 function useSendChatMessage() {
   const { chatDispatch } = useChatContext();
   const { createNote } = useCreateNote();
+  const queryClient = useQueryClient();
 
   async function deliverMessage({ id, text, origin }: TDeliverChatMessageParams) {
     try {
@@ -26,6 +31,8 @@ function useSendChatMessage() {
         status: ChatMessageStatus.SENT,
         noteId: response.result.id,
       });
+      queryClient.invalidateQueries({ queryKey: noteKeys.list() });
+      queryClient.invalidateQueries({ queryKey: sourceKeys.list() });
     } catch {
       chatDispatch.updateMessage(id, { status: ChatMessageStatus.FAILED });
     }
