@@ -3,6 +3,8 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { useFeatureFlags, useMemberSetting, useUpdateMemberSetting } from 'api/memberSettings';
 import memberSettingKeys from 'api/memberSettings/memberSettings.queries';
+import toaster from 'helpers/toaster';
+import { TRequestError } from 'types/common';
 
 function useSemanticSearchSetting() {
   const queryClient = useQueryClient();
@@ -19,8 +21,9 @@ function useSemanticSearchSetting() {
     setPendingValue(undefined);
   }
 
-  function handleUpdateError() {
+  function handleUpdateError(error?: TRequestError) {
     setPendingValue(undefined);
+    toaster.error({ titleId: error?.data?.errorMessage ?? 'errors.unexpectedError' });
   }
 
   function handleSemanticSearchChange(semanticSearchEnabled: boolean) {

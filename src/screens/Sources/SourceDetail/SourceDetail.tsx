@@ -18,7 +18,7 @@ import SourceDetailStats from './views/SourceDetailStats';
 
 function SourceDetail({ route: { params } }: TNavigationProps<'SourceDetail'>) {
   const { source, notes, isNotesLoading, isLoading, isError, refetch } = useSourceDetail(params);
-  const { hasLink, isCopied, handleOpenPress, handleCopyPress } = useSourceLinkActions({
+  const { hasLink, handleOpenPress, handleCopyPress } = useSourceLinkActions({
     url: source?.url,
   });
 
@@ -38,11 +38,7 @@ function SourceDetail({ route: { params } }: TNavigationProps<'SourceDetail'>) {
     <ScrollView contentStyle={styles.content}>
       <SourceDetailHero source={source} />
       {hasLink && (
-        <SourceDetailActions
-          isCopied={isCopied}
-          onOpenPress={handleOpenPress}
-          onCopyPress={handleCopyPress}
-        />
+        <SourceDetailActions onOpenPress={handleOpenPress} onCopyPress={handleCopyPress} />
       )}
       <SourceDetailStats source={source} />
       {infoRows.length > 0 && <SourceDetailInfo rows={infoRows} />}

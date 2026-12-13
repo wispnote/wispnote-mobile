@@ -7,6 +7,8 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { QueryClientProvider } from '@tanstack/react-query';
 
 import AppStatusBar from 'components/AppStatusBar';
+import Toaster from 'components/core/Toaster';
+import { TToasterRef } from 'components/core/Toaster/Toaster.types';
 import PopconfirmModal from 'components/PopconfirmModal';
 import { TPopconfirmModalRef } from 'components/PopconfirmModal/PopconfirmModal.types';
 
@@ -19,6 +21,7 @@ import 'configs/i18n';
 import createQueryClient from 'configs/queryClient';
 
 export const popconfirmRef = createRef<TPopconfirmModalRef>();
+export const toasterRef = createRef<TToasterRef>();
 
 function App() {
   const queryClient = useMemo(() => createQueryClient(), []);
@@ -35,6 +38,7 @@ function App() {
                     <AppStatusBar />
                     <AppNavigation />
                     <PopconfirmModal ref={popconfirmRef} />
+                    <Toaster ref={toasterRef} />
                   </BottomSheetModalProvider>
                 </SafeAreaProvider>
               </ChatProvider>

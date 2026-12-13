@@ -22,7 +22,6 @@ export type TSourceDetailHeroProps = {
 };
 
 export type TSourceDetailActionsProps = {
-  isCopied: boolean;
   onOpenPress: () => void;
   onCopyPress: () => void;
 };

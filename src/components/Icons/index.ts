@@ -1,3 +1,4 @@
+export { default as AlertCircleIcon } from './views/AlertCircleIcon';
 export { default as ArrowLeftIcon } from './views/ArrowLeftIcon';
 export { default as ArrowRightIcon } from './views/ArrowRightIcon';
 export { default as ArrowUpIcon } from './views/ArrowUpIcon';
