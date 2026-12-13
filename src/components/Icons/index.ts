@@ -6,6 +6,7 @@ export { default as ChevronRightIcon } from './views/ChevronRightIcon';
 export { default as Edit05Icon } from './views/Edit05Icon';
 export { default as File06Icon } from './views/File06Icon';
 export { default as Globe01Icon } from './views/Globe01Icon';
+export { default as Link03Icon } from './views/Link03Icon';
 export { default as LogOut01Icon } from './views/LogOut01Icon';
 export { default as Mail01Icon } from './views/Mail01Icon';
 export { default as Monitor01Icon } from './views/Monitor01Icon';

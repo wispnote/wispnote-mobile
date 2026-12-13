@@ -10,4 +10,8 @@ export type TSectionHeaderItem<ExtraSectionProps = unknown> = {
 export type TSectionItem<T, ExtraSectionProps = unknown> =
   (T & { flashListType?: never }) | TSectionHeaderItem<ExtraSectionProps>;
 
+export type TDaySectionProps = {
+  count?: number;
+};
+
 export type TSectionList<T, ExtraSectionProps = unknown> = TSectionItem<T, ExtraSectionProps>[];

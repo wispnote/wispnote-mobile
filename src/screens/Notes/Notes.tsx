@@ -1,5 +1,6 @@
 import React from 'react';
 import { ListRenderItemInfo } from '@shopify/flash-list';
+import { useTranslation } from 'react-i18next';
 import { useBottomTabBarHeight } from 'react-native-bottom-tabs';
 
 import BottomSearchBar from 'components/core/BottomSearchBar';
@@ -7,6 +8,7 @@ import FlashList, { ListItemCard } from 'components/FlashList';
 import { isFirstItem, isLastItem, isSection } from 'components/FlashList/FlashList.helpers';
 import { SparklesIcon } from 'components/Icons';
 import ListErrorContent from 'components/ListErrorContent';
+import ListSectionHeader from 'components/ListSectionHeader';
 import NoteItem from 'components/NoteItem';
 
 import { IS_IOS } from 'constants/platform';
@@ -18,9 +20,9 @@ import { useNotesList, useNotesSearch } from './Notes.hooks';
 import { TNotesListItem } from './Notes.types';
 import NotesListEmpty from './views/NotesListEmpty';
 import NotesListFooter from './views/NotesListFooter';
-import NotesSectionHeader from './views/NotesSectionHeader';
 
 function Notes() {
+  const { t } = useTranslation();
   const tabBarHeight = useBottomTabBarHeight();
   const { search, setSearchText, clearSearch } = useNotesSearch();
   const {
@@ -46,7 +48,15 @@ function Notes() {
 
   function renderItem({ item, index }: ListRenderItemInfo<TNotesListItem>) {
     if (isSection(item)) {
-      return <NotesSectionHeader labelId={item.labelId} count={item.count} isFirst={index === 0} />;
+      return (
+        <ListSectionHeader
+          labelId={item.labelId}
+          countLabel={
+            item.count === undefined ? undefined : t('label.noteCount', { count: item.count })
+          }
+          isFirst={index === 0}
+        />
+      );
     }
 
     return (

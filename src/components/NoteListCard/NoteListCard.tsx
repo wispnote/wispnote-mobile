@@ -1,22 +1,17 @@
-import React from 'react';
+import React, { memo } from 'react';
 
 import Card from 'components/core/Card';
 import Text from 'components/core/Text';
 import NoteItem from 'components/NoteItem';
 
-import { TGroupDetailNotesProps } from '../GroupDetail.types';
+import { TNoteListCardProps } from './NoteListCard.types';
 
-function GroupDetailNotes({ notes }: TGroupDetailNotesProps) {
+function NoteListCard({ notes, emptyTextId, isLoading = false }: TNoteListCardProps) {
   return (
     <Card pb={notes.length > 0 ? 'xs' : 'm'}>
       <Text textId="label.notes" variant="textBodyBold" />
-      {notes.length === 0 && (
-        <Text
-          textId="screens.groupDetail.notes.empty"
-          variant="textBodySub"
-          color="textSecondary"
-          mt="xs"
-        />
+      {notes.length === 0 && !isLoading && (
+        <Text textId={emptyTextId} variant="textBodySub" color="textSecondary" mt="xs" />
       )}
       {notes.map(({ note, source }) => (
         <NoteItem key={note.id} note={note} source={source} />
@@ -25,4 +20,4 @@ function GroupDetailNotes({ notes }: TGroupDetailNotesProps) {
   );
 }
 
-export default GroupDetailNotes;
+export default memo(NoteListCard);

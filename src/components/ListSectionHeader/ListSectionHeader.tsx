@@ -1,14 +1,11 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import React, { memo } from 'react';
 
 import Box from 'components/core/Box';
 import Text from 'components/core/Text';
 
-import { TNotesSectionHeaderProps } from '../Notes.types';
+import { TListSectionHeaderProps } from './ListSectionHeader.types';
 
-function NotesSectionHeader({ labelId, count, isFirst }: TNotesSectionHeaderProps) {
-  const { t } = useTranslation();
-
+function ListSectionHeader({ labelId, countLabel, isFirst }: TListSectionHeaderProps) {
   return (
     <Box
       flexDirection="row"
@@ -18,13 +15,13 @@ function NotesSectionHeader({ labelId, count, isFirst }: TNotesSectionHeaderProp
       pt={isFirst ? 'none' : 'm'}
       pb="s">
       <Text textId={labelId} variant="textBodyBold" />
-      {count !== undefined && (
+      {countLabel && (
         <Text variant="textBodySmall" color="textTertiary">
-          {t('label.noteCount', { count })}
+          {countLabel}
         </Text>
       )}
     </Box>
   );
 }
 
-export default NotesSectionHeader;
+export default memo(ListSectionHeader);

@@ -19,12 +19,15 @@ export function useGroupDetail({ noteGroupId }: TUseGroupDetailParams) {
     isError,
     refetch,
   } = useNoteGroupDetail({ options: { noteGroupId } });
-  const { data: notes } = useNotes({ options: { noteGroupId, size: GROUP_NOTES_SIZE } });
+  const { data: notes, isLoading: isNotesLoading } = useNotes({
+    options: { noteGroupId, size: GROUP_NOTES_SIZE },
+  });
   const { data: sources } = useSources({ options: { size: NOTE_SOURCES_SIZE } });
 
   return {
     noteGroup,
     notes: getNotesWithSources(notes, sources),
+    isNotesLoading,
     isLoading,
     isError,
     refetch,
