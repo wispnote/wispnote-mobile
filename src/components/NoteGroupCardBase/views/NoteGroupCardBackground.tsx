@@ -8,22 +8,20 @@ import Svg from 'components/Svg';
 import { TTheme } from 'theme/theme.types';
 
 import {
-  GROUP_CARD_GRADIENT_MIDDLE,
-  GROUP_CARD_HEIGHT,
-  GROUP_CARD_HIGHLIGHT_OPACITY,
-  GROUP_CARD_SHADE_OPACITY,
-  GROUP_CARD_WIDTH,
-} from '../Home.constants';
-import { THomeGroupCardBackgroundProps } from '../Home.types';
+  NOTE_GROUP_CARD_GRADIENT_MIDDLE,
+  NOTE_GROUP_CARD_HIGHLIGHT_OPACITY,
+  NOTE_GROUP_CARD_SHADE_OPACITY,
+} from '../NoteGroupCardBase.constants';
+import { TNoteGroupCardBackgroundProps } from '../NoteGroupCardBase.types';
 
-function HomeGroupCardBackground({ noteGroupId }: THomeGroupCardBackgroundProps) {
+function NoteGroupCardBackground({ noteGroupId, size }: TNoteGroupCardBackgroundProps) {
   const { colors } = useTheme<TTheme>();
-  const gradientId = `groupCardGradient-${noteGroupId}`;
+  const gradientId = `noteGroupCardGradient-${noteGroupId}`;
 
   return (
     <Svg
-      width={GROUP_CARD_WIDTH}
-      height={GROUP_CARD_HEIGHT}
+      width={size.width}
+      height={size.height}
       style={StyleSheet.absoluteFill}
       pointerEvents="none">
       <Defs>
@@ -31,34 +29,28 @@ function HomeGroupCardBackground({ noteGroupId }: THomeGroupCardBackgroundProps)
           <Stop
             offset="0"
             stopColor={colors.gradientShade}
-            stopOpacity={GROUP_CARD_SHADE_OPACITY}
+            stopOpacity={NOTE_GROUP_CARD_SHADE_OPACITY}
           />
           <Stop
-            offset={GROUP_CARD_GRADIENT_MIDDLE}
+            offset={NOTE_GROUP_CARD_GRADIENT_MIDDLE}
             stopColor={colors.gradientShade}
             stopOpacity="0"
           />
           <Stop
-            offset={GROUP_CARD_GRADIENT_MIDDLE}
+            offset={NOTE_GROUP_CARD_GRADIENT_MIDDLE}
             stopColor={colors.textOnColor}
             stopOpacity="0"
           />
           <Stop
             offset="1"
             stopColor={colors.textOnColor}
-            stopOpacity={GROUP_CARD_HIGHLIGHT_OPACITY}
+            stopOpacity={NOTE_GROUP_CARD_HIGHLIGHT_OPACITY}
           />
         </LinearGradient>
       </Defs>
-      <Rect
-        x="0"
-        y="0"
-        width={GROUP_CARD_WIDTH}
-        height={GROUP_CARD_HEIGHT}
-        fill={`url(#${gradientId})`}
-      />
+      <Rect x="0" y="0" width={size.width} height={size.height} fill={`url(#${gradientId})`} />
     </Svg>
   );
 }
 
-export default HomeGroupCardBackground;
+export default NoteGroupCardBackground;

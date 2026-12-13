@@ -52,9 +52,9 @@ export default NoteDetail;
 `ScrollView` already applies `paddingHorizontal="m"` and `paddingTop="m"`; do not add them again on
 its child.
 
-`ScrollView` and `BaseForm` exist. Not in this repo yet: the `FlashList` wrapper and
-`ListErrorContent`. Build each the first time a screen needs it, rather than using the
-raw library component in a screen.
+All three exist, as does `ListErrorContent` for the error state. `FlashList` takes the same padding
+props as `ScrollView` and puts a 12 px gap between items. A list with nothing in it returns an
+empty view (`ScrollView` + `ListEmptyContent`) before the list; `screens/Groups` is the example.
 
 ## Header
 
@@ -90,7 +90,7 @@ useLayoutEffect(() => {
   one takes three things: the SVG component in `components/Icons`, a PNG in three densities
   (24, 48, 72 px, black on transparent) under `assets/headerIcons` exported from
   `constants/images`, and the registry entry with its `labelId` (what a screen reader says) and
-  `testID`. `backIcon` and `searchMdIcon` exist so far.
+  `testID`. `backIcon`, `searchMdIcon` and `plusIcon` exist so far.
 - On iOS 26 (`LIQUID_GLASS.SUPPORTED` from `constants/liquidGlass`) the specs become native
   liquid-glass header items, which is why an icon needs a PNG. Everywhere else
   `views/HeaderFallbackButtons` draws them: `IconButton variant="glass"` for an icon, `Button

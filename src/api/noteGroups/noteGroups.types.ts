@@ -4,3 +4,12 @@ export type TNoteGroup = {
   description: string | null;
   noteCount: number;
 };
+
+export type TNoteGroupDetailRequestParams = {
+  noteGroupId: string;
+};
+
+export type TCreateNoteGroupRequestParams = {
+  title: string;
+  description?: string;
+};

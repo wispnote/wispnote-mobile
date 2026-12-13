@@ -1,1 +1,6 @@
-export { useNoteGroups } from './noteGroups.hooks';
+export {
+  useNoteGroups,
+  useNoteGroupDetail,
+  useCreateNoteGroup,
+  useDeleteNoteGroup,
+} from './noteGroups.hooks';

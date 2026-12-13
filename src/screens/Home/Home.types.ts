@@ -1,12 +1,6 @@
 import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
-import { TNote } from 'api/notes/notes.types';
-import { TSource } from 'api/sources/sources.types';
 import { TI18nId } from 'types/common';
-
-export type THomeLatestNote = {
-  note: TNote;
-  source?: TSource;
-};
+import { TNoteWithSource } from 'types/note';
 
 export type THomeSectionTitleProps = {
   titleId: TI18nId;
@@ -17,21 +11,10 @@ export type THomeSectionTitleProps = {
 export type THomeGroupsProps = {
   noteGroups: TNoteGroup[];
   onSeeAllPress: () => void;
-};
-
-export type THomeGroupCardProps = {
-  noteGroup: TNoteGroup;
-};
-
-export type THomeGroupCardBackgroundProps = {
-  noteGroupId: string;
+  onNoteGroupPress: (noteGroup: TNoteGroup) => void;
 };
 
 export type THomeLatestNotesProps = {
-  latestNotes: THomeLatestNote[];
+  latestNotes: TNoteWithSource[];
   onSeeAllPress: () => void;
-};
-
-export type THomeLatestNoteItemProps = {
-  latestNote: THomeLatestNote;
 };

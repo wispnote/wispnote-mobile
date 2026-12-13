@@ -1,11 +1,14 @@
-import React, { useMemo } from 'react';
+import React, { createRef, useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { QueryClientProvider } from '@tanstack/react-query';
 
 import AppStatusBar from 'components/AppStatusBar';
+import PopconfirmModal from 'components/PopconfirmModal';
+import { TPopconfirmModalRef } from 'components/PopconfirmModal/PopconfirmModal.types';
 
 import AuthProvider from 'context/AuthProvider';
 import ChatProvider from 'context/ChatProvider';
@@ -14,6 +17,8 @@ import AppNavigation from 'screens/AppNavigation';
 
 import 'configs/i18n';
 import createQueryClient from 'configs/queryClient';
+
+export const popconfirmRef = createRef<TPopconfirmModalRef>();
 
 function App() {
   const queryClient = useMemo(() => createQueryClient(), []);
@@ -26,8 +31,11 @@ function App() {
             <AuthProvider>
               <ChatProvider>
                 <SafeAreaProvider>
-                  <AppStatusBar />
-                  <AppNavigation />
+                  <BottomSheetModalProvider>
+                    <AppStatusBar />
+                    <AppNavigation />
+                    <PopconfirmModal ref={popconfirmRef} />
+                  </BottomSheetModalProvider>
                 </SafeAreaProvider>
               </ChatProvider>
             </AuthProvider>

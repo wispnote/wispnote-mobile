@@ -2,14 +2,14 @@ import React from 'react';
 import { ScrollView as NativeScrollView, StyleSheet } from 'react-native';
 
 import Box from 'components/core/Box';
+import NoteGroupCardCompact from 'components/NoteGroupCardCompact';
 
 import spacing from 'theme/spacing';
 
 import { THomeGroupsProps } from '../Home.types';
-import HomeGroupCard from './HomeGroupCard';
 import HomeSectionTitle from './HomeSectionTitle';
 
-function HomeGroups({ noteGroups, onSeeAllPress }: THomeGroupsProps) {
+function HomeGroups({ noteGroups, onSeeAllPress, onNoteGroupPress }: THomeGroupsProps) {
   return (
     <Box gap="sm">
       <Box px="xs">
@@ -21,7 +21,11 @@ function HomeGroups({ noteGroups, onSeeAllPress }: THomeGroupsProps) {
         style={styles.list}
         contentContainerStyle={styles.listContent}>
         {noteGroups.map((noteGroup) => (
-          <HomeGroupCard key={noteGroup.id} noteGroup={noteGroup} />
+          <NoteGroupCardCompact
+            key={noteGroup.id}
+            noteGroup={noteGroup}
+            onPress={onNoteGroupPress}
+          />
         ))}
       </NativeScrollView>
     </Box>
