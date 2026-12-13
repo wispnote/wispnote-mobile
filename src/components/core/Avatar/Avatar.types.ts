@@ -3,7 +3,7 @@ import { FC } from 'react';
 import { TThemeColorKey } from 'theme/theme.types';
 import { TIconProps } from 'types/icon';
 
-export type TAvatarSize = 'small' | 'smallMedium' | 'medium';
+export type TAvatarSize = 'small' | 'smallMedium' | 'medium' | 'large';
 
 export type TAvatarProps = {
   label?: string;

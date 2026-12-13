@@ -102,5 +102,22 @@
   "placeholder.searchNotes": "Search notes",
   "screens.notes.section.closestInMeaning": "Closest in meaning",
   "screens.notes.searchEmpty.title": "No notes found",
-  "screens.notes.searchEmpty.description": "Try other words."
+  "screens.notes.searchEmpty.description": "Try other words.",
+  "label.sourceCount": "{{count}} source",
+  "label.sourceCount_other": "{{count}} sources",
+  "label.sourceKind.web": "Web page",
+  "label.sourceKind.pdf": "PDF",
+  "label.sourceKind.file": "File",
+  "label.sourceKind.mail": "Mail",
+  "label.sourceKind.app": "App",
+  "label.lastNote": "Last note",
+  "label.site": "Site",
+  "label.savedFrom": "Saved from",
+  "label.file": "File",
+  "label.pages": "Pages",
+  "label.copied": "Copied",
+  "button.open": "Open",
+  "button.copyLink": "Copy link",
+  "screens.sourceDetail.title": "Source",
+  "screens.sourceDetail.notes.empty": "No notes from this source yet."
 }

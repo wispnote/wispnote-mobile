@@ -24,6 +24,7 @@ import Chat from 'screens/Chat';
 import GroupCreate from 'screens/Groups/GroupCreate';
 import GroupDetail from 'screens/Groups/GroupDetail';
 import Settings from 'screens/Settings';
+import SourceDetail from 'screens/Sources/SourceDetail';
 import {
   DEFAULT_STACK_NAVIGATION_OPTIONS,
   HEADER_TITLE_STYLE,
@@ -94,6 +95,11 @@ function AppNavigation() {
           name="GroupDetail"
           component={GroupDetail}
           options={{ title: t('screens.groupDetail.title') }}
+        />
+        <RootStack.Screen
+          name="SourceDetail"
+          component={SourceDetail}
+          options={{ title: t('screens.sourceDetail.title') }}
         />
         <RootStack.Screen
           name="Settings"

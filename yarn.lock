@@ -4246,6 +4246,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-clipboard@npm:~58.0.4":
+  version: 58.0.4
+  resolution: "expo-clipboard@npm:58.0.4"
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/471318371415ac8a5153e224603d3ec8506c07cf02e2afb4eb544aa172df4f43f47ff1a12bf449ea246ff283f59c0c8e008561b66c1138fa09aa432283c2d78b
+  languageName: node
+  linkType: hard
+
 "expo-constants@npm:~58.0.16":
   version: 58.0.16
   resolution: "expo-constants@npm:58.0.16"
@@ -8696,6 +8707,7 @@ __metadata:
     expo: "npm:~58.1.1"
     expo-blur: "npm:~58.0.6"
     expo-build-properties: "npm:~58.0.12"
+    expo-clipboard: "npm:~58.0.4"
     expo-dev-client: "npm:~58.0.22"
     expo-doctor: "npm:^1.21.9"
     expo-glass-effect: "npm:~58.0.6"
