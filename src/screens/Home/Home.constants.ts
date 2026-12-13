@@ -1,0 +1,17 @@
+export const LATEST_NOTES_SIZE = 6;
+export const LATEST_NOTE_SOURCES_SIZE = 50;
+
+export const SECTION_TITLE_ICON_SIZE = 20;
+export const SECTION_TITLE_PRESSED_OPACITY = 0.7;
+
+export const GROUP_CARD_WIDTH = 232;
+export const GROUP_CARD_HEIGHT = 140;
+export const GROUP_CARD_BORDER_RADIUS = 24;
+export const GROUP_CARD_MARK_SIZE = 160;
+export const GROUP_CARD_MARK_OPACITY = 0.18;
+export const GROUP_CARD_MARK_STROKE_WIDTH = 2.2;
+export const GROUP_CARD_SHADE_OPACITY = 0.45;
+export const GROUP_CARD_HIGHLIGHT_OPACITY = 0.35;
+export const GROUP_CARD_GRADIENT_MIDDLE = 0.55;
+
+export const LATEST_NOTE_MIN_HEIGHT = 64;

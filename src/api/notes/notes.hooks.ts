@@ -1,8 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
+import queryString from 'query-string';
 
 import mutateAsyncPromise from 'helpers/mutateAsyncPromise';
+import usePaginationInfiniteQuery from 'hooks/usePaginationInfiniteQuery';
+import { TQueryHookParams } from 'types/common';
 
-import { requestCreateNote } from './notes.requests';
+import noteKeys from './notes.queries';
+import { requestCreateNote, requestNotes } from './notes.requests';
+import { TNote, TNotesListOptions } from './notes.types';
 
 // Awaitable on purpose: several chat messages can be in flight at once and each one needs its own
 // result. Callbacks passed to `mutate` only fire for the latest call.
@@ -13,5 +18,27 @@ export function useCreateNote() {
 
   return {
     createNote: mutateAsyncPromise(createNote),
+  };
+}
+
+export function useNotes({ queryParams, options }: TQueryHookParams<TNotesListOptions>) {
+  const filterParams = queryString.stringify(options);
+
+  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    usePaginationInfiniteQuery<TNote>({
+      queryKey: filterParams ? noteKeys.filters(filterParams) : noteKeys.list(),
+      queryFn: ({ pageParam }) => requestNotes({ pageParam: pageParam as number, ...options }),
+      initialPageParam: 0,
+      ...queryParams,
+    });
+
+  return {
+    data,
+    isLoading,
+    isError,
+    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
   };
 }

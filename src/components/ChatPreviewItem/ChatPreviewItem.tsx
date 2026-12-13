@@ -1,64 +1,70 @@
 import React, { memo } from 'react';
 import { Pressable } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
+import Avatar from 'components/core/Avatar';
 import Box from 'components/core/Box';
+import Card from 'components/core/Card';
 import Text from 'components/core/Text';
-import { ChevronRightIcon, Edit05Icon } from 'components/Icons';
+import { CheckIcon, WispLogoIcon } from 'components/Icons';
 
+import { isChatMessageSent } from 'enums/ChatMessageStatus';
 import formatTime from 'helpers/formatTime';
 
 import {
-  CHAT_PREVIEW_BORDER_RADIUS,
-  CHAT_PREVIEW_ICON_BOX_SIZE,
   CHAT_PREVIEW_PRESSED_OPACITY,
+  CHAT_PREVIEW_STATUS_ICON_SIZE,
 } from './ChatPreviewItem.constants';
 import { TChatPreviewItemProps } from './ChatPreviewItem.types';
 
 function ChatPreviewItem({ lastMessage, onPress }: TChatPreviewItemProps) {
+  const { t } = useTranslation();
+
   return (
     <Pressable accessibilityRole="button" onPress={onPress} testID="chatPreviewItem">
       {({ pressed }) => (
-        <Box
+        <Card
           flexDirection="row"
           alignItems="center"
           gap="sm"
-          p="sm"
-          borderRadius={CHAT_PREVIEW_BORDER_RADIUS}
-          backgroundColor="backgroundElevated"
+          py="sm"
           opacity={pressed ? CHAT_PREVIEW_PRESSED_OPACITY : 1}>
-          <Box
-            width={CHAT_PREVIEW_ICON_BOX_SIZE}
-            height={CHAT_PREVIEW_ICON_BOX_SIZE}
-            borderRadius={CHAT_PREVIEW_ICON_BOX_SIZE / 2}
-            alignItems="center"
-            justifyContent="center"
-            backgroundColor="buttonGhost">
-            <Edit05Icon iconColor="textSecondary" />
-          </Box>
+          <Avatar
+            size="smallMedium"
+            icon={WispLogoIcon}
+            iconColor="brandForeground"
+            backgroundColor="brandBackground"
+            borderColor="transparent"
+          />
           <Box flex={1} gap="xxs">
             <Box flexDirection="row" alignItems="center" justifyContent="space-between" gap="s">
-              <Text textId="label.noteToSelf" variant="textBodyBold" />
+              <Text textId="label.quickNote" variant="textBodyBold" numberOfLines={1} />
               {lastMessage && (
-                <Text variant="caption" color="textTertiary">
+                <Text variant="textBodySmall" color="textTertiary">
                   {formatTime(lastMessage.createdAt)}
                 </Text>
               )}
             </Box>
             {lastMessage ? (
-              <Text variant="textBodySub" color="textSecondary" numberOfLines={1}>
-                {lastMessage.text}
-              </Text>
+              <Box flexDirection="row" alignItems="center" gap="xs">
+                {isChatMessageSent(lastMessage.status) && (
+                  <CheckIcon
+                    width={CHAT_PREVIEW_STATUS_ICON_SIZE}
+                    height={CHAT_PREVIEW_STATUS_ICON_SIZE}
+                    iconColor="accent"
+                  />
+                )}
+                <Box flex={1}>
+                  <Text color="textSecondary" numberOfLines={1}>
+                    {t('label.chatPreview.you', { text: lastMessage.text })}
+                  </Text>
+                </Box>
+              </Box>
             ) : (
-              <Text
-                textId="label.chatPreview.empty"
-                variant="textBodySub"
-                color="textSecondary"
-                numberOfLines={1}
-              />
+              <Text textId="label.chatPreview.empty" color="textSecondary" numberOfLines={1} />
             )}
           </Box>
-          <ChevronRightIcon width={20} height={20} iconColor="textTertiary" />
-        </Box>
+        </Card>
       )}
     </Pressable>
   );

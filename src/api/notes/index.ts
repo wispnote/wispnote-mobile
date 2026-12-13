@@ -1,1 +1,1 @@
-export { useCreateNote } from './notes.hooks';
+export { useCreateNote, useNotes } from './notes.hooks';

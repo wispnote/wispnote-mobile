@@ -33,4 +33,8 @@ export function isChatMessageFailed(status: ChatMessageStatus): boolean {
   return status === ChatMessageStatus.FAILED;
 }
 
+export function isChatMessageSent(status: ChatMessageStatus): boolean {
+  return status === ChatMessageStatus.SENT;
+}
+
 export default ChatMessageStatus;

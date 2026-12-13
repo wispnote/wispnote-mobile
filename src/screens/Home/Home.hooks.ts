@@ -1,11 +1,57 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
+import { useNoteGroups } from 'api/noteGroups';
+import { useNotes } from 'api/notes';
+import { useSources } from 'api/sources';
 import { useChatContext } from 'context/ChatProvider';
+import useHeaderButtons from 'hooks/useHeaderButtons';
 
-// Content shared from another app waits as a draft for the chat input. Home stays mounted under
-// every other screen, so it is the one place that can take the user there whenever a share arrives.
-function useOpenChatOnShare() {
+import { LATEST_NOTE_SOURCES_SIZE, LATEST_NOTES_SIZE } from './Home.constants';
+import { getLatestNotes } from './Home.helpers';
+
+export function useHomeNavigation() {
+  const navigation = useNavigation();
+
+  function openChat() {
+    navigation.navigate('Chat');
+  }
+
+  function openNotes() {
+    navigation.navigate('Dashboard', { screen: 'NotesStack' });
+  }
+
+  function openGroups() {
+    navigation.navigate('Dashboard', { screen: 'GroupsStack' });
+  }
+
+  return { openChat, openNotes, openGroups };
+}
+
+export function useHomeHeader() {
+  const navigation = useNavigation();
+  const { renderRightButtons } = useHeaderButtons();
+  const { openNotes } = useHomeNavigation();
+
+  useLayoutEffect(() => {
+    navigation.setOptions(
+      renderRightButtons([{ type: 'button', icon: 'searchMdIcon', onPress: openNotes }])
+    );
+  }, []);
+}
+
+export function useHomeData() {
+  const { data: noteGroups } = useNoteGroups();
+  const { data: notes } = useNotes({ options: { size: LATEST_NOTES_SIZE } });
+  const { data: sources } = useSources({ options: { size: LATEST_NOTE_SOURCES_SIZE } });
+
+  return {
+    noteGroups,
+    latestNotes: getLatestNotes(notes, sources),
+  };
+}
+
+export function useOpenChatOnShare() {
   const navigation = useNavigation();
   const { chatState } = useChatContext();
 
@@ -15,5 +61,3 @@ function useOpenChatOnShare() {
     }
   }, [chatState.sharedDraft]);
 }
-
-export default useOpenChatOnShare;

@@ -1,5 +1,5 @@
 import { TIconButtonSize } from 'components/core/IconButton/IconButton.types';
-import { ArrowLeftIcon } from 'components/Icons';
+import { ArrowLeftIcon, SearchMdIcon } from 'components/Icons';
 
 import IMAGES from 'constants/images';
 
@@ -11,6 +11,12 @@ export const HEADER_ICONS = {
     SVGIcon: ArrowLeftIcon,
     labelId: 'label.back',
     testID: 'backButton',
+  },
+  searchMdIcon: {
+    source: IMAGES.searchMdIcon,
+    SVGIcon: SearchMdIcon,
+    labelId: 'label.search',
+    testID: 'searchButton',
   },
 } satisfies Record<string, THeaderIcon>;
 
