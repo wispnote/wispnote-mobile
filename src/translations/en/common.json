@@ -115,9 +115,11 @@
   "label.savedFrom": "Saved from",
   "label.file": "File",
   "label.pages": "Pages",
-  "label.copied": "Copied",
   "button.open": "Open",
   "button.copyLink": "Copy link",
   "screens.sourceDetail.title": "Source",
-  "screens.sourceDetail.notes.empty": "No notes from this source yet."
+  "screens.sourceDetail.notes.empty": "No notes from this source yet.",
+  "label.linkCopied": "Link copied",
+  "screens.groupCreate.created": "Group created",
+  "screens.groupDetail.deleted": "Group deleted"
 }

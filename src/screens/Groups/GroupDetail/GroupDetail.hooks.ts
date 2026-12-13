@@ -8,6 +8,8 @@ import { useSources } from 'api/sources';
 import { popconfirmRef } from 'App';
 import { NOTE_SOURCES_SIZE } from 'constants/notes';
 import getNotesWithSources from 'helpers/getNotesWithSources';
+import toaster from 'helpers/toaster';
+import { TRequestError } from 'types/common';
 
 import { GROUP_NOTES_SIZE } from './GroupDetail.constants';
 import { TUseGroupDetailParams } from './GroupDetail.types';
@@ -39,11 +41,17 @@ export function useHandleDeleteNoteGroup({ noteGroupId }: TUseGroupDetailParams)
   const queryClient = useQueryClient();
   const { deleteNoteGroup, isPending: isDeleting } = useDeleteNoteGroup({
     onSuccess: handleDeleteSuccess,
+    onError: handleDeleteError,
   });
 
   function handleDeleteSuccess() {
     queryClient.invalidateQueries({ queryKey: noteGroupKeys.list() });
     navigation.goBack();
+    toaster.success({ titleId: 'screens.groupDetail.deleted' });
+  }
+
+  function handleDeleteError(error?: TRequestError) {
+    toaster.error({ titleId: error?.data?.errorMessage ?? 'errors.unexpectedError' });
   }
 
   function handleDeletePressed() {

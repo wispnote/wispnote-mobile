@@ -6,6 +6,7 @@ import { TNoteGroupFormData } from 'components/Forms/NoteGroupForm/NoteGroupForm
 
 import { useCreateNoteGroup } from 'api/noteGroups';
 import noteGroupKeys from 'api/noteGroups/noteGroups.queries';
+import toaster from 'helpers/toaster';
 import { TI18nId, TRequestError } from 'types/common';
 
 function useHandleCreateNoteGroup() {
@@ -20,6 +21,7 @@ function useHandleCreateNoteGroup() {
   function handleCreateSuccess() {
     queryClient.invalidateQueries({ queryKey: noteGroupKeys.list() });
     navigation.goBack();
+    toaster.success({ titleId: 'screens.groupCreate.created' });
   }
 
   function handleCreateError(error?: TRequestError) {

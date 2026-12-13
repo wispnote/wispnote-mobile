@@ -1,12 +1,12 @@
 import React from 'react';
 
 import Box from 'components/core/Box';
-import { CheckIcon, Globe01Icon, Link03Icon } from 'components/Icons';
+import { Globe01Icon, Link03Icon } from 'components/Icons';
 
 import { TSourceDetailActionsProps } from '../SourceDetail.types';
 import SourceDetailActionButton from './SourceDetailActionButton';
 
-function SourceDetailActions({ isCopied, onOpenPress, onCopyPress }: TSourceDetailActionsProps) {
+function SourceDetailActions({ onOpenPress, onCopyPress }: TSourceDetailActionsProps) {
   return (
     <Box flexDirection="row" justifyContent="center" gap="xxl">
       <SourceDetailActionButton
@@ -16,8 +16,8 @@ function SourceDetailActions({ isCopied, onOpenPress, onCopyPress }: TSourceDeta
         testID="sourceOpenButton"
       />
       <SourceDetailActionButton
-        icon={isCopied ? CheckIcon : Link03Icon}
-        labelId={isCopied ? 'label.copied' : 'button.copyLink'}
+        icon={Link03Icon}
+        labelId="button.copyLink"
         onPress={onCopyPress}
         testID="sourceCopyLinkButton"
       />

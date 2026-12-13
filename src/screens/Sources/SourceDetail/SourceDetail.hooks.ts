@@ -1,14 +1,13 @@
-import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 
 import { useNotes } from 'api/notes';
 import { useSources } from 'api/sources';
 import { NOTE_SOURCES_SIZE } from 'constants/notes';
-import { NOOP } from 'constants/noop';
 import getNotesWithSources from 'helpers/getNotesWithSources';
+import toaster from 'helpers/toaster';
 
-import { COPIED_FEEDBACK_MS, SOURCE_NOTES_SIZE } from './SourceDetail.constants';
+import { SOURCE_NOTES_SIZE } from './SourceDetail.constants';
 import { isWebUrl } from './SourceDetail.helpers';
 import { TUseSourceDetailParams, TUseSourceLinkActionsParams } from './SourceDetail.types';
 
@@ -34,31 +33,23 @@ export function useSourceDetail({ sourceId }: TUseSourceDetailParams) {
 }
 
 export function useSourceLinkActions({ url }: TUseSourceLinkActionsParams) {
-  const [isCopied, setIsCopied] = useState(false);
-
-  useEffect(() => {
-    if (!isCopied) {
-      return undefined;
-    }
-
-    const timeout = setTimeout(() => setIsCopied(false), COPIED_FEEDBACK_MS);
-
-    return () => clearTimeout(timeout);
-  }, [isCopied]);
+  function handleLinkError() {
+    toaster.error({ titleId: 'errors.unexpectedError' });
+  }
 
   function handleOpenPress() {
     if (isWebUrl(url)) {
-      Linking.openURL(url).catch(NOOP);
+      Linking.openURL(url).catch(handleLinkError);
     }
   }
 
   function handleCopyPress() {
     if (isWebUrl(url)) {
       Clipboard.setStringAsync(url)
-        .then(() => setIsCopied(true))
-        .catch(NOOP);
+        .then(() => toaster.success({ titleId: 'label.linkCopied' }))
+        .catch(handleLinkError);
     }
   }
 
-  return { hasLink: isWebUrl(url), isCopied, handleOpenPress, handleCopyPress };
+  return { hasLink: isWebUrl(url), handleOpenPress, handleCopyPress };
 }
