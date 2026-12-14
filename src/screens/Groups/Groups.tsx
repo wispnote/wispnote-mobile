@@ -6,6 +6,7 @@ import ListErrorContent from 'components/ListErrorContent';
 import ListLoadingContent from 'components/ListLoadingContent';
 import NoteGroupCard from 'components/NoteGroupCard';
 
+import { useOpenAutomationGroupIds } from 'api/automations';
 import { useNoteGroups } from 'api/noteGroups';
 import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
 import useTabHeaderOptions from 'hooks/useTabHeaderOptions';
@@ -16,6 +17,9 @@ import GroupsEmpty from './views/GroupsEmpty';
 
 function Groups({ navigation }: TNavigationProps<'Groups'>) {
   const { data: noteGroups, isLoading, isError, refetch } = useNoteGroups();
+  const { data: openAutomationGroupIds } = useOpenAutomationGroupIds({
+    options: { noteGroupIds: noteGroups.map(({ id }) => id) },
+  });
 
   useTabHeaderOptions();
   useGroupsHeader();
@@ -25,7 +29,13 @@ function Groups({ navigation }: TNavigationProps<'Groups'>) {
   }
 
   function renderNoteGroup({ item }: ListRenderItemInfo<TNoteGroup>) {
-    return <NoteGroupCard noteGroup={item} onPress={handleNoteGroupPress} />;
+    return (
+      <NoteGroupCard
+        noteGroup={item}
+        hasOpenAutomation={openAutomationGroupIds.includes(item.id)}
+        onPress={handleNoteGroupPress}
+      />
+    );
   }
 
   if (isLoading) {
@@ -45,6 +55,7 @@ function Groups({ navigation }: TNavigationProps<'Groups'>) {
   return (
     <FlashList
       data={noteGroups}
+      extraData={openAutomationGroupIds}
       keyExtractor={(noteGroup) => noteGroup.id}
       renderItem={renderNoteGroup}
       testID="groupsList"

@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { TNoteGroupSelectModalRef } from 'modals/NoteGroupSelectModal/NoteGroupSelectModal.types';
 
+import { useOpenAutomationGroupIds } from 'api/automations';
 import { useAddNoteToGroup, useNoteGroups } from 'api/noteGroups';
 import noteGroupKeys from 'api/noteGroups/noteGroups.queries';
 import {
@@ -162,6 +163,9 @@ export function useHandleNoteGroups({ note }: TUseHandleNoteGroupsParams) {
   const navigation = useNavigation();
   const queryClient = useQueryClient();
   const { data: noteGroups } = useNoteGroups();
+  const { data: openAutomationGroupIds } = useOpenAutomationGroupIds({
+    options: { noteGroupIds: note.noteGroups.map(({ id }) => id) },
+  });
   const noteGroupSelectModalRef = useRef<TNoteGroupSelectModalRef>(null);
   const { addNoteToGroup } = useAddNoteToGroup({
     onSuccess: handleAddSuccess,
@@ -202,7 +206,7 @@ export function useHandleNoteGroups({ note }: TUseHandleNoteGroupsParams) {
 
   return {
     noteGroupSelectModalRef,
-    groupItems: getNoteDetailGroupItems({ note, noteGroups }),
+    groupItems: getNoteDetailGroupItems({ note, noteGroups, openAutomationGroupIds }),
     handleAddToGroupPressed,
     handleGroupPressed,
   };

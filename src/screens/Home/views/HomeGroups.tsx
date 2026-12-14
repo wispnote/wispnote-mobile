@@ -9,7 +9,12 @@ import spacing from 'theme/spacing';
 import { THomeGroupsProps } from '../Home.types';
 import HomeSectionTitle from './HomeSectionTitle';
 
-function HomeGroups({ noteGroups, onSeeAllPress, onNoteGroupPress }: THomeGroupsProps) {
+function HomeGroups({
+  noteGroups,
+  openAutomationGroupIds,
+  onSeeAllPress,
+  onNoteGroupPress,
+}: THomeGroupsProps) {
   return (
     <Box gap="sm">
       <Box px="xs">
@@ -24,6 +29,7 @@ function HomeGroups({ noteGroups, onSeeAllPress, onNoteGroupPress }: THomeGroups
           <NoteGroupCardCompact
             key={noteGroup.id}
             noteGroup={noteGroup}
+            hasOpenAutomation={openAutomationGroupIds.includes(noteGroup.id)}
             onPress={onNoteGroupPress}
           />
         ))}

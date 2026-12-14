@@ -1,7 +1,9 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Box from 'components/core/Box';
 import Text from 'components/core/Text';
+import NoteGroupAutomationChip from 'components/NoteGroupAutomationChip';
 import NoteGroupCardBase from 'components/NoteGroupCardBase';
 
 import {
@@ -10,7 +12,11 @@ import {
 } from './NoteGroupCardCompact.constants';
 import { TNoteGroupCardCompactProps } from './NoteGroupCardCompact.types';
 
-function NoteGroupCardCompact({ noteGroup, onPress }: TNoteGroupCardCompactProps) {
+function NoteGroupCardCompact({
+  noteGroup,
+  hasOpenAutomation = false,
+  onPress,
+}: TNoteGroupCardCompactProps) {
   const { t } = useTranslation();
 
   return (
@@ -22,9 +28,12 @@ function NoteGroupCardCompact({ noteGroup, onPress }: TNoteGroupCardCompactProps
       <Text variant="titleSubsection" color="textOnColor" numberOfLines={2}>
         {noteGroup.title}
       </Text>
-      <Text variant="textBodySub" color="textOnColor">
-        {t('label.noteCount', { count: noteGroup.noteCount })}
-      </Text>
+      <Box flexDirection="row" alignItems="center" justifyContent="space-between" gap="s">
+        <Text variant="textBodySub" color="textOnColor">
+          {t('label.noteCount', { count: noteGroup.noteCount })}
+        </Text>
+        {hasOpenAutomation && <NoteGroupAutomationChip />}
+      </Box>
     </NoteGroupCardBase>
   );
 }

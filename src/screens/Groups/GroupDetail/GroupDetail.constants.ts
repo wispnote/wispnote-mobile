@@ -1,1 +1,7 @@
 export const GROUP_NOTES_SIZE = 5;
+
+export const AUTOMATION_ROW_MIN_HEIGHT = 64;
+export const AUTOMATION_ROW_PRESSED_OPACITY = 0.7;
+export const AUTOMATION_ROW_CHEVRON_SIZE = 20;
+export const AUTOMATION_EDIT_HIT_SLOP = 8;
+export const AUTOMATION_RULE_MAX_LINES = 2;

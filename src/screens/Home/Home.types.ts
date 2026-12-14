@@ -13,6 +13,7 @@ export type THomeSectionTitleProps = {
 
 export type THomeGroupsProps = {
   noteGroups: TNoteGroup[];
+  openAutomationGroupIds: string[];
   onSeeAllPress: () => void;
   onNoteGroupPress: (noteGroup: TNoteGroup) => void;
 };
