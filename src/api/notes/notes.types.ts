@@ -2,6 +2,7 @@ import EnrichmentStatus from 'enums/EnrichmentStatus';
 import NoteKind from 'enums/NoteKind';
 import NoteSearchMode from 'enums/NoteSearchMode';
 import SourceKind from 'enums/SourceKind';
+import Weekday from 'enums/Weekday';
 
 export type TNoteSource = {
   kind: SourceKind;
@@ -65,4 +66,15 @@ export type TCreateNoteRequestParams = {
   location?: Record<string, unknown>;
   windowTitle?: string;
   rawCapture?: Record<string, unknown>;
+};
+
+export type TNoteWeekdayVolume = {
+  dayOfWeek: Weekday;
+  noteCount: number;
+};
+
+export type TNoteVolume = {
+  current: TNoteWeekdayVolume[];
+  average: TNoteWeekdayVolume[];
+  monthNoteCount: number;
 };

@@ -122,6 +122,7 @@ export function useHandleDeleteNote({ noteId }: TUseNoteDetailParams) {
   function handleDeleteSuccess() {
     chatDispatch.removeMessagesByNoteId(noteId);
     queryClient.invalidateQueries({ queryKey: noteKeys.list() });
+    queryClient.invalidateQueries({ queryKey: noteKeys.volume() });
     queryClient.invalidateQueries({ queryKey: sourceKeys.list() });
     queryClient.invalidateQueries({ queryKey: noteGroupKeys.all });
     navigation.goBack();

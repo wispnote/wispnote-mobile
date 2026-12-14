@@ -55,7 +55,7 @@ export default GroupDetail;
 
 const styles = StyleSheet.create({
   content: {
-    gap: spacing.m,
+    gap: spacing.l,
     paddingBottom: spacing.l,
   },
 });

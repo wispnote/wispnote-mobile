@@ -10,6 +10,7 @@ const API_ENDPOINT = {
   MEMBER_FEATURE_FLAGS: '/v1/members/me/feature-flags',
   NOTES: '/v1/notes',
   NOTE_DETAIL: '/v1/notes/{noteId}',
+  NOTE_VOLUME: '/v1/notes/volume',
   SOURCES: '/v1/sources',
   NOTE_GROUPS: '/v1/note-groups',
   NOTE_GROUP_DETAIL: '/v1/note-groups/{noteGroupId}',
