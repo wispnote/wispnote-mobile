@@ -10,6 +10,7 @@ export type TChatState = {
 export type TChatDispatch = {
   addMessage: (message: TChatMessage) => void;
   updateMessage: (id: string, changes: Partial<TChatMessage>) => void;
+  removeMessagesByNoteId: (noteId: string) => void;
   setSharedDraft: (text: string) => void;
   clearSharedDraft: () => void;
   clear: () => void;

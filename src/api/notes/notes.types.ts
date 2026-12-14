@@ -45,6 +45,14 @@ export type TNotesListOptions = TNotesFilterParams & {
   size?: number;
 };
 
+export type TNoteDetailRequestParams = {
+  noteId: string;
+};
+
+export type TUpdateNoteRequestParams = TNoteDetailRequestParams & {
+  userNote: string;
+};
+
 export type TCreateNoteRequestParams = {
   source: TNoteSource;
   kind: NoteKind;

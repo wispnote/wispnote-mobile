@@ -8,14 +8,19 @@ import NoteGroupCard from 'components/NoteGroupCard';
 import NoteListCard from 'components/NoteListCard';
 import ScrollView from 'components/ScrollView';
 
+import { TNote } from 'api/notes/notes.types';
 import { TNavigationProps } from 'screens/AppNavigation.types';
 import spacing from 'theme/spacing';
 
 import { useGroupDetail, useHandleDeleteNoteGroup } from './GroupDetail.hooks';
 
-function GroupDetail({ route: { params } }: TNavigationProps<'GroupDetail'>) {
+function GroupDetail({ navigation, route: { params } }: TNavigationProps<'GroupDetail'>) {
   const { noteGroup, notes, isNotesLoading, isLoading, isError, refetch } = useGroupDetail(params);
   const { handleDeletePressed, isDeleting } = useHandleDeleteNoteGroup(params);
+
+  function handleNotePress(note: TNote) {
+    navigation.navigate('NoteDetail', { noteId: note.id });
+  }
 
   if (isLoading) {
     return <ListLoadingContent />;
@@ -34,6 +39,7 @@ function GroupDetail({ route: { params } }: TNavigationProps<'GroupDetail'>) {
         notes={notes}
         isLoading={isNotesLoading}
         emptyTextId="screens.groupDetail.notes.empty"
+        onNotePress={handleNotePress}
       />
       <DangerCardButton
         labelId="button.deleteGroup"

@@ -16,18 +16,23 @@ import ChatMessageFooter from './ChatMessageFooter';
 import ChatMessageLink from './ChatMessageLink';
 import ChatMessageText from './ChatMessageText';
 
-function ChatMessage({ message, onRetry }: TChatMessageProps) {
+function ChatMessage({ message, onRetry, onPress }: TChatMessageProps) {
   const isFailed = isChatMessageFailed(message.status);
   const { url, text } = splitTextAndUrl(message.text);
 
   function handlePress() {
-    onRetry?.(message);
+    if (isFailed) {
+      onRetry?.(message);
+      return;
+    }
+
+    onPress?.(message);
   }
 
   return (
     <Pressable
       style={styles.container}
-      disabled={!isFailed}
+      disabled={!isFailed && !message.noteId}
       onPress={handlePress}
       testID="chatMessage">
       <Box

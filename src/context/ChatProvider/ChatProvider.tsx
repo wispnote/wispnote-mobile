@@ -55,6 +55,13 @@ function ChatProvider({ children }: TChildrenOnly): ReactElement {
     }));
   }
 
+  function removeMessagesByNoteId(noteId: string) {
+    setState((prevState) => ({
+      ...prevState,
+      messages: prevState.messages.filter((message) => message.noteId !== noteId),
+    }));
+  }
+
   function setSharedDraft(text: string) {
     setState((prevState) => ({ ...prevState, sharedDraft: text }));
   }
@@ -72,6 +79,7 @@ function ChatProvider({ children }: TChildrenOnly): ReactElement {
     chatDispatch: {
       addMessage,
       updateMessage,
+      removeMessagesByNoteId,
       setSharedDraft,
       clearSharedDraft,
       clear,

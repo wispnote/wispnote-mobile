@@ -4,6 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useNoteGroups } from 'api/noteGroups';
 import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
 import { useNotes } from 'api/notes';
+import { TNote } from 'api/notes/notes.types';
 import { useSources } from 'api/sources';
 import { NOTE_SOURCES_SIZE } from 'constants/notes';
 import { useChatContext } from 'context/ChatProvider';
@@ -31,7 +32,11 @@ export function useHomeNavigation() {
     navigation.navigate('GroupDetail', { noteGroupId: noteGroup.id });
   }
 
-  return { openChat, openNotes, openGroups, openNoteGroup };
+  function openNote(note: TNote) {
+    navigation.navigate('NoteDetail', { noteId: note.id });
+  }
+
+  return { openChat, openNotes, openGroups, openNoteGroup, openNote };
 }
 
 export function useHomeHeader() {

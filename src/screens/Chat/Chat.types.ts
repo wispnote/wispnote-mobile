@@ -24,11 +24,13 @@ export type TChatMessageListProps = {
   messages: TChatMessage[];
   topInset: number;
   onRetry: (message: TChatMessage) => void;
+  onMessagePress: (message: TChatMessage) => void;
 };
 
 export type TChatMessageProps = {
   message: TChatMessage;
   onRetry?: (message: TChatMessage) => void;
+  onPress?: (message: TChatMessage) => void;
 };
 
 export type TChatMessageFooterProps = Pick<TChatMessage, 'status' | 'createdAt'>;

@@ -11,6 +11,7 @@ export const INITIAL_STATE: TChatState = {
 export const INITIAL_DISPATCH: TChatDispatch = {
   addMessage: NOOP,
   updateMessage: NOOP,
+  removeMessagesByNoteId: NOOP,
   setSharedDraft: NOOP,
   clearSharedDraft: NOOP,
   clear: NOOP,

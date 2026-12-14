@@ -1,7 +1,8 @@
 # Modals
 
-Pick the first that fits. `PopconfirmModal` and `Toaster` are built; `AlertModal` and custom modals
-are not, so build each with the first feature that needs it.
+Pick the first that fits. `PopconfirmModal`, `Toaster` and the first custom modal
+(`modals/NoteGroupSelectModal`) are built; `AlertModal` is not, so build it with the first feature
+that needs it.
 
 | Need | Use | How |
 | --- | --- | --- |
@@ -26,27 +27,30 @@ still reports failures.
 ## Custom modals
 
 ```tsx
-function NoteGroupSelectModal(
-  _: unknown,
-  ref: TUseDetachModalRefParams<TNoteGroupSelectModalState>['ref']
-) {
-  const { detachModalRef, state, hideModal } = useDetachModalRef({ ref });
+function NoteGroupSelectModal({ ref }: TNoteGroupSelectModalProps) {
+  const { detachModalRef, state, hideModal, clearState } =
+    useDetachModalRef<TNoteGroupSelectModalState>({ ref });
 
   return (
-    <DetachModal ref={detachModalRef}>
-      <ModalLayout titleId="modals.noteGroupSelect.title" onCancel={hideModal}>
-        {/* content */}
-      </ModalLayout>
+    <DetachModal ref={detachModalRef} onDismiss={clearState}>
+      {state && (
+        <>
+          <Text textId="modals.noteGroupSelect.title" variant="titleSection" />
+          {/* content */}
+        </>
+      )}
     </DetachModal>
   );
 }
 
-export default forwardRef(NoteGroupSelectModal);
+export default NoteGroupSelectModal;
 ```
 
-The screen holds a ref, renders the modal once, and opens it with data and callbacks:
-`modalRef.current?.show({ selectedId, onSelect })`. The state type is
-`T[Name]ModalState` in `NameModal.types.ts`.
+`hooks/useDetachModalRef` gives the modal its `show(state)` / `hide()` handle and keeps the state it
+was opened with. The screen holds a ref, renders the modal once, and opens it with data and
+callbacks: `modalRef.current?.show({ noteGroups, onSelect })`. The state type is
+`T[Name]ModalState` and the ref type `T[Name]ModalRef`, both in `NameModal.types.ts`. A modal does
+not fetch; the screen passes the data in.
 
 ## Do not
 

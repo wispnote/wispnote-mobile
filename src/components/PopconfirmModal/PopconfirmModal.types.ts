@@ -1,7 +1,9 @@
-import { Ref } from 'react';
-
 import { TButtonProps } from 'components/core/Button/Button.types';
 
+import {
+  TDetachModalHandle,
+  TUseDetachModalRefParams,
+} from 'hooks/useDetachModalRef/useDetachModalRef.types';
 import { TI18nId } from 'types/common';
 
 export type TPopconfirmVariant = 'danger' | 'default';
@@ -18,14 +20,9 @@ export type TPopconfirmModalState = {
   onCancel?: () => void;
 };
 
-export type TPopconfirmModalRef = {
-  show: (state: TPopconfirmModalState) => void;
-  hide: () => void;
-};
+export type TPopconfirmModalRef = TDetachModalHandle<TPopconfirmModalState>;
 
-export type TPopconfirmModalProps = {
-  ref?: Ref<TPopconfirmModalRef>;
-};
+export type TPopconfirmModalProps = TUseDetachModalRefParams<TPopconfirmModalState>;
 
 export type TPopconfirmButtonsProps = {
   type: TPopconfirmVariant;

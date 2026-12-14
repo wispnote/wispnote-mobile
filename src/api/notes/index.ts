@@ -1,1 +1,7 @@
-export { useCreateNote, useNotes } from './notes.hooks';
+export {
+  useCreateNote,
+  useNotes,
+  useNoteDetail,
+  useUpdateNote,
+  useDeleteNote,
+} from './notes.hooks';

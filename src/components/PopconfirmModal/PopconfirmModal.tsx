@@ -1,30 +1,20 @@
-import React, { useImperativeHandle, useRef, useState } from 'react';
+import React from 'react';
 
 import DetachModal from 'components/core/DetachModal';
-import { TDetachModalRef } from 'components/core/DetachModal/DetachModal.types';
 import Text from 'components/core/Text';
+
+import useDetachModalRef from 'hooks/useDetachModalRef';
 
 import { TPopconfirmModalProps, TPopconfirmModalState } from './PopconfirmModal.types';
 import PopconfirmButtons from './views/PopconfirmButtons';
 
 function PopconfirmModal({ ref }: TPopconfirmModalProps) {
-  const detachModalRef = useRef<TDetachModalRef>(null);
-  const [modalState, setModalState] = useState<TPopconfirmModalState>();
-
-  useImperativeHandle(ref, () => ({ show: showModal, hide: hideModal }), []);
-
-  function showModal(state: TPopconfirmModalState) {
-    setModalState(state);
-    detachModalRef.current?.present();
-  }
-
-  function hideModal() {
-    detachModalRef.current?.dismiss();
-  }
-
-  function handleDismiss() {
-    setModalState(undefined);
-  }
+  const {
+    detachModalRef,
+    state: modalState,
+    hideModal,
+    clearState,
+  } = useDetachModalRef<TPopconfirmModalState>({ ref });
 
   function handleCancel() {
     modalState?.onCancel?.();
@@ -32,7 +22,7 @@ function PopconfirmModal({ ref }: TPopconfirmModalProps) {
   }
 
   return (
-    <DetachModal ref={detachModalRef} onDismiss={handleDismiss}>
+    <DetachModal ref={detachModalRef} onDismiss={clearState}>
       {modalState && (
         <>
           <Text textId={modalState.titleId} variant="titleSection" />

@@ -6,7 +6,7 @@ import NoteItem from 'components/NoteItem';
 import { THomeLatestNotesProps } from '../Home.types';
 import HomeSectionTitle from './HomeSectionTitle';
 
-function HomeLatestNotes({ latestNotes, onSeeAllPress }: THomeLatestNotesProps) {
+function HomeLatestNotes({ latestNotes, onSeeAllPress, onNotePress }: THomeLatestNotesProps) {
   return (
     <Card pb="xs">
       <HomeSectionTitle
@@ -15,7 +15,7 @@ function HomeLatestNotes({ latestNotes, onSeeAllPress }: THomeLatestNotesProps) 
         testID="homeLatestNotesTitle"
       />
       {latestNotes.map(({ note, source }) => (
-        <NoteItem key={note.id} note={note} source={source} />
+        <NoteItem key={note.id} note={note} source={source} onPress={onNotePress} />
       ))}
     </Card>
   );

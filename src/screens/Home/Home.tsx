@@ -15,7 +15,7 @@ import HomeLatestNotes from './views/HomeLatestNotes';
 function Home() {
   const { chatState } = useChatContext();
   const { noteGroups, latestNotes } = useHomeData();
-  const { openChat, openNotes, openGroups, openNoteGroup } = useHomeNavigation();
+  const { openChat, openNotes, openGroups, openNoteGroup, openNote } = useHomeNavigation();
   const lastMessage = chatState.messages[chatState.messages.length - 1];
 
   useTabHeaderOptions();
@@ -33,7 +33,11 @@ function Home() {
         />
       )}
       {latestNotes.length > 0 && (
-        <HomeLatestNotes latestNotes={latestNotes} onSeeAllPress={openNotes} />
+        <HomeLatestNotes
+          latestNotes={latestNotes}
+          onSeeAllPress={openNotes}
+          onNotePress={openNote}
+        />
       )}
     </ScrollView>
   );

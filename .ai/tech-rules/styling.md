@@ -43,7 +43,8 @@ const styles = StyleSheet.create({
 ## Theme keys
 
 - Spacing: `none 0`, `xxs 2`, `xs 4`, `s 8`, `sm 12`, `m 16`, `ml 20`, `l 24`, `xl 32`, `xxl 40`.
-- Text variants: `titleSection`, `titleSubsection`, `textBodyBold`, `textBody`, `textBodySubBold`,
+- Text variants: `titleSection`, `titleSubsection`, `textBodyBold`, `textBody`, `textQuote`
+  (a highlighted passage, in a serif), `textBodySubBold`,
   `textBodySub`, `textBodySmallBold`, `textBodySmall`, `caption`.
 - Colours: the keys of `TThemeColorKey` in `src/theme/theme.types.ts`. There are three palettes
   (Graphite, Linen, Ink & Alabaster), each light and dark, in `src/theme/palettes/`, mirroring the

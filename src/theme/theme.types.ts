@@ -82,6 +82,7 @@ export type TTextVariantKeys =
   | 'titleSubsection'
   | 'textBodyBold'
   | 'textBody'
+  | 'textQuote'
   | 'textBodySubBold'
   | 'textBodySub'
   | 'textBodySmallBold'
