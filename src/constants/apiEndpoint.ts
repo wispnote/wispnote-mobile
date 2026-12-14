@@ -12,6 +12,8 @@ const API_ENDPOINT = {
   NOTE_DETAIL: '/v1/notes/{noteId}',
   NOTE_VOLUME: '/v1/notes/volume',
   SOURCES: '/v1/sources',
+  AUTOMATIONS: '/v1/automations',
+  AUTOMATION_DETAIL: '/v1/automations/{automationId}',
   NOTE_GROUPS: '/v1/note-groups',
   NOTE_GROUP_DETAIL: '/v1/note-groups/{noteGroupId}',
   NOTE_GROUP_NOTES: '/v1/note-groups/{noteGroupId}/notes',

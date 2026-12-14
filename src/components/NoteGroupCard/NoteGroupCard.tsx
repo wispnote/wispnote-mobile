@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import Box from 'components/core/Box';
 import Text from 'components/core/Text';
+import NoteGroupAutomationChip from 'components/NoteGroupAutomationChip';
 import NoteGroupCardBase from 'components/NoteGroupCardBase';
 
 import {
@@ -11,7 +12,7 @@ import {
 } from './NoteGroupCard.constants';
 import { TNoteGroupCardProps } from './NoteGroupCard.types';
 
-function NoteGroupCard({ noteGroup, onPress }: TNoteGroupCardProps) {
+function NoteGroupCard({ noteGroup, hasOpenAutomation = false, onPress }: TNoteGroupCardProps) {
   const { t } = useTranslation();
 
   return (
@@ -32,9 +33,12 @@ function NoteGroupCard({ noteGroup, onPress }: TNoteGroupCardProps) {
           </Box>
         )}
       </Box>
-      <Text variant="textBodySub" color="textOnColor">
-        {t('label.noteCount', { count: noteGroup.noteCount })}
-      </Text>
+      <Box flexDirection="row" alignItems="center" justifyContent="space-between" gap="s">
+        <Text variant="textBodySub" color="textOnColor">
+          {t('label.noteCount', { count: noteGroup.noteCount })}
+        </Text>
+        {hasOpenAutomation && <NoteGroupAutomationChip />}
+      </Box>
     </NoteGroupCardBase>
   );
 }

@@ -12,10 +12,25 @@ import { TNote } from 'api/notes/notes.types';
 import { TNavigationProps } from 'screens/AppNavigation.types';
 import spacing from 'theme/spacing';
 
-import { useGroupDetail, useHandleDeleteNoteGroup } from './GroupDetail.hooks';
+import {
+  useGroupDetail,
+  useGroupDetailAutomation,
+  useHandleDeleteNoteGroup,
+} from './GroupDetail.hooks';
+import GroupDetailAutomation from './views/GroupDetailAutomation';
 
 function GroupDetail({ navigation, route: { params } }: TNavigationProps<'GroupDetail'>) {
   const { noteGroup, notes, isNotesLoading, isLoading, isError, refetch } = useGroupDetail(params);
+  const {
+    rule,
+    isRuleEnabled,
+    isRuleEditable,
+    hasOpenAutomation,
+    isAutomationLoading,
+    isToggling,
+    handleToggle,
+    handleEditPressed,
+  } = useGroupDetailAutomation(params);
   const { handleDeletePressed, isDeleting } = useHandleDeleteNoteGroup(params);
 
   function handleNotePress(note: TNote) {
@@ -34,7 +49,17 @@ function GroupDetail({ navigation, route: { params } }: TNavigationProps<'GroupD
 
   return (
     <ScrollView contentStyle={styles.content}>
-      <NoteGroupCard noteGroup={noteGroup} />
+      <NoteGroupCard noteGroup={noteGroup} hasOpenAutomation={hasOpenAutomation} />
+      {!isAutomationLoading && (
+        <GroupDetailAutomation
+          rule={rule}
+          isEnabled={isRuleEnabled}
+          isEditable={isRuleEditable}
+          isToggling={isToggling}
+          onToggle={handleToggle}
+          onEditPress={handleEditPressed}
+        />
+      )}
       <NoteListCard
         notes={notes}
         isLoading={isNotesLoading}

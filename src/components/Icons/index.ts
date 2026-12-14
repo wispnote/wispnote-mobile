@@ -18,3 +18,4 @@ export { default as SparklesIcon } from './views/SparklesIcon';
 export { default as User01Icon } from './views/User01Icon';
 export { default as WispLogoIcon } from './views/WispLogoIcon';
 export { default as XCloseIcon } from './views/XCloseIcon';
+export { default as ZapIcon } from './views/ZapIcon';

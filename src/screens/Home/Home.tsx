@@ -17,7 +17,7 @@ import HomeVolume from './views/HomeVolume';
 
 function Home() {
   const { chatState } = useChatContext();
-  const { noteGroups, noteVolume, latestNotes } = useHomeData();
+  const { noteGroups, openAutomationGroupIds, noteVolume, latestNotes } = useHomeData();
   const { openChat, openNotes, openGroups, openNoteGroup, openNote } = useHomeNavigation();
   const lastMessage = chatState.messages[chatState.messages.length - 1];
 
@@ -32,6 +32,7 @@ function Home() {
       {noteGroups.length > 0 && (
         <HomeGroups
           noteGroups={noteGroups}
+          openAutomationGroupIds={openAutomationGroupIds}
           onSeeAllPress={openGroups}
           onNoteGroupPress={openNoteGroup}
         />

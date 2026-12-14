@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
+import { useOpenAutomationGroupIds } from 'api/automations';
 import { useNoteGroups } from 'api/noteGroups';
 import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
 import { useNotes, useNoteVolume } from 'api/notes';
@@ -56,9 +57,13 @@ export function useHomeData() {
   const { data: notes } = useNotes({ options: { size: LATEST_NOTES_SIZE } });
   const { data: sources } = useSources({ options: { size: NOTE_SOURCES_SIZE } });
   const { data: noteVolume } = useNoteVolume();
+  const { data: openAutomationGroupIds } = useOpenAutomationGroupIds({
+    options: { noteGroupIds: noteGroups.map(({ id }) => id) },
+  });
 
   return {
     noteGroups,
+    openAutomationGroupIds,
     noteVolume,
     latestNotes: getNotesWithSources(notes, sources),
   };

@@ -4,4 +4,7 @@ export type TGroupsScreensParams = {
   GroupDetail: {
     noteGroupId: string;
   };
+  GroupAutomation: {
+    noteGroupId: string;
+  };
 };

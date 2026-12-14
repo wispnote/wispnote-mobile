@@ -22,16 +22,26 @@ export type TUseHandleNoteGroupsParams = {
 export type TNoteDetailGroupItem = {
   noteGroup: TNoteGroupReference;
   noteCount?: number;
+  hasOpenAutomation: boolean;
 };
 
-export type TGetNoteDetailGroupItemsParams = {
+export type TGetSelectableNoteGroupsParams = {
   note: TNoteDetail;
   noteGroups: TNoteGroup[];
+};
+
+export type TGetNoteDetailGroupItemsParams = TGetSelectableNoteGroupsParams & {
+  openAutomationGroupIds: string[];
 };
 
 export type TGetNoteSourceSubtitleParams = {
   note: TNote;
   sourceLabel: string;
+};
+
+export type TGetNoteGroupSubtitleParams = {
+  groupLabel: string;
+  automationLabel?: string;
 };
 
 export type TNoteDetailContentProps = {

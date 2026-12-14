@@ -21,6 +21,7 @@ import Register from 'screens/Auth/Register';
 import SignIn from 'screens/Auth/SignIn';
 import VerifyEmail from 'screens/Auth/VerifyEmail';
 import Chat from 'screens/Chat';
+import GroupAutomation from 'screens/Groups/GroupAutomation';
 import GroupCreate from 'screens/Groups/GroupCreate';
 import GroupDetail from 'screens/Groups/GroupDetail';
 import NoteDetail from 'screens/Notes/NoteDetail';
@@ -92,6 +93,11 @@ function AppNavigation() {
           name="GroupDetail"
           component={GroupDetail}
           options={{ title: t('screens.groupDetail.title') }}
+        />
+        <RootStack.Screen
+          name="GroupAutomation"
+          component={GroupAutomation}
+          options={{ title: t('screens.groupAutomation.title') }}
         />
         <RootStack.Screen
           name="NoteDetail"
