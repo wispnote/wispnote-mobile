@@ -5,6 +5,11 @@ export type TNoteGroup = {
   noteCount: number;
 };
 
+export type TNoteGroupReference = {
+  id: string;
+  title: string;
+};
+
 export type TNoteGroupDetailRequestParams = {
   noteGroupId: string;
 };

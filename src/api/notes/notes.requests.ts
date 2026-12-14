@@ -6,6 +6,7 @@ import { TCommonResponse, TPaginatedResponse, TPaginationRequestParams } from 't
 import {
   TCreateNoteRequestParams,
   TNote,
+  TNoteDetail,
   TNoteDetailRequestParams,
   TNoteVolume,
   TNotesFilterParams,
@@ -32,8 +33,8 @@ export async function requestNotes({
 
 export async function requestNoteDetail({
   noteId,
-}: TNoteDetailRequestParams): Promise<TCommonResponse<TNote>> {
-  const response = await Api.get<TCommonResponse<TNote>>(
+}: TNoteDetailRequestParams): Promise<TCommonResponse<TNoteDetail>> {
+  const response = await Api.get<TCommonResponse<TNoteDetail>>(
     replaceUrlParams(API_ENDPOINT.NOTE_DETAIL, { noteId })
   );
   return response.data;
