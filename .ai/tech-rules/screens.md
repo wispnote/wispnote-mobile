@@ -71,6 +71,9 @@ with a centred title and no native back button. Content starts under the header.
 - `ScrollView` and `BaseForm` handle that themselves: iOS insets the content, Android gets the
   header height as top padding, and the header blurs once content scrolls under it
   (`hooks/useScrollBlurHeader`).
+- On Android the blur needs a target: `NavigationScreenGradientLayout` wraps each screen's content in
+  `BlurTargetProvider`, and the header's blur view reads that target. A screen rendered outside that
+  layout gets a tinted header with no blur.
 - A screen whose root is neither handles the header itself. Chat keeps the transparent header and
   gives its inverted list a footer as tall as the header (`useHeaderHeight`), so the oldest message
   rests below it. A screen that cannot do that registers with `headerTransparent: false` and a
