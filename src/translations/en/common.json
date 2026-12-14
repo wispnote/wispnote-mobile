@@ -137,5 +137,15 @@
   "modals.noteGroupSelect.title": "Add to a group",
   "modals.noteGroupSelect.empty": "You have no groups yet.",
   "button.save": "Save",
-  "screens.noteDetail.saved": "Note saved"
+  "screens.noteDetail.saved": "Note saved",
+  "screens.home.savedThisMonth": "Saved this month",
+  "screens.home.volume.title": "This week",
+  "label.average": "Average",
+  "label.weekday.monday": "Mon",
+  "label.weekday.tuesday": "Tue",
+  "label.weekday.wednesday": "Wed",
+  "label.weekday.thursday": "Thu",
+  "label.weekday.friday": "Fri",
+  "label.weekday.saturday": "Sat",
+  "label.weekday.sunday": "Sun"
 }

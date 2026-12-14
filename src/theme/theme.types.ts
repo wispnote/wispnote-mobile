@@ -78,6 +78,7 @@ export type TSpacing = {
 };
 
 export type TTextVariantKeys =
+  | 'titleHero'
   | 'titleSection'
   | 'titleSubsection'
   | 'textBodyBold'

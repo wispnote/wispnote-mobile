@@ -12,7 +12,7 @@ function ListSectionHeader({ labelId, countLabel, isFirst }: TListSectionHeaderP
       alignItems="baseline"
       justifyContent="space-between"
       px="xs"
-      pt={isFirst ? 'none' : 'm'}
+      pt={isFirst ? 'none' : 'l'}
       pb="s">
       <Text textId={labelId} variant="textBodyBold" />
       {countLabel && (

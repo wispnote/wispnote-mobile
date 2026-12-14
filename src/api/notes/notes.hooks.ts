@@ -10,10 +10,11 @@ import {
   requestCreateNote,
   requestDeleteNote,
   requestNoteDetail,
+  requestNoteVolume,
   requestNotes,
   requestUpdateNote,
 } from './notes.requests';
-import { TNote, TNoteDetailRequestParams, TNotesListOptions } from './notes.types';
+import { TNote, TNoteDetailRequestParams, TNoteVolume, TNotesListOptions } from './notes.types';
 
 // Awaitable on purpose: several chat messages can be in flight at once and each one needs its own
 // result. Callbacks passed to `mutate` only fire for the latest call.
@@ -66,6 +67,21 @@ export function useNoteDetail({
   const { data, isLoading, isError, refetch } = useQuery<TCommonResponse<TNote>>({
     queryKey: noteKeys.detail(options.noteId),
     queryFn: () => requestNoteDetail(options),
+    ...queryParams,
+  });
+
+  return {
+    data: data?.result,
+    isLoading,
+    isError,
+    refetch,
+  };
+}
+
+export function useNoteVolume({ queryParams }: TQueryHookParams = {}) {
+  const { data, isLoading, isError, refetch } = useQuery<TCommonResponse<TNoteVolume>>({
+    queryKey: noteKeys.volume(),
+    queryFn: requestNoteVolume,
     ...queryParams,
   });
 

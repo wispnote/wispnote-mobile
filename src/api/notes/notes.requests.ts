@@ -7,6 +7,7 @@ import {
   TCreateNoteRequestParams,
   TNote,
   TNoteDetailRequestParams,
+  TNoteVolume,
   TNotesFilterParams,
   TUpdateNoteRequestParams,
 } from './notes.types';
@@ -51,4 +52,9 @@ export async function requestUpdateNote({
 
 export async function requestDeleteNote({ noteId }: TNoteDetailRequestParams): Promise<void> {
   await Api.delete<void>(replaceUrlParams(API_ENDPOINT.NOTE_DETAIL, { noteId }));
+}
+
+export async function requestNoteVolume(): Promise<TCommonResponse<TNoteVolume>> {
+  const response = await Api.get<TCommonResponse<TNoteVolume>>(API_ENDPOINT.NOTE_VOLUME);
+  return response.data;
 }

@@ -32,6 +32,7 @@ function useSendChatMessage() {
         noteId: response.result.id,
       });
       queryClient.invalidateQueries({ queryKey: noteKeys.list() });
+      queryClient.invalidateQueries({ queryKey: noteKeys.volume() });
       queryClient.invalidateQueries({ queryKey: sourceKeys.list() });
     } catch {
       chatDispatch.updateMessage(id, { status: ChatMessageStatus.FAILED });

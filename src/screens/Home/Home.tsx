@@ -9,12 +9,15 @@ import useTabHeaderOptions from 'hooks/useTabHeaderOptions';
 import spacing from 'theme/spacing';
 
 import { useHomeData, useHomeHeader, useHomeNavigation, useOpenChatOnShare } from './Home.hooks';
+import { hasVolumeData } from './Home.helpers';
 import HomeGroups from './views/HomeGroups';
+import HomeHero from './views/HomeHero';
 import HomeLatestNotes from './views/HomeLatestNotes';
+import HomeVolume from './views/HomeVolume';
 
 function Home() {
   const { chatState } = useChatContext();
-  const { noteGroups, latestNotes } = useHomeData();
+  const { noteGroups, noteVolume, latestNotes } = useHomeData();
   const { openChat, openNotes, openGroups, openNoteGroup, openNote } = useHomeNavigation();
   const lastMessage = chatState.messages[chatState.messages.length - 1];
 
@@ -24,6 +27,7 @@ function Home() {
 
   return (
     <ScrollView contentStyle={styles.content}>
+      {noteVolume && <HomeHero monthNoteCount={noteVolume.monthNoteCount} />}
       <ChatPreviewItem lastMessage={lastMessage} onPress={openChat} />
       {noteGroups.length > 0 && (
         <HomeGroups
@@ -32,6 +36,7 @@ function Home() {
           onNoteGroupPress={openNoteGroup}
         />
       )}
+      {noteVolume && hasVolumeData(noteVolume) && <HomeVolume noteVolume={noteVolume} />}
       {latestNotes.length > 0 && (
         <HomeLatestNotes
           latestNotes={latestNotes}
@@ -47,7 +52,7 @@ export default Home;
 
 const styles = StyleSheet.create({
   content: {
-    gap: spacing.m,
+    gap: spacing.l,
     paddingBottom: spacing.l,
   },
 });

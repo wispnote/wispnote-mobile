@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 
 import { useNoteGroups } from 'api/noteGroups';
 import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
-import { useNotes } from 'api/notes';
+import { useNotes, useNoteVolume } from 'api/notes';
 import { TNote } from 'api/notes/notes.types';
 import { useSources } from 'api/sources';
 import { NOTE_SOURCES_SIZE } from 'constants/notes';
@@ -55,9 +55,11 @@ export function useHomeData() {
   const { data: noteGroups } = useNoteGroups();
   const { data: notes } = useNotes({ options: { size: LATEST_NOTES_SIZE } });
   const { data: sources } = useSources({ options: { size: NOTE_SOURCES_SIZE } });
+  const { data: noteVolume } = useNoteVolume();
 
   return {
     noteGroups,
+    noteVolume,
     latestNotes: getNotesWithSources(notes, sources),
   };
 }
