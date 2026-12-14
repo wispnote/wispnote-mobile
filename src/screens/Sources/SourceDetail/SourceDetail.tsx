@@ -6,6 +6,7 @@ import ListLoadingContent from 'components/ListLoadingContent';
 import NoteListCard from 'components/NoteListCard';
 import ScrollView from 'components/ScrollView';
 
+import { TNote } from 'api/notes/notes.types';
 import { TNavigationProps } from 'screens/AppNavigation.types';
 import spacing from 'theme/spacing';
 
@@ -16,11 +17,15 @@ import SourceDetailHero from './views/SourceDetailHero';
 import SourceDetailInfo from './views/SourceDetailInfo';
 import SourceDetailStats from './views/SourceDetailStats';
 
-function SourceDetail({ route: { params } }: TNavigationProps<'SourceDetail'>) {
+function SourceDetail({ navigation, route: { params } }: TNavigationProps<'SourceDetail'>) {
   const { source, notes, isNotesLoading, isLoading, isError, refetch } = useSourceDetail(params);
   const { hasLink, handleOpenPress, handleCopyPress } = useSourceLinkActions({
     url: source?.url,
   });
+
+  function handleNotePress(note: TNote) {
+    navigation.navigate('NoteDetail', { noteId: note.id });
+  }
 
   if (isLoading) {
     return <ListLoadingContent />;
@@ -46,6 +51,7 @@ function SourceDetail({ route: { params } }: TNavigationProps<'SourceDetail'>) {
         notes={notes}
         isLoading={isNotesLoading}
         emptyTextId="screens.sourceDetail.notes.empty"
+        onNotePress={handleNotePress}
       />
     </ScrollView>
   );

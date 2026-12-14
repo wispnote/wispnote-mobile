@@ -7,6 +7,7 @@ import {
   TCreateNoteGroupRequestParams,
   TNoteGroup,
   TNoteGroupDetailRequestParams,
+  TNoteGroupMembershipRequestParams,
 } from './noteGroups.types';
 
 export async function requestNoteGroups(): Promise<TCommonResponse<TNoteGroup[]>> {
@@ -34,4 +35,13 @@ export async function requestDeleteNoteGroup({
   noteGroupId,
 }: TNoteGroupDetailRequestParams): Promise<void> {
   await Api.delete<void>(replaceUrlParams(API_ENDPOINT.NOTE_GROUP_DETAIL, { noteGroupId }));
+}
+
+export async function requestAddNoteToGroup({
+  noteGroupId,
+  noteId,
+}: TNoteGroupMembershipRequestParams): Promise<void> {
+  await Api.post<void>(replaceUrlParams(API_ENDPOINT.NOTE_GROUP_NOTES, { noteGroupId }), {
+    noteId,
+  });
 }

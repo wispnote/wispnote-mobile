@@ -13,3 +13,7 @@ export type TCreateNoteGroupRequestParams = {
   title: string;
   description?: string;
 };
+
+export type TNoteGroupMembershipRequestParams = TNoteGroupDetailRequestParams & {
+  noteId: string;
+};

@@ -1,3 +1,5 @@
+import { IS_IOS } from 'constants/platform';
+
 import { TTextVariants } from './theme.types';
 
 export const textVariants: TTextVariants = {
@@ -6,6 +8,12 @@ export const textVariants: TTextVariants = {
   titleSubsection: { fontSize: 20, lineHeight: 28, fontWeight: '600' },
   textBodyBold: { fontSize: 16, lineHeight: 24, fontWeight: '600' },
   textBody: { fontSize: 16, lineHeight: 24, fontWeight: '400' },
+  textQuote: {
+    fontSize: 18,
+    lineHeight: 28,
+    fontWeight: '400',
+    fontFamily: IS_IOS ? 'Charter' : 'serif',
+  },
   textBodySubBold: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
   textBodySub: { fontSize: 14, lineHeight: 20, fontWeight: '400' },
   textBodySmallBold: { fontSize: 12, lineHeight: 16, fontWeight: '600' },

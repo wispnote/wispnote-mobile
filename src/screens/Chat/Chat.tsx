@@ -7,17 +7,25 @@ import Box from 'components/core/Box';
 import ListEmptyContent from 'components/ListEmptyContent';
 
 import { useChatContext } from 'context/ChatProvider';
+import { TNavigationProps } from 'screens/AppNavigation.types';
+import { TChatMessage } from 'types/chat';
 
 import { useChatComposer, useChatHeader } from './Chat.hooks';
 import ChatInput from './views/ChatInput';
 import ChatMessageList from './views/ChatMessageList';
 
-function Chat() {
+function Chat({ navigation }: TNavigationProps<'Chat'>) {
   const headerHeight = useHeaderHeight();
   const { chatState } = useChatContext();
   const { sharedDraft, handleSharedDraftApplied, handleSend, retryMessage } = useChatComposer();
 
   useChatHeader({ messages: chatState.messages });
+
+  function handleMessagePress(message: TChatMessage) {
+    if (message.noteId) {
+      navigation.navigate('NoteDetail', { noteId: message.noteId });
+    }
+  }
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior="padding">
@@ -32,6 +40,7 @@ function Chat() {
             messages={chatState.messages}
             topInset={headerHeight}
             onRetry={retryMessage}
+            onMessagePress={handleMessagePress}
           />
         )}
       </Box>

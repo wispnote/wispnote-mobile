@@ -23,6 +23,7 @@ import VerifyEmail from 'screens/Auth/VerifyEmail';
 import Chat from 'screens/Chat';
 import GroupCreate from 'screens/Groups/GroupCreate';
 import GroupDetail from 'screens/Groups/GroupDetail';
+import NoteDetail from 'screens/Notes/NoteDetail';
 import Settings from 'screens/Settings';
 import SourceDetail from 'screens/Sources/SourceDetail';
 import {
@@ -91,6 +92,11 @@ function AppNavigation() {
           name="GroupDetail"
           component={GroupDetail}
           options={{ title: t('screens.groupDetail.title') }}
+        />
+        <RootStack.Screen
+          name="NoteDetail"
+          component={NoteDetail}
+          options={{ title: t('screens.noteDetail.title') }}
         />
         <RootStack.Screen
           name="SourceDetail"

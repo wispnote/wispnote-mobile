@@ -1,15 +1,26 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 
-import { TCommonResponse, TMutationHook, TQueryHookParams, TRequestError } from 'types/common';
+import {
+  TCommonResponse,
+  TMutationHook,
+  TMutationHookParams,
+  TQueryHookParams,
+  TRequestError,
+} from 'types/common';
 
 import noteGroupKeys from './noteGroups.queries';
 import {
+  requestAddNoteToGroup,
   requestCreateNoteGroup,
   requestDeleteNoteGroup,
   requestNoteGroupDetail,
   requestNoteGroups,
 } from './noteGroups.requests';
-import { TNoteGroup, TNoteGroupDetailRequestParams } from './noteGroups.types';
+import {
+  TNoteGroup,
+  TNoteGroupDetailRequestParams,
+  TNoteGroupMembershipRequestParams,
+} from './noteGroups.types';
 
 export function useNoteGroups({ queryParams }: TQueryHookParams = {}) {
   const { data, isLoading, isError, refetch } = useQuery<TCommonResponse<TNoteGroup[]>>({
@@ -65,4 +76,17 @@ export function useDeleteNoteGroup({ onSuccess, onError }: TMutationHook<unknown
   });
 
   return { deleteNoteGroup, isPending };
+}
+
+export function useAddNoteToGroup({
+  onSuccess,
+  onError,
+}: TMutationHookParams<unknown, TRequestError, TNoteGroupMembershipRequestParams>) {
+  const { mutate: addNoteToGroup, isPending } = useMutation({
+    mutationFn: requestAddNoteToGroup,
+    onSuccess: (_, params) => onSuccess?.(undefined, params),
+    onError: (error: TRequestError, params) => onError?.(error, params),
+  });
+
+  return { addNoteToGroup, isPending };
 }

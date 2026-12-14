@@ -124,5 +124,18 @@
   "screens.groupDetail.deleted": "Group deleted",
   "screens.chat.status": "{{count}} note today · only from this phone",
   "screens.chat.status_other": "{{count}} notes today · only from this phone",
-  "screens.chat.addingNoteTo": "Adding a note to"
+  "screens.chat.addingNoteTo": "Adding a note to",
+  "screens.noteDetail.title": "Note",
+  "screens.noteDetail.userNote": "Your note",
+  "screens.noteDetail.delete.title": "Delete this note?",
+  "screens.noteDetail.delete.description": "It is removed from your notes and from every group it is in.",
+  "screens.noteDetail.deleted": "Note deleted",
+  "screens.noteDetail.addedToGroup": "Added to {{group}}",
+  "placeholder.addNote": "Add a note",
+  "button.addToGroup": "Add to a group",
+  "button.deleteNote": "Delete note",
+  "modals.noteGroupSelect.title": "Add to a group",
+  "modals.noteGroupSelect.empty": "You have no groups yet.",
+  "button.save": "Save",
+  "screens.noteDetail.saved": "Note saved"
 }

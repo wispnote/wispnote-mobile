@@ -11,9 +11,11 @@ import ListErrorContent from 'components/ListErrorContent';
 import ListSectionHeader from 'components/ListSectionHeader';
 import NoteItem from 'components/NoteItem';
 
+import { TNote } from 'api/notes/notes.types';
 import { IS_IOS } from 'constants/platform';
 import useSemanticSearchSetting from 'hooks/useSemanticSearchSetting';
 import useTabHeaderOptions from 'hooks/useTabHeaderOptions';
+import { TNavigationProps } from 'screens/AppNavigation.types';
 
 import { END_REACHED_THRESHOLD } from './Notes.constants';
 import { useNotesList, useNotesSearch } from './Notes.hooks';
@@ -21,7 +23,7 @@ import { TNotesListItem } from './Notes.types';
 import NotesListEmpty from './views/NotesListEmpty';
 import NotesListFooter from './views/NotesListFooter';
 
-function Notes() {
+function Notes({ navigation }: TNavigationProps<'Notes'>) {
   const { t } = useTranslation();
   const tabBarHeight = useBottomTabBarHeight();
   const { search, setSearchText, clearSearch } = useNotesSearch();
@@ -40,6 +42,10 @@ function Notes() {
 
   function handleSemanticSearchToggle() {
     handleSemanticSearchChange(!isSemanticSearchEnabled);
+  }
+
+  function handleNotePress(note: TNote) {
+    navigation.navigate('NoteDetail', { noteId: note.id });
   }
 
   function getItemKey(item: TNotesListItem) {
@@ -63,7 +69,7 @@ function Notes() {
       <ListItemCard
         isFirstItem={isFirstItem(listItems, index)}
         isLastItem={isLastItem(listItems, index)}>
-        <NoteItem note={item.note} source={item.source} />
+        <NoteItem note={item.note} source={item.source} onPress={handleNotePress} />
       </ListItemCard>
     );
   }

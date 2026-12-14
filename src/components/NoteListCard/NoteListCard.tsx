@@ -6,7 +6,7 @@ import NoteItem from 'components/NoteItem';
 
 import { TNoteListCardProps } from './NoteListCard.types';
 
-function NoteListCard({ notes, emptyTextId, isLoading = false }: TNoteListCardProps) {
+function NoteListCard({ notes, emptyTextId, isLoading = false, onNotePress }: TNoteListCardProps) {
   return (
     <Card pb={notes.length > 0 ? 'xs' : 'm'}>
       <Text textId="label.notes" variant="textBodyBold" />
@@ -14,7 +14,7 @@ function NoteListCard({ notes, emptyTextId, isLoading = false }: TNoteListCardPr
         <Text textId={emptyTextId} variant="textBodySub" color="textSecondary" mt="xs" />
       )}
       {notes.map(({ note, source }) => (
-        <NoteItem key={note.id} note={note} source={source} />
+        <NoteItem key={note.id} note={note} source={source} onPress={onNotePress} />
       ))}
     </Card>
   );

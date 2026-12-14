@@ -10,7 +10,7 @@ import { TChatListItem, TChatMessageListProps } from '../Chat.types';
 import ChatDayChip from './ChatDayChip';
 import ChatMessage from './ChatMessage';
 
-function ChatMessageList({ messages, topInset, onRetry }: TChatMessageListProps) {
+function ChatMessageList({ messages, topInset, onRetry, onMessagePress }: TChatMessageListProps) {
   const listItems = useMemo(() => getChatListItems(messages), [messages]);
 
   function renderItem({ item }: ListRenderItemInfo<TChatListItem>) {
@@ -18,7 +18,7 @@ function ChatMessageList({ messages, topInset, onRetry }: TChatMessageListProps)
       return <ChatDayChip labelId={item.labelId} label={item.label} />;
     }
 
-    return <ChatMessage message={item.message} onRetry={onRetry} />;
+    return <ChatMessage message={item.message} onRetry={onRetry} onPress={onMessagePress} />;
   }
 
   function renderSeparator() {
