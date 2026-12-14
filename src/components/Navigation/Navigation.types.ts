@@ -3,6 +3,7 @@ import { RouteProp } from '@react-navigation/native';
 
 import { TDashboardBackgroundGradientProps } from 'components/DashboardBackgroundGradient/DashboardBackgroundGradient.types';
 
+import { TBlurTargetRef } from 'context/BlurTargetProvider/BlurTargetProvider.types';
 import { TRootStackParams } from 'screens/AppNavigation.types';
 
 export type TNavigationHeaderProfileProps = {
@@ -16,4 +17,8 @@ export type TScreenGradientRouteParams = {
 export type TNavigationScreenGradientLayoutProps = {
   route: RouteProp<TRootStackParams>;
   children: ReactElement;
+};
+
+export type TNavigationHeaderBlurBackgroundProps = {
+  blurTarget?: TBlurTargetRef;
 };

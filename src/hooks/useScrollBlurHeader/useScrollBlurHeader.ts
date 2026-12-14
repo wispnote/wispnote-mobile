@@ -5,6 +5,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useTheme } from '@shopify/restyle';
 
 import { IS_IOS } from 'constants/platform';
+import { useBlurTargetContext } from 'context/BlurTargetProvider';
 import { useThemeContext } from 'context/ThemeProvider';
 import spacing from 'theme/spacing';
 import { TTheme } from 'theme/theme.types';
@@ -18,13 +19,14 @@ function useScrollBlurHeader() {
   const navigation = useNavigation();
   const { colors } = useTheme<TTheme>();
   const { themeState } = useThemeContext();
+  const { blurTargetState } = useBlurTargetContext();
   const isHeaderBlurredRef = useRef(false);
 
   const headerBlurOffset = (IS_IOS ? -headerHeight : 0) + spacing.m;
 
   const blurredHeaderOptions = useMemo(
-    () => getBlurredHeaderOptions(themeState.activeTheme),
-    [themeState.activeTheme]
+    () => getBlurredHeaderOptions(themeState.activeTheme, blurTargetState.blurTargetRef),
+    [themeState.activeTheme, blurTargetState.blurTargetRef]
   );
 
   useEffect(() => {
