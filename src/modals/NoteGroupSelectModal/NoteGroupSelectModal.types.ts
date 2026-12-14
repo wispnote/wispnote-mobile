@@ -1,4 +1,5 @@
 import { TNoteGroup } from 'api/noteGroups/noteGroups.types';
+import { TI18nId } from 'types/common';
 import {
   TDetachModalHandle,
   TUseDetachModalRefParams,
@@ -6,6 +7,7 @@ import {
 
 export type TNoteGroupSelectModalState = {
   noteGroups: TNoteGroup[];
+  emptyTextId?: TI18nId;
   onSelect: (noteGroup: TNoteGroup) => void;
 };
 

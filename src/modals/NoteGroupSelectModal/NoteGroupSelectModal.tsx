@@ -29,7 +29,7 @@ function NoteGroupSelectModal({ ref }: TNoteGroupSelectModalProps) {
           <Text textId="modals.noteGroupSelect.title" variant="titleSection" />
           {state.noteGroups.length === 0 ? (
             <Text
-              textId="modals.noteGroupSelect.empty"
+              textId={state.emptyTextId ?? 'modals.noteGroupSelect.empty'}
               variant="textBodySub"
               color="textSecondary"
               mt="s"

@@ -10,7 +10,7 @@ import NoteGroupSelectModal from 'modals/NoteGroupSelectModal';
 import { TSource } from 'api/sources/sources.types';
 import spacing from 'theme/spacing';
 
-import { useHandleAddToGroup, useHandleDeleteNote, useHandleUserNote } from '../NoteDetail.hooks';
+import { useHandleDeleteNote, useHandleNoteGroups, useHandleUserNote } from '../NoteDetail.hooks';
 import { TNoteDetailContentProps } from '../NoteDetail.types';
 import NoteDetailGroups from './NoteDetailGroups';
 import NoteDetailPassage from './NoteDetailPassage';
@@ -20,9 +20,8 @@ function NoteDetailContent({ note, source }: TNoteDetailContentProps) {
   const navigation = useNavigation();
   const { userNote, handleChangeText, saveUserNote } = useHandleUserNote({ note });
   const { handleDeletePressed, isDeleting } = useHandleDeleteNote({ noteId: note.id });
-  const { noteGroupSelectModalRef, handleAddToGroupPressed } = useHandleAddToGroup({
-    noteId: note.id,
-  });
+  const { noteGroupSelectModalRef, groupItems, handleAddToGroupPressed, handleGroupPressed } =
+    useHandleNoteGroups({ note });
 
   function handleSourcePress(pressedSource: TSource) {
     navigation.navigate('SourceDetail', { sourceId: pressedSource.id });
@@ -43,7 +42,11 @@ function NoteDetailContent({ note, source }: TNoteDetailContentProps) {
           onChangeText={handleChangeText}
           onBlur={saveUserNote}
         />
-        <NoteDetailGroups onAddPress={handleAddToGroupPressed} />
+        <NoteDetailGroups
+          items={groupItems}
+          onGroupPress={handleGroupPressed}
+          onAddPress={handleAddToGroupPressed}
+        />
         <DangerCardButton
           labelId="button.deleteNote"
           onPress={handleDeletePressed}

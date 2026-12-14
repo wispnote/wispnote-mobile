@@ -1,3 +1,4 @@
+import { TNoteGroupReference } from 'api/noteGroups/noteGroups.types';
 import EnrichmentStatus from 'enums/EnrichmentStatus';
 import NoteKind from 'enums/NoteKind';
 import NoteSearchMode from 'enums/NoteSearchMode';
@@ -30,6 +31,10 @@ export type TNote = {
   windowTitle?: string;
   enrichmentStatus: EnrichmentStatus;
   createdAt: string;
+};
+
+export type TNoteDetail = TNote & {
+  noteGroups: TNoteGroupReference[];
 };
 
 export type TNotesFilterParams = {

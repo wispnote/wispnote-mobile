@@ -147,5 +147,10 @@
   "label.weekday.thursday": "Thu",
   "label.weekday.friday": "Fri",
   "label.weekday.saturday": "Sat",
-  "label.weekday.sunday": "Sun"
+  "label.weekday.sunday": "Sun",
+  "button.addToAnotherGroup": "Add to another group",
+  "modals.noteGroupSelect.allAdded": "This note is already in all your groups.",
+  "screens.noteDetail.group": "Group",
+  "screens.noteDetail.groupNoteCount": "Group · {{count}} note",
+  "screens.noteDetail.groupNoteCount_other": "Group · {{count}} notes"
 }

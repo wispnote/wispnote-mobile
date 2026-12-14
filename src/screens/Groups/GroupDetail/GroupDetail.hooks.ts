@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useDeleteNoteGroup, useNoteGroupDetail } from 'api/noteGroups';
 import noteGroupKeys from 'api/noteGroups/noteGroups.queries';
 import { useNotes } from 'api/notes';
+import noteKeys from 'api/notes/notes.queries';
 import { useSources } from 'api/sources';
 import { popconfirmRef } from 'App';
 import { NOTE_SOURCES_SIZE } from 'constants/notes';
@@ -46,6 +47,7 @@ export function useHandleDeleteNoteGroup({ noteGroupId }: TUseGroupDetailParams)
 
   function handleDeleteSuccess() {
     queryClient.invalidateQueries({ queryKey: noteGroupKeys.list() });
+    queryClient.invalidateQueries({ queryKey: noteKeys.details() });
     navigation.goBack();
     toaster.success({ titleId: 'screens.groupDetail.deleted' });
   }

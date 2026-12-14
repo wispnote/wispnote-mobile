@@ -7,7 +7,11 @@ import { TNoteGroupSelectModalRef } from 'modals/NoteGroupSelectModal/NoteGroupS
 
 import { useAddNoteToGroup, useNoteGroups } from 'api/noteGroups';
 import noteGroupKeys from 'api/noteGroups/noteGroups.queries';
-import { TNoteGroup, TNoteGroupMembershipRequestParams } from 'api/noteGroups/noteGroups.types';
+import {
+  TNoteGroup,
+  TNoteGroupMembershipRequestParams,
+  TNoteGroupReference,
+} from 'api/noteGroups/noteGroups.types';
 import { useDeleteNote, useNoteDetail, useUpdateNote } from 'api/notes';
 import noteKeys from 'api/notes/notes.queries';
 import { useSources } from 'api/sources';
@@ -19,7 +23,12 @@ import toaster from 'helpers/toaster';
 import useHeaderButtons from 'hooks/useHeaderButtons';
 import { TRequestError } from 'types/common';
 
-import { TUseHandleUserNoteParams, TUseNoteDetailParams } from './NoteDetail.types';
+import { getNoteDetailGroupItems, getSelectableNoteGroups } from './NoteDetail.helpers';
+import {
+  TUseHandleNoteGroupsParams,
+  TUseHandleUserNoteParams,
+  TUseNoteDetailParams,
+} from './NoteDetail.types';
 
 export function useNoteDetailData({ noteId }: TUseNoteDetailParams) {
   const { data: note, isLoading, isError, refetch } = useNoteDetail({ options: { noteId } });
@@ -149,7 +158,8 @@ export function useHandleDeleteNote({ noteId }: TUseNoteDetailParams) {
   };
 }
 
-export function useHandleAddToGroup({ noteId }: TUseNoteDetailParams) {
+export function useHandleNoteGroups({ note }: TUseHandleNoteGroupsParams) {
+  const navigation = useNavigation();
   const queryClient = useQueryClient();
   const { data: noteGroups } = useNoteGroups();
   const noteGroupSelectModalRef = useRef<TNoteGroupSelectModalRef>(null);
@@ -162,6 +172,7 @@ export function useHandleAddToGroup({ noteId }: TUseNoteDetailParams) {
     const noteGroup = noteGroups.find(({ id }) => id === params?.noteGroupId);
 
     queryClient.invalidateQueries({ queryKey: noteGroupKeys.all });
+    queryClient.invalidateQueries({ queryKey: noteKeys.detail(note.id) });
     queryClient.invalidateQueries({ queryKey: noteKeys.list() });
     toaster.success({
       titleId: 'screens.noteDetail.addedToGroup',
@@ -174,15 +185,25 @@ export function useHandleAddToGroup({ noteId }: TUseNoteDetailParams) {
   }
 
   function handleNoteGroupSelect(noteGroup: TNoteGroup) {
-    addNoteToGroup({ noteGroupId: noteGroup.id, noteId });
+    addNoteToGroup({ noteGroupId: noteGroup.id, noteId: note.id });
   }
 
   function handleAddToGroupPressed() {
-    noteGroupSelectModalRef.current?.show({ noteGroups, onSelect: handleNoteGroupSelect });
+    noteGroupSelectModalRef.current?.show({
+      noteGroups: getSelectableNoteGroups({ note, noteGroups }),
+      emptyTextId: noteGroups.length > 0 ? 'modals.noteGroupSelect.allAdded' : undefined,
+      onSelect: handleNoteGroupSelect,
+    });
+  }
+
+  function handleGroupPressed(noteGroup: TNoteGroupReference) {
+    navigation.navigate('GroupDetail', { noteGroupId: noteGroup.id });
   }
 
   return {
     noteGroupSelectModalRef,
+    groupItems: getNoteDetailGroupItems({ note, noteGroups }),
     handleAddToGroupPressed,
+    handleGroupPressed,
   };
 }
