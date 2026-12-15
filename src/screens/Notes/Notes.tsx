@@ -33,9 +33,10 @@ function Notes({ navigation }: TNavigationProps<'Notes'>) {
     isUpdating,
     handleSemanticSearchChange,
   } = useSemanticSearchSetting();
+  const isSemantic = isSemanticSearchAvailable && isSemanticSearchEnabled;
   const { listItems, isLoading, isError, refetch, moreLoading, handleEndReached } = useNotesList({
     search,
-    isSemantic: isSemanticSearchAvailable && isSemanticSearchEnabled,
+    isSemantic,
   });
 
   useTabHeaderOptions();
@@ -69,7 +70,12 @@ function Notes({ navigation }: TNavigationProps<'Notes'>) {
       <ListItemCard
         isFirstItem={isFirstItem(listItems, index)}
         isLastItem={isLastItem(listItems, index)}>
-        <NoteItem note={item.note} source={item.source} onPress={handleNotePress} />
+        <NoteItem
+          note={item.note}
+          source={item.source}
+          dateStyle={isSemantic && search ? 'relative' : 'time'}
+          onPress={handleNotePress}
+        />
       </ListItemCard>
     );
   }

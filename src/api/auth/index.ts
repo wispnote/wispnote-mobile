@@ -1,6 +1,7 @@
 export {
   useLogin,
   useGoogleLogin,
+  useAppleLogin,
   useRegister,
   useConfirmEmail,
   useResendVerification,

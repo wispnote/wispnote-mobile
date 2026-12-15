@@ -170,5 +170,12 @@
   "label.automationCondition": "Add new notes when",
   "placeholder.automationCondition": "they are about a topic, or come from an app or a site",
   "validation.automationCondition.required": "Say which notes to add.",
-  "button.removeAutomation": "Remove automation"
+  "button.removeAutomation": "Remove automation",
+  "label.yesterdayAt": "Yesterday, {{time}}",
+  "screens.verifyEmail.expiresIn": "Code expires in {{time}}",
+  "screens.verifyEmail.expired": "Code expired",
+  "screens.verifyEmail.expiredHint": "Codes last {{count}} minute. Send a new one to continue.",
+  "screens.verifyEmail.expiredHint_other": "Codes last {{count}} minutes. Send a new one to continue.",
+  "screens.verifyEmail.resentFromSignIn": "This account isn’t verified yet, so we just sent a new code.",
+  "errors.appleSignIn.failed": "Sign in with Apple could not be completed. Please try again."
 }

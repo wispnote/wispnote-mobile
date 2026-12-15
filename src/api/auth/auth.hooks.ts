@@ -9,6 +9,7 @@ import {
 
 import authKeys from './auth.queries';
 import {
+  requestAppleLogin,
   requestConfirmEmail,
   requestGoogleLogin,
   requestLogin,
@@ -52,6 +53,22 @@ export function useGoogleLogin({
 
   return {
     googleLogin,
+    isPending,
+  };
+}
+
+export function useAppleLogin({
+  onSuccess,
+  onError,
+}: TMutationHookParams<TTokenResponse, TRequestError>) {
+  const { mutate: appleLogin, isPending } = useMutation({
+    mutationFn: requestAppleLogin,
+    onSuccess: (response) => onSuccess?.(response.result),
+    onError,
+  });
+
+  return {
+    appleLogin,
     isPending,
   };
 }

@@ -1,4 +1,5 @@
 import { FC, ReactNode } from 'react';
+import { TFunction } from 'i18next';
 
 import { TNoteGroup, TNoteGroupReference } from 'api/noteGroups/noteGroups.types';
 import { TNote, TNoteDetail } from 'api/notes/notes.types';
@@ -37,6 +38,7 @@ export type TGetNoteDetailGroupItemsParams = TGetSelectableNoteGroupsParams & {
 export type TGetNoteSourceSubtitleParams = {
   note: TNote;
   sourceLabel: string;
+  t: TFunction;
 };
 
 export type TGetNoteGroupSubtitleParams = {

@@ -6,25 +6,28 @@ import TextLink from 'components/core/TextLink';
 
 import { TVerifyEmailResendProps } from '../VerifyEmail.types';
 
-function VerifyEmailResend({ onPress, loading, isResent }: TVerifyEmailResendProps) {
+function VerifyEmailResend({
+  onPress,
+  loading,
+  disabled,
+  isCodeExpired,
+  noticeId,
+}: TVerifyEmailResendProps) {
   return (
     <Box gap="s">
-      <Box flexDirection="row" alignItems="center" gap="xs">
-        <Text textId="screens.verifyEmail.noCode" variant="textBodySub" color="textSecondary" />
-        <TextLink
-          labelId="button.resendCode"
-          onPress={onPress}
-          loading={loading}
-          testID="verifyEmailResendLink"
-        />
-      </Box>
-      {isResent && (
-        <Text
-          textId="screens.verifyEmail.resent"
-          variant="textBodySmall"
-          color="statusPositivePrimary"
-        />
+      {!isCodeExpired && (
+        <Box flexDirection="row" alignItems="center" gap="xs">
+          <Text textId="screens.verifyEmail.noCode" variant="textBodySub" color="textSecondary" />
+          <TextLink
+            labelId="button.resendCode"
+            onPress={onPress}
+            loading={loading}
+            disabled={disabled}
+            testID="verifyEmailResendLink"
+          />
+        </Box>
       )}
+      {noticeId && <Text textId={noticeId} variant="textBodySmall" color="statusPositivePrimary" />}
     </Box>
   );
 }

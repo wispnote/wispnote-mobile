@@ -4,8 +4,9 @@ import { useNavigation } from '@react-navigation/native';
 import Box from 'components/core/Box';
 import Text from 'components/core/Text';
 import TextLink from 'components/core/TextLink';
-import GoogleSignInSection from 'components/GoogleSignInSection';
+import SocialSignInSection from 'components/SocialSignInSection';
 
+import useAppleSignIn from 'hooks/useAppleSignIn';
 import useGoogleSignIn from 'hooks/useGoogleSignIn';
 
 function SignInBottomContent() {
@@ -16,6 +17,12 @@ function SignInBottomContent() {
     isGoogleSignInPending,
     googleErrorMessageId,
   } = useGoogleSignIn();
+  const {
+    isAppleSignInAvailable,
+    handleAppleSignInPressed,
+    isAppleSignInPending,
+    appleErrorMessageId,
+  } = useAppleSignIn();
 
   return (
     <Box gap="l">
@@ -27,11 +34,15 @@ function SignInBottomContent() {
           testID="signInRegisterLink"
         />
       </Box>
-      {isGoogleSignInAvailable && (
-        <GoogleSignInSection
-          onPress={handleGoogleSignInPressed}
-          loading={isGoogleSignInPending}
-          errorMessageId={googleErrorMessageId}
+      {(isAppleSignInAvailable || isGoogleSignInAvailable) && (
+        <SocialSignInSection
+          isAppleAvailable={isAppleSignInAvailable}
+          onApplePress={handleAppleSignInPressed}
+          appleLoading={isAppleSignInPending}
+          isGoogleAvailable={isGoogleSignInAvailable}
+          onGooglePress={handleGoogleSignInPressed}
+          googleLoading={isGoogleSignInPending}
+          errorMessageId={appleErrorMessageId ?? googleErrorMessageId}
         />
       )}
     </Box>

@@ -4208,6 +4208,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-apple-authentication@npm:~58.0.3":
+  version: 58.0.3
+  resolution: "expo-apple-authentication@npm:58.0.3"
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/2a47cf01841f9aac8f480450f946ca9643468747d6677c00970df7955c0a78137cc011ba3a8542eddff77936a2904f01b00e6aeb7ed405df141599e44416f156
+  languageName: node
+  linkType: hard
+
 "expo-asset@npm:~58.0.21":
   version: 58.0.21
   resolution: "expo-asset@npm:58.0.21"
@@ -4267,6 +4278,15 @@ __metadata:
     expo: "*"
     react-native: "*"
   checksum: 10c0/3dbd1aa5736d9a2be9482fece8a14a3b367a5620774fb35525998830c8e21db783fb1924b90be26cf01ea93c305a68a55f74ce2555d6622649a80df557591cd2
+  languageName: node
+  linkType: hard
+
+"expo-crypto@npm:~58.0.9":
+  version: 58.0.9
+  resolution: "expo-crypto@npm:58.0.9"
+  peerDependencies:
+    expo: "*"
+  checksum: 10c0/0bd3ee3578e7ac8c546032d4aca0934aa4da5fe8529e0b1ce9b5707e7050bd40ae0984ac9b58d1cf7f749df36728ba37b1e96a13930c3acf5bff2551116a66bc
   languageName: node
   linkType: hard
 
@@ -8705,9 +8725,11 @@ __metadata:
     eslint-config-expo: "npm:^58.0.4"
     eslint-config-prettier: "npm:^10.1.9"
     expo: "npm:~58.1.1"
+    expo-apple-authentication: "npm:~58.0.3"
     expo-blur: "npm:~58.0.6"
     expo-build-properties: "npm:~58.0.12"
     expo-clipboard: "npm:~58.0.4"
+    expo-crypto: "npm:~58.0.9"
     expo-dev-client: "npm:~58.0.22"
     expo-doctor: "npm:^1.21.9"
     expo-glass-effect: "npm:~58.0.6"

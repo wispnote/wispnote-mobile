@@ -18,16 +18,7 @@ async function writeStorage<T>(key: STORAGE_KEYS, value: T): Promise<void> {
   }
 }
 
-async function removeStorage(key: STORAGE_KEYS): Promise<void> {
-  try {
-    await AsyncStorage.removeItem(`${STORAGE_PREFIX}${key}`);
-  } catch {
-    // Nothing to recover: the key is rewritten on the next change.
-  }
-}
-
 export default {
   readStorage,
   writeStorage,
-  removeStorage,
 };

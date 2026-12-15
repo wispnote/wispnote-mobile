@@ -41,6 +41,7 @@ function NoteDetailPassage({ note, source, onSourcePress }: TNoteDetailPassagePr
             subtitle={getNoteSourceSubtitle({
               note,
               sourceLabel: source.appName ?? t(getLabelIdBySourceKind(source.kind)),
+              t,
             })}
             showChevron
             onPress={handleSourcePress}

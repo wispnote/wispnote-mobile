@@ -1,1 +1,3 @@
 export const SESSION_EXPIRED_STATUS = 401;
+export const RESEND_REJECTED_STATUS = 422;
+export const COUNTDOWN_TICK_MS = 1000;
