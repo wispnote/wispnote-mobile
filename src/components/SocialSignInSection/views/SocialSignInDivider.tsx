@@ -3,7 +3,7 @@ import React from 'react';
 import Box from 'components/core/Box';
 import Text from 'components/core/Text';
 
-function GoogleSignInDivider() {
+function SocialSignInDivider() {
   return (
     <Box flexDirection="row" alignItems="center" gap="s">
       <Box flex={1} height={1} backgroundColor="borderDivider" />
@@ -13,4 +13,4 @@ function GoogleSignInDivider() {
   );
 }
 
-export default GoogleSignInDivider;
+export default SocialSignInDivider;

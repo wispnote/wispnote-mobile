@@ -57,7 +57,7 @@ function SourcesItem({ source, onPress }: TSourcesItemProps) {
           <Box alignItems="flex-end">
             <Text variant="textBodySub">{t('label.noteCount', { count: source.noteCount })}</Text>
             <Text variant="textBodySmall" color="textTertiary">
-              {formatNoteDate(source.lastActivityAt)}
+              {formatNoteDate({ isoDate: source.lastActivityAt, t, style: 'time' })}
             </Text>
           </Box>
         </Box>

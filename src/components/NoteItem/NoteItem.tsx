@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { Pressable } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import Avatar from 'components/core/Avatar';
 import Box from 'components/core/Box';
@@ -12,7 +13,8 @@ import { NOTE_ITEM_MIN_HEIGHT, NOTE_ITEM_PRESSED_OPACITY } from './NoteItem.cons
 import { getNoteItemDescription, getNoteItemTitle } from './NoteItem.helpers';
 import { TNoteItemProps } from './NoteItem.types';
 
-function NoteItem({ note, source, onPress }: TNoteItemProps) {
+function NoteItem({ note, source, dateStyle, onPress }: TNoteItemProps) {
+  const { t } = useTranslation();
   const description = getNoteItemDescription({ note, source });
 
   function handlePress() {
@@ -51,7 +53,7 @@ function NoteItem({ note, source, onPress }: TNoteItemProps) {
             )}
           </Box>
           <Text variant="textBodySmall" color="textTertiary">
-            {formatNoteDate(note.createdAt)}
+            {formatNoteDate({ isoDate: note.createdAt, t, style: dateStyle })}
           </Text>
         </Box>
       )}

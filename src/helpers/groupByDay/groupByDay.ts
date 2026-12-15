@@ -1,12 +1,6 @@
+import getDayStart from 'helpers/getDayStart';
+
 import { TDayGroups } from './groupByDay.types';
-
-function getDayStart(daysAgo: number): number {
-  const date = new Date();
-  date.setHours(0, 0, 0, 0);
-  date.setDate(date.getDate() - daysAgo);
-
-  return date.getTime();
-}
 
 function groupByDay<T>(items: T[], getIsoDate: (item: T) => string): TDayGroups<T> {
   const todayStart = getDayStart(0);

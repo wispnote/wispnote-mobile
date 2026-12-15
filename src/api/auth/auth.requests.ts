@@ -3,6 +3,7 @@ import Api from 'helpers/api';
 import { TCommonResponse } from 'types/common';
 
 import {
+  TAppleLoginRequestParams,
   TConfirmEmailRequestParams,
   TGoogleLoginRequestParams,
   TLoginRequestParams,
@@ -26,6 +27,16 @@ export async function requestGoogleLogin(
 ): Promise<TCommonResponse<TTokenResponse>> {
   const response = await Api.post<TCommonResponse<TTokenResponse>>(
     API_ENDPOINT.LOGIN_GOOGLE_ID_TOKEN,
+    params
+  );
+  return response.data;
+}
+
+export async function requestAppleLogin(
+  params: TAppleLoginRequestParams
+): Promise<TCommonResponse<TTokenResponse>> {
+  const response = await Api.post<TCommonResponse<TTokenResponse>>(
+    API_ENDPOINT.LOGIN_APPLE_ID_TOKEN,
     params
   );
   return response.data;

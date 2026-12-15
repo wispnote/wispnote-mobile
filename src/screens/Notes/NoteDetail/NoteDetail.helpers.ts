@@ -8,8 +8,14 @@ import {
   TNoteDetailGroupItem,
 } from './NoteDetail.types';
 
-export function getNoteSourceSubtitle({ note, sourceLabel }: TGetNoteSourceSubtitleParams): string {
-  return [sourceLabel, formatNoteDate(note.createdAt)].filter(Boolean).join(' · ');
+export function getNoteSourceSubtitle({
+  note,
+  sourceLabel,
+  t,
+}: TGetNoteSourceSubtitleParams): string {
+  const date = formatNoteDate({ isoDate: note.createdAt, t, style: 'relativeWithTime' });
+
+  return [sourceLabel, date].filter(Boolean).join(' · ');
 }
 
 export function getNoteDetailGroupItems({

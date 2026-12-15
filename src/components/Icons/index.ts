@@ -5,7 +5,6 @@ export { default as ArrowUpIcon } from './views/ArrowUpIcon';
 export { default as CheckIcon } from './views/CheckIcon';
 export { default as ChevronRightIcon } from './views/ChevronRightIcon';
 export { default as ClockIcon } from './views/ClockIcon';
-export { default as Edit05Icon } from './views/Edit05Icon';
 export { default as File06Icon } from './views/File06Icon';
 export { default as Globe01Icon } from './views/Globe01Icon';
 export { default as Link03Icon } from './views/Link03Icon';

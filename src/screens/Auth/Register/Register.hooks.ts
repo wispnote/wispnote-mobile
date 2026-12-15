@@ -23,6 +23,7 @@ function useHandleRegister() {
     navigation.navigate('VerifyEmail', {
       email: result.email,
       verificationToken: result.verificationToken,
+      codeExpiresIn: result.codeExpiresIn,
     });
   }
 

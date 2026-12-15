@@ -4,6 +4,7 @@ export type TAuthScreensParams = {
   VerifyEmail: {
     email: string;
     verificationToken: string;
+    codeExpiresIn?: number;
     resendOnMount?: boolean;
   };
 };

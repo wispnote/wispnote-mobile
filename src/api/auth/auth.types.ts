@@ -19,6 +19,11 @@ export type TGoogleLoginRequestParams = {
   idToken: string;
 };
 
+export type TAppleLoginRequestParams = {
+  idToken: string;
+  nonce: string;
+};
+
 export type TRegisterRequestParams = {
   email: string;
   password: string;

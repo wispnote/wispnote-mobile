@@ -1,4 +1,4 @@
-import React, { ReactElement } from 'react';
+import React, { ReactElement, useEffect } from 'react';
 
 import FormErrorLabel from 'components/core/FormErrorLabel';
 import { FieldTextInput } from 'components/Fields';
@@ -14,24 +14,37 @@ import { TVerifyEmailFormData, TVerifyEmailFormProps } from './VerifyEmailForm.t
 function VerifyEmailForm({
   email,
   onSubmit,
+  onResend,
   loading,
+  resendLoading = false,
+  resendDisabled = false,
+  isCodeExpired = false,
   errorMessageId,
   bottomContent,
 }: TVerifyEmailFormProps): ReactElement {
   const {
     control,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<TVerifyEmailFormData>({
     schema: FORM_VALIDATION_SCHEMA,
     defaultValues: FORM_DEFAULT_VALUES,
   });
 
+  useEffect(() => {
+    if (isCodeExpired) {
+      reset(FORM_DEFAULT_VALUES);
+    }
+  }, [isCodeExpired]);
+
   return (
     <BaseForm
-      onSubmit={handleSubmit(onSubmit)}
-      submitButtonLabelId="button.verify"
-      submitButtonProps={{ loading }}>
+      onSubmit={isCodeExpired ? onResend : handleSubmit(onSubmit)}
+      submitButtonLabelId={isCodeExpired ? 'button.resendCode' : 'button.verify'}
+      submitButtonProps={
+        isCodeExpired ? { loading: resendLoading, disabled: resendDisabled } : { loading }
+      }>
       <PageHeader
         titleId="screens.verifyEmail.title"
         descriptionId="screens.verifyEmail.description"
@@ -47,6 +60,7 @@ function VerifyEmailForm({
         autoComplete="one-time-code"
         textContentType="oneTimeCode"
         maxLength={VERIFICATION_CODE_LENGTH}
+        editable={!isCodeExpired}
         testID="verifyEmailCodeInput"
       />
       {errorMessageId && <FormErrorLabel textId={errorMessageId} mt="none" mb="m" />}
