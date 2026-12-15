@@ -28,7 +28,11 @@ async function requestCredential(): Promise<TAppleSignInCredential | null> {
       throw new Error('Apple returned no identity token');
     }
 
-    return { idToken: credential.identityToken, nonce };
+    return {
+      idToken: credential.identityToken,
+      nonce,
+      authorizationCode: credential.authorizationCode ?? undefined,
+    };
   } catch (error) {
     if (isCanceled(error)) {
       return null;
