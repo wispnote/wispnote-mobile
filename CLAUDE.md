@@ -105,6 +105,8 @@ working around its absence.
 ## Commands
 
 - `yarn ios` / `yarn android` — build and run a development build (uses `.env.development`)
+- `yarn ios:archive` — Release archive for the App Store against production (needs `.env.production`)
+- `yarn ios:upload` — upload that archive to App Store Connect; raise `CURRENT_PROJECT_VERSION` before each new archive
 - `yarn start` — Metro for an installed development build
 - `yarn lint` — `tsc --noEmit` then ESLint with zero warnings allowed
 - `yarn pretty` — Prettier over `src`
