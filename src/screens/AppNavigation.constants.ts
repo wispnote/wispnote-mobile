@@ -2,6 +2,8 @@ import { TDashboardBackgroundGradientProps } from 'components/DashboardBackgroun
 
 import { TRootStackParams } from './AppNavigation.types';
 
+export const AI_PERMISSION_RETRY_INTERVAL = 5000;
+
 export const SCREEN_GRADIENTS: Partial<
   Record<keyof TRootStackParams, TDashboardBackgroundGradientProps>
 > = {

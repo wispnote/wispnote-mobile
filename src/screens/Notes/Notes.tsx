@@ -13,7 +13,7 @@ import NoteItem from 'components/NoteItem';
 
 import { TNote } from 'api/notes/notes.types';
 import { IS_IOS } from 'constants/platform';
-import useSemanticSearchSetting from 'hooks/useSemanticSearchSetting';
+import useAiSettings from 'hooks/useAiSettings';
 import useTabHeaderOptions from 'hooks/useTabHeaderOptions';
 import { TNavigationProps } from 'screens/AppNavigation.types';
 
@@ -28,13 +28,13 @@ function Notes({ navigation }: TNavigationProps<'Notes'>) {
   const tabBarHeight = useBottomTabBarHeight();
   const { search, setSearchText, clearSearch } = useNotesSearch();
   const {
+    isAiProcessingEnabled,
     isSemanticSearchAvailable,
-    isSemanticSearchAllowed,
     isSemanticSearchEnabled,
     isUpdating,
     handleSemanticSearchChange,
-  } = useSemanticSearchSetting();
-  const isSemanticVisible = isSemanticSearchAvailable && isSemanticSearchAllowed;
+  } = useAiSettings();
+  const isSemanticVisible = isSemanticSearchAvailable && isAiProcessingEnabled;
   const isSemantic = isSemanticVisible && isSemanticSearchEnabled;
   const { listItems, isLoading, isError, refetch, moreLoading, handleEndReached } = useNotesList({
     search,

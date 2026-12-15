@@ -7,26 +7,35 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import Box from 'components/core/Box';
 
 import { PROGRESS_BAR_HEIGHT, SLIDE_DURATION } from '../AiPermission.constants';
 import { TAiPermissionProgressBarProps } from '../AiPermission.types';
 
-function AiPermissionProgressBar({ state, isLast }: TAiPermissionProgressBarProps) {
+function AiPermissionProgressBar({ isFilled, isActive, onFinish }: TAiPermissionProgressBarProps) {
   const isReducedMotion = useReducedMotion();
   const progress = useSharedValue(0);
   const animatedStyle = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
 
   useEffect(() => {
-    if (state !== 'active' || isLast || isReducedMotion) {
-      progress.value = state === 'pending' ? 0 : 1;
+    if (isFilled || !isActive || isReducedMotion) {
+      progress.value = isFilled || isActive ? 1 : 0;
       return;
     }
 
     progress.value = 0;
-    progress.value = withTiming(1, { duration: SLIDE_DURATION, easing: Easing.linear });
-  }, [state, isLast, isReducedMotion]);
+    progress.value = withTiming(
+      1,
+      { duration: SLIDE_DURATION, easing: Easing.linear },
+      (finished) => {
+        if (finished) {
+          scheduleOnRN(onFinish);
+        }
+      }
+    );
+  }, [isFilled, isActive, isReducedMotion]);
 
   return (
     <Box

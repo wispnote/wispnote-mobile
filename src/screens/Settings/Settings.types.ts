@@ -33,6 +33,15 @@ export type TSettingsThemeProps = {
   onSelect: (theme: Theme) => void;
 };
 
+export type TSettingsAiProps = {
+  isAiProcessingEnabled: boolean;
+  isSemanticSearchAvailable: boolean;
+  isSemanticSearchEnabled: boolean;
+  isUpdating: boolean;
+  onAiProcessingChange: (isEnabled: boolean) => void;
+  onSemanticSearchChange: (isEnabled: boolean) => void;
+};
+
 export type TSettingsSwitchRowProps = {
   titleId: TI18nId;
   descriptionId: TI18nId;

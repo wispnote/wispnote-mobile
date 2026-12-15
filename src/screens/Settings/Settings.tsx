@@ -9,6 +9,7 @@ import ScrollView from 'components/ScrollView';
 
 import { useMember } from 'api/auth';
 import { useThemeContext } from 'context/ThemeProvider';
+import useAiSettings from 'hooks/useAiSettings';
 import useSignOut from 'hooks/useSignOut';
 import { TNavigationProps } from 'screens/AppNavigation.types';
 import spacing from 'theme/spacing';
@@ -23,6 +24,15 @@ function Settings({ navigation }: TNavigationProps<'Settings'>) {
   const { data: member } = useMember();
   const { themeState, themeDispatch } = useThemeContext();
   const { signOut } = useSignOut();
+  const {
+    isAvailable: isAiSettingsAvailable,
+    isAiProcessingEnabled,
+    isSemanticSearchAvailable,
+    isSemanticSearchEnabled,
+    isUpdating,
+    handleAiProcessingChange,
+    handleSemanticSearchChange,
+  } = useAiSettings();
 
   function handleDeleteAccountPress() {
     navigation.navigate('DeleteAccount');
@@ -39,7 +49,16 @@ function Settings({ navigation }: TNavigationProps<'Settings'>) {
         selectedTheme={themeState.selectedTheme}
         onSelect={themeDispatch.setSelectedTheme}
       />
-      <SettingsAi />
+      {isAiSettingsAvailable && (
+        <SettingsAi
+          isAiProcessingEnabled={isAiProcessingEnabled}
+          isSemanticSearchAvailable={isSemanticSearchAvailable}
+          isSemanticSearchEnabled={isSemanticSearchEnabled}
+          isUpdating={isUpdating}
+          onAiProcessingChange={handleAiProcessingChange}
+          onSemanticSearchChange={handleSemanticSearchChange}
+        />
+      )}
       <SettingsLegal />
       <Box gap="l">
         <CardButton labelId="button.signOut" onPress={signOut} testID="signOutButton" />
