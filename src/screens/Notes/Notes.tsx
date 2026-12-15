@@ -29,11 +29,13 @@ function Notes({ navigation }: TNavigationProps<'Notes'>) {
   const { search, setSearchText, clearSearch } = useNotesSearch();
   const {
     isSemanticSearchAvailable,
+    isSemanticSearchAllowed,
     isSemanticSearchEnabled,
     isUpdating,
     handleSemanticSearchChange,
   } = useSemanticSearchSetting();
-  const isSemantic = isSemanticSearchAvailable && isSemanticSearchEnabled;
+  const isSemanticVisible = isSemanticSearchAvailable && isSemanticSearchAllowed;
+  const isSemantic = isSemanticVisible && isSemanticSearchEnabled;
   const { listItems, isLoading, isError, refetch, moreLoading, handleEndReached } = useNotesList({
     search,
     isSemantic,
@@ -110,7 +112,7 @@ function Notes({ navigation }: TNavigationProps<'Notes'>) {
         bottomOffset={IS_IOS ? tabBarHeight : 0}
         keyboardOffset={tabBarHeight}
         leftButton={
-          isSemanticSearchAvailable
+          isSemanticVisible
             ? {
                 icon: SparklesIcon,
                 onPress: handleSemanticSearchToggle,
