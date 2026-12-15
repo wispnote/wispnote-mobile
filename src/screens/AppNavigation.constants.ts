@@ -11,4 +11,5 @@ export const SCREEN_GRADIENTS: Partial<
   Groups: { variant: 'home', size: 'half' },
   Chat: { variant: 'home', size: 'half' },
   Settings: { variant: 'profile' },
+  AiPermission: { variant: 'home', size: 'half' },
 };

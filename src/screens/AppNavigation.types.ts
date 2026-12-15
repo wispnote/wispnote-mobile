@@ -1,5 +1,6 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import { TAiPermissionScreensParams } from './AiPermission/AiPermissionNavigation.types';
 import { TAuthScreensParams } from './Auth/AuthNavigation.types';
 import { TChatScreensParams } from './Chat/ChatNavigation.types';
 import { TGroupsScreensParams } from './Groups/GroupsNavigation.types';
@@ -14,6 +15,7 @@ export type TRootStackParams = THomeScreensParams &
   TGroupsScreensParams &
   TChatScreensParams &
   TSettingsScreensParams &
+  TAiPermissionScreensParams &
   TAuthScreensParams;
 
 export type TNavigationProps<T extends keyof TRootStackParams> = NativeStackScreenProps<

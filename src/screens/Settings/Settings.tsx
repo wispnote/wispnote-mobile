@@ -9,26 +9,20 @@ import ScrollView from 'components/ScrollView';
 
 import { useMember } from 'api/auth';
 import { useThemeContext } from 'context/ThemeProvider';
-import useSemanticSearchSetting from 'hooks/useSemanticSearchSetting';
 import useSignOut from 'hooks/useSignOut';
 import { TNavigationProps } from 'screens/AppNavigation.types';
 import spacing from 'theme/spacing';
 
 import SettingsAccount from './views/SettingsAccount';
+import SettingsAi from './views/SettingsAi';
+import SettingsLegal from './views/SettingsLegal';
 import SettingsPalettes from './views/SettingsPalettes';
-import SettingsSearch from './views/SettingsSearch';
 import SettingsTheme from './views/SettingsTheme';
 
 function Settings({ navigation }: TNavigationProps<'Settings'>) {
   const { data: member } = useMember();
   const { themeState, themeDispatch } = useThemeContext();
   const { signOut } = useSignOut();
-  const {
-    isSemanticSearchAvailable,
-    isSemanticSearchEnabled,
-    isUpdating,
-    handleSemanticSearchChange,
-  } = useSemanticSearchSetting();
 
   function handleDeleteAccountPress() {
     navigation.navigate('DeleteAccount');
@@ -45,13 +39,8 @@ function Settings({ navigation }: TNavigationProps<'Settings'>) {
         selectedTheme={themeState.selectedTheme}
         onSelect={themeDispatch.setSelectedTheme}
       />
-      {isSemanticSearchAvailable && (
-        <SettingsSearch
-          isEnabled={isSemanticSearchEnabled}
-          isDisabled={isUpdating}
-          onChange={handleSemanticSearchChange}
-        />
-      )}
+      <SettingsAi />
+      <SettingsLegal />
       <Box gap="l">
         <CardButton labelId="button.signOut" onPress={signOut} testID="signOutButton" />
         <TextLink

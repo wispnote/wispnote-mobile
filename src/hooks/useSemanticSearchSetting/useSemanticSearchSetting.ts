@@ -33,6 +33,7 @@ function useSemanticSearchSetting() {
 
   return {
     isSemanticSearchAvailable: !!featureFlags?.semanticSearchAvailable && !!memberSetting,
+    isSemanticSearchAllowed: !!memberSetting?.aiProcessingEnabled,
     isSemanticSearchEnabled: pendingValue ?? !!memberSetting?.semanticSearchEnabled,
     isUpdating: isPending,
     handleSemanticSearchChange,

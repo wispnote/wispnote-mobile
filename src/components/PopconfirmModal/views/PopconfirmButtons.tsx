@@ -26,7 +26,7 @@ function PopconfirmButtons({
   }
 
   return (
-    <Box gap="sm" mt="l">
+    <Box gap="m" mt="l">
       {showCancel && (
         <Button
           labelId={cancelButtonId}

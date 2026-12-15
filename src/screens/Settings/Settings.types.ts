@@ -33,8 +33,21 @@ export type TSettingsThemeProps = {
   onSelect: (theme: Theme) => void;
 };
 
-export type TSettingsSearchProps = {
-  isEnabled: boolean;
-  isDisabled: boolean;
-  onChange: (isEnabled: boolean) => void;
+export type TSettingsSwitchRowProps = {
+  titleId: TI18nId;
+  descriptionId: TI18nId;
+  value: boolean;
+  disabled: boolean;
+  hasDivider?: boolean;
+  onChange: (value: boolean) => void;
+  testID?: string;
+};
+
+export type TSettingsLink = {
+  labelId: TI18nId;
+  url: string;
+};
+
+export type TSettingsLinkRowProps = TSettingsLink & {
+  hasDivider: boolean;
 };

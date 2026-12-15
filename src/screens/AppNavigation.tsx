@@ -12,11 +12,13 @@ import { useTranslation } from 'react-i18next';
 import BottomTabBarNavigator from 'components/BottomTabBarNavigator';
 import { NavigationScreenGradientLayout } from 'components/Navigation';
 
+import { useMemberSetting } from 'api/memberSettings';
 import { useAuthContext } from 'context/AuthProvider';
 import { useThemeContext } from 'context/ThemeProvider';
 import Theme, { getHeaderBlurStyleByTheme } from 'enums/Theme';
 import useHeaderButtons from 'hooks/useHeaderButtons';
 import useSharedContentListener from 'hooks/useSharedContentListener';
+import AiPermission from 'screens/AiPermission';
 import Register from 'screens/Auth/Register';
 import SignIn from 'screens/Auth/SignIn';
 import VerifyEmail from 'screens/Auth/VerifyEmail';
@@ -47,6 +49,10 @@ function AppNavigation() {
   const { authState } = useAuthContext();
   const { themeState } = useThemeContext();
   const { renderLeftButtons } = useHeaderButtons();
+  const { data: memberSetting } = useMemberSetting({
+    queryParams: { enabled: authState.isSignedIn },
+  });
+  const isAiPermissionPending = !!memberSetting && memberSetting.aiProcessingEnabled === undefined;
   const navigationTheme = themeState.activeTheme === Theme.DARK ? DarkTheme : DefaultTheme;
 
   useSharedContentListener();
@@ -65,6 +71,20 @@ function AppNavigation() {
         <RootStack.Screen name="VerifyEmail" component={VerifyEmail} />
       </RootStack.Group>
     );
+  }
+
+  function renderAiPermissionScreen() {
+    return (
+      <RootStack.Screen
+        name="AiPermission"
+        component={AiPermission}
+        options={{ headerShown: false }}
+      />
+    );
+  }
+
+  function renderSignedInScreens() {
+    return isAiPermissionPending ? renderAiPermissionScreen() : renderAppScreens();
   }
 
   function renderAppScreens() {
@@ -148,7 +168,7 @@ function AppNavigation() {
           headerBlurEffect: getHeaderBlurStyleByTheme(themeState.activeTheme),
         }}
         screenLayout={NavigationScreenGradientLayout}>
-        {authState.isSignedIn ? renderAppScreens() : renderAuthScreens()}
+        {authState.isSignedIn ? renderSignedInScreens() : renderAuthScreens()}
       </RootStack.Navigator>
     </NavigationContainer>
   );
