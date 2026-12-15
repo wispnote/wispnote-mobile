@@ -1,7 +1,7 @@
 import React, { ReactElement } from 'react';
 
 import FormErrorLabel from 'components/core/FormErrorLabel';
-import { FieldTextInput } from 'components/Fields';
+import { FieldTextAreaInput, FieldTextInput } from 'components/Fields';
 import BaseForm from 'components/Forms/BaseForm';
 import { useAutoFocus, useForm } from 'components/Forms/Forms.hooks';
 
@@ -26,6 +26,10 @@ function NoteGroupForm({ onSubmit, loading, errorMessageId }: TNoteGroupFormProp
 
   useAutoFocus({ name: 'title', setFocus });
 
+  function handleTitleSubmitEditing() {
+    setFocus('description');
+  }
+
   return (
     <BaseForm
       onSubmit={handleSubmit(onSubmit)}
@@ -38,9 +42,12 @@ function NoteGroupForm({ onSubmit, loading, errorMessageId }: TNoteGroupFormProp
         labelId="label.name"
         placeholderId="placeholder.noteGroupTitle"
         maxLength={NOTE_GROUP_TITLE_MAX_LENGTH}
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={handleTitleSubmitEditing}
         testID="noteGroupTitleInput"
       />
-      <FieldTextInput
+      <FieldTextAreaInput
         name="description"
         control={control}
         errors={errors}

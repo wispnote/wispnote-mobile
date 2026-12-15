@@ -65,6 +65,11 @@ A field wraps one core input in a `Controller`, reads its error with
 `getOr(undefined, name, errors)?.message`, and renders `FormErrorLabel` with that id. It takes
 `marginBottom` (default `m`) so forms do not space fields by hand.
 
+| Field | Core input | For |
+| --- | --- | --- |
+| `FieldTextInput` | `core/TextInput` | One line of text |
+| `FieldTextAreaInput` | `core/TextAreaInput` | Several lines. Grows from three lines to eight, then scrolls inside; shows a `12 / 500` counter when `maxLength` is set. Return inserts a line |
+
 ## Checklist
 
 - [ ] `useForm` from `components/Forms`, with the type generic

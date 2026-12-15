@@ -7,12 +7,18 @@ import NoteGroupAutomationChip from 'components/NoteGroupAutomationChip';
 import NoteGroupCardBase from 'components/NoteGroupCardBase';
 
 import {
+  NOTE_GROUP_CARD_DESCRIPTION_LINES,
   NOTE_GROUP_CARD_DESCRIPTION_OPACITY,
   NOTE_GROUP_CARD_MIN_HEIGHT,
 } from './NoteGroupCard.constants';
 import { TNoteGroupCardProps } from './NoteGroupCard.types';
 
-function NoteGroupCard({ noteGroup, hasOpenAutomation = false, onPress }: TNoteGroupCardProps) {
+function NoteGroupCard({
+  noteGroup,
+  hasOpenAutomation = false,
+  descriptionNumberOfLines = NOTE_GROUP_CARD_DESCRIPTION_LINES,
+  onPress,
+}: TNoteGroupCardProps) {
   const { t } = useTranslation();
 
   return (
@@ -27,7 +33,10 @@ function NoteGroupCard({ noteGroup, hasOpenAutomation = false, onPress }: TNoteG
         </Text>
         {!!noteGroup.description && (
           <Box opacity={NOTE_GROUP_CARD_DESCRIPTION_OPACITY}>
-            <Text variant="textBodySub" color="textOnColor" numberOfLines={2}>
+            <Text
+              variant="textBodySub"
+              color="textOnColor"
+              numberOfLines={descriptionNumberOfLines}>
               {noteGroup.description}
             </Text>
           </Box>
