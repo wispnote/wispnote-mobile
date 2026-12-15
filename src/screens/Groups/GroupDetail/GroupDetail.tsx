@@ -9,6 +9,7 @@ import NoteListCard from 'components/NoteListCard';
 import ScrollView from 'components/ScrollView';
 
 import { TNote } from 'api/notes/notes.types';
+import { NOTE_GROUP_CARD_DESCRIPTION_LINES_ALL } from 'components/NoteGroupCard/NoteGroupCard.constants';
 import { TNavigationProps } from 'screens/AppNavigation.types';
 import spacing from 'theme/spacing';
 
@@ -49,7 +50,11 @@ function GroupDetail({ navigation, route: { params } }: TNavigationProps<'GroupD
 
   return (
     <ScrollView contentStyle={styles.content}>
-      <NoteGroupCard noteGroup={noteGroup} hasOpenAutomation={hasOpenAutomation} />
+      <NoteGroupCard
+        noteGroup={noteGroup}
+        hasOpenAutomation={hasOpenAutomation}
+        descriptionNumberOfLines={NOTE_GROUP_CARD_DESCRIPTION_LINES_ALL}
+      />
       {!isAutomationLoading && (
         <GroupDetailAutomation
           rule={rule}
