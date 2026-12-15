@@ -1,0 +1,2 @@
+export const CARD_BUTTON_MIN_HEIGHT = 52;
+export const CARD_BUTTON_PRESSED_OPACITY = 0.7;

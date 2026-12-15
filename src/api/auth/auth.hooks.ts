@@ -2,6 +2,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 
 import {
   TCommonResponse,
+  TMutationHook,
   TMutationHookParams,
   TQueryHookParams,
   TRequestError,
@@ -11,6 +12,7 @@ import authKeys from './auth.queries';
 import {
   requestAppleLogin,
   requestConfirmEmail,
+  requestDeleteAccount,
   requestGoogleLogin,
   requestLogin,
   requestMember,
@@ -133,4 +135,14 @@ export function useMember({ queryParams }: TQueryHookParams = {}) {
     isLoading,
     isError,
   };
+}
+
+export function useDeleteAccount({ onSuccess, onError }: TMutationHook<unknown, TRequestError>) {
+  const { mutate: deleteAccount, isPending } = useMutation({
+    mutationFn: requestDeleteAccount,
+    onSuccess: () => onSuccess?.(),
+    onError,
+  });
+
+  return { deleteAccount, isPending };
 }
