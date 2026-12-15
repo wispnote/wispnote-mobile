@@ -31,6 +31,8 @@ function SignInBottomContent() {
         <TextLink
           labelId="button.createAccount"
           onPress={() => navigation.navigate('Register')}
+          bottomOutline
+          autoHeight={false}
           testID="signInRegisterLink"
         />
       </Box>

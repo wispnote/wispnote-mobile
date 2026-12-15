@@ -80,3 +80,7 @@ export async function requestMember(): Promise<TCommonResponse<TMember>> {
   const response = await Api.get<TCommonResponse<TMember>>(API_ENDPOINT.MEMBERS_ME);
   return response.data;
 }
+
+export async function requestDeleteAccount(): Promise<void> {
+  await Api.delete<void>(API_ENDPOINT.MEMBERS_ME);
+}

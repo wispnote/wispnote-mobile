@@ -31,6 +31,8 @@ function RegisterBottomContent() {
         <TextLink
           labelId="button.signIn"
           onPress={() => navigation.goBack()}
+          bottomOutline
+          autoHeight={false}
           testID="registerSignInLink"
         />
       </Box>

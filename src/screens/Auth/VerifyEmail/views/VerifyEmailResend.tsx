@@ -23,6 +23,8 @@ function VerifyEmailResend({
             onPress={onPress}
             loading={loading}
             disabled={disabled}
+            bottomOutline
+            autoHeight={false}
             testID="verifyEmailResendLink"
           />
         </Box>

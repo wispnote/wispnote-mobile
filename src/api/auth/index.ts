@@ -6,4 +6,5 @@ export {
   useConfirmEmail,
   useResendVerification,
   useMember,
+  useDeleteAccount,
 } from './auth.hooks';

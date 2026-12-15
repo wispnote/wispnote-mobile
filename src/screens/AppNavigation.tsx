@@ -26,6 +26,7 @@ import GroupCreate from 'screens/Groups/GroupCreate';
 import GroupDetail from 'screens/Groups/GroupDetail';
 import NoteDetail from 'screens/Notes/NoteDetail';
 import Settings from 'screens/Settings';
+import DeleteAccount from 'screens/Settings/DeleteAccount';
 import SourceDetail from 'screens/Sources/SourceDetail';
 import {
   DEFAULT_STACK_NAVIGATION_OPTIONS,
@@ -113,6 +114,11 @@ function AppNavigation() {
           name="Settings"
           component={Settings}
           options={{ title: t('screens.settings.title') }}
+        />
+        <RootStack.Screen
+          name="DeleteAccount"
+          component={DeleteAccount}
+          options={{ title: t('screens.deleteAccount.title') }}
         />
       </RootStack.Group>
     );

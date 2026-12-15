@@ -177,5 +177,22 @@
   "screens.verifyEmail.expiredHint": "Codes last {{count}} minute. Send a new one to continue.",
   "screens.verifyEmail.expiredHint_other": "Codes last {{count}} minutes. Send a new one to continue.",
   "screens.verifyEmail.resentFromSignIn": "This account isn’t verified yet, so we just sent a new code.",
-  "errors.appleSignIn.failed": "Sign in with Apple could not be completed. Please try again."
+  "errors.appleSignIn.failed": "Sign in with Apple could not be completed. Please try again.",
+  "button.deleteAccount": "Delete account",
+  "button.deleteAccountForever": "Delete for good",
+  "button.keepAccount": "Keep my account",
+  "screens.deleteAccount.title": "Delete account",
+  "screens.deleteAccount.heading": "Delete your account?",
+  "screens.deleteAccount.description": "This closes {{email}} for good. Before you go on, here is what it means.",
+  "screens.deleteAccount.consequence.notes": "Every note, highlight and source you saved can no longer be reached.",
+  "screens.deleteAccount.consequence.groups": "Your groups and their automations stop working.",
+  "screens.deleteAccount.consequence.devices": "You are signed out on this phone and on your computer.",
+  "screens.deleteAccount.consequence.noUndo": "It cannot be undone. Signing up again starts from an empty account.",
+  "label.deleteAccountConfirmation": "Type DELETE to confirm",
+  "placeholder.deleteAccountConfirmation": "DELETE",
+  "validation.deleteAccountConfirmation.required": "Type DELETE to confirm.",
+  "validation.deleteAccountConfirmation.mismatch": "That is not it. Type DELETE to confirm.",
+  "screens.deleteAccount.confirm.title": "Last step. Delete this account?",
+  "screens.deleteAccount.confirm.description": "Your notes are gone with it, and there is no way back.",
+  "screens.deleteAccount.deleted": "Your account was deleted"
 }
