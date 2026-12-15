@@ -20,21 +20,19 @@ export type TAiPermissionNote = {
   color: TThemeColorKey;
 };
 
-export type TAiPermissionProgressState = 'done' | 'active' | 'pending';
-
 export type TAiPermissionProgressProps = {
   activeIndex: number;
+  onFinish: () => void;
 };
 
 export type TAiPermissionProgressBarProps = {
-  state: TAiPermissionProgressState;
-  isLast: boolean;
+  isFilled: boolean;
+  isActive: boolean;
+  onFinish: () => void;
 };
 
 export type TAiPermissionSlideProps = {
   slide: TAiPermissionSlide;
-  isActive: boolean;
-  width: number;
   onPress: (event: GestureResponderEvent) => void;
 };
 
@@ -50,5 +48,10 @@ export type TAiPermissionNoteRowProps = {
 
 export type TAiPermissionActionsProps = {
   isLastSlide: boolean;
+  isUpdating: boolean;
+  isAllowing: boolean;
+  isDeclining: boolean;
   onNext: () => void;
+  onAllow: () => void;
+  onNotNow: () => void;
 };

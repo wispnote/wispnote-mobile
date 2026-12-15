@@ -49,8 +49,8 @@ const styles = StyleSheet.create({
   `textBodySub`, `textBodySmallBold`, `textBodySmall`, `caption`.
 - Colours: the keys of `TThemeColorKey` in `src/theme/theme.types.ts`. There are three palettes
   (Graphite, Linen, Ink & Alabaster), each light and dark, in `src/theme/palettes/`, mirroring the
-  desktop's palettes. Add a colour by adding the key to the type and to the light **and** dark
-  section of **every** palette file. The user picks palette and theme in Settings; `ThemeProvider`
+  desktop's palettes, except `textLink`, which is blue here. Add a colour by adding the key to the
+  type and to the light **and** dark section of **every** palette file. The user picks palette and theme in Settings; `ThemeProvider`
   keeps the choice on the device.
 - Glass surfaces (header buttons, the header avatar) are `GlassView` from `components/core/GlassView`:
   native liquid glass on iOS 26, a translucent `glassFallbackFill` view elsewhere. It takes `Box`

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linking, Pressable } from 'react-native';
+import { Linking, Pressable, StyleSheet } from 'react-native';
 
 import Box from 'components/core/Box';
 import Text from 'components/core/Text';
@@ -12,7 +12,7 @@ import { TAiPermissionSlideProps } from '../AiPermission.types';
 import AiPermissionAsk from './AiPermissionAsk';
 import AiPermissionNotes from './AiPermissionNotes';
 
-function AiPermissionSlide({ slide, isActive, width, onPress }: TAiPermissionSlideProps) {
+function AiPermissionSlide({ slide, onPress }: TAiPermissionSlideProps) {
   const isAsk = slide.visual === 'ask';
 
   function handlePrivacyPress() {
@@ -20,11 +20,14 @@ function AiPermissionSlide({ slide, isActive, width, onPress }: TAiPermissionSli
   }
 
   return (
-    <Pressable accessible={false} onPress={onPress}>
-      <Box flex={1} width={width} px="l" pb="l">
+    <Pressable accessible={false} style={styles.slide} onPress={onPress}>
+      <Box flex={1} px="l" pb="l">
         <Box flex={1} alignItems="center" justifyContent="center">
-          {isActive && isAsk && <AiPermissionAsk />}
-          {isActive && !isAsk && <AiPermissionNotes hasGroups={slide.visual === 'groups'} />}
+          {isAsk ? (
+            <AiPermissionAsk />
+          ) : (
+            <AiPermissionNotes hasGroups={slide.visual === 'groups'} />
+          )}
         </Box>
         <Text textId={slide.titleId} variant="titleSection" textAlign="center" mb="s" />
         <Text
@@ -49,3 +52,9 @@ function AiPermissionSlide({ slide, isActive, width, onPress }: TAiPermissionSli
 }
 
 export default AiPermissionSlide;
+
+const styles = StyleSheet.create({
+  slide: {
+    flex: 1,
+  },
+});

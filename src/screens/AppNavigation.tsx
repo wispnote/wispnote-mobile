@@ -10,9 +10,9 @@ import { useTheme } from '@shopify/restyle';
 import { useTranslation } from 'react-i18next';
 
 import BottomTabBarNavigator from 'components/BottomTabBarNavigator';
+import ListLoadingContent from 'components/ListLoadingContent';
 import { NavigationScreenGradientLayout } from 'components/Navigation';
 
-import { useMemberSetting } from 'api/memberSettings';
 import { useAuthContext } from 'context/AuthProvider';
 import { useThemeContext } from 'context/ThemeProvider';
 import Theme, { getHeaderBlurStyleByTheme } from 'enums/Theme';
@@ -37,6 +37,7 @@ import {
 } from 'theme/navigation';
 import { TTheme } from 'theme/theme.types';
 
+import { useAiPermissionGate } from './AppNavigation.hooks';
 import { TRootStackParams } from './AppNavigation.types';
 
 export const navigationRef = createNavigationContainerRef<TRootStackParams>();
@@ -49,10 +50,7 @@ function AppNavigation() {
   const { authState } = useAuthContext();
   const { themeState } = useThemeContext();
   const { renderLeftButtons } = useHeaderButtons();
-  const { data: memberSetting } = useMemberSetting({
-    queryParams: { enabled: authState.isSignedIn },
-  });
-  const isAiPermissionPending = !!memberSetting && memberSetting.aiProcessingEnabled === undefined;
+  const { isAiPermissionLoading, isAiPermissionPending } = useAiPermissionGate();
   const navigationTheme = themeState.activeTheme === Theme.DARK ? DarkTheme : DefaultTheme;
 
   useSharedContentListener();
@@ -73,18 +71,18 @@ function AppNavigation() {
     );
   }
 
-  function renderAiPermissionScreen() {
-    return (
-      <RootStack.Screen
-        name="AiPermission"
-        component={AiPermission}
-        options={{ headerShown: false }}
-      />
-    );
-  }
-
   function renderSignedInScreens() {
-    return isAiPermissionPending ? renderAiPermissionScreen() : renderAppScreens();
+    if (isAiPermissionLoading || isAiPermissionPending) {
+      return (
+        <RootStack.Screen
+          name="AiPermission"
+          component={isAiPermissionLoading ? ListLoadingContent : AiPermission}
+          options={{ headerShown: false }}
+        />
+      );
+    }
+
+    return renderAppScreens();
   }
 
   function renderAppScreens() {

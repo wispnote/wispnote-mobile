@@ -3,7 +3,6 @@ import { File06Icon, Globe01Icon, Link03Icon } from 'components/Icons';
 import { TAiPermissionNote, TAiPermissionSlide } from './AiPermission.types';
 
 export const SLIDE_DURATION = 4000;
-export const SLIDE_TRANSITION_DURATION = 400;
 export const BACK_TAP_AREA_RATIO = 1 / 3;
 export const NOTE_ENTER_DELAY = 250;
 export const PROGRESS_BAR_HEIGHT = 3;

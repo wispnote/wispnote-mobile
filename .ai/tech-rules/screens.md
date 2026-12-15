@@ -149,6 +149,9 @@ not give a listed screen an opaque root. A new colour is a new variant in
 - `AppNavigation` renders the auth group (`SignIn`, `Register`, `VerifyEmail`) or the app group
   depending on `authState.isSignedIn`. A screen never navigates across that boundary; it calls
   `authDispatch.signIn()` or `signOut()` and the navigator swaps.
+- Between the two, a member who has never answered the AI permission gets only `AiPermission`
+  (`useAiPermissionGate` in `AppNavigation.hooks.ts`). The answer is on the account; the device keeps
+  a copy so members who answered do not wait for the request at start.
 
 ## Checklist
 
