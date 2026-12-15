@@ -1,12 +1,14 @@
 {
   "name": "wispnote-mobile",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "main": "index.ts",
   "scripts": {
     "start": "expo start --dev-client",
     "ios": "ENVFILE=.env.development expo run:ios",
     "android": "ENVFILE=.env.development expo run:android",
+    "ios:archive": "./scripts/ios-archive.sh",
+    "ios:upload": "./scripts/ios-upload.sh",
     "lint": "tsc --noEmit && eslint . --max-warnings=0",
     "pretty": "prettier --write \"./src/**/*.{ts,tsx}\"",
     "doctor": "expo-doctor",

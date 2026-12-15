@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1E14EC9B14E03A616D8CBD32 /* WispNoteShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CDDD56672742E7C767A9BD2A /* WispNoteShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
 		520E16376A35DB4BE17D5111 /* libPods-WispNote.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3371EF1F3EAFDFA159137722 /* libPods-WispNote.a */; };
 		8FE84FD2538C2F661E22A0E0 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BE893BAC33A03D45519865 /* ExpoModulesProvider.swift */; };
@@ -15,7 +16,32 @@
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748432D0307B40044C1D9 /* SceneDelegate.swift */; };
+		F2BE9D9FCA5BBEA06014B27F /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 636C6FE5A830AED80335AD9E /* ShareViewController.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1ABB33BD943B231D4FC68A54 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BFBCD304F06FEF4493CC79EF;
+			remoteInfo = WispNoteShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		441B40113E286C2741D4BF55 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1E14EC9B14E03A616D8CBD32 /* WispNoteShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		13B07F961A680F5B00A75B9A /* WispNote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WispNote.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -23,15 +49,19 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = WispNote/Info.plist; sourceTree = "<group>"; };
 		3371EF1F3EAFDFA159137722 /* libPods-WispNote.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-WispNote.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3FD9E2957424E454611E2A89 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = WispNote/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		636C6FE5A830AED80335AD9E /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		64D4A65573713726BF662CA3 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = WispNote/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		BC279754D5005A4E4058C44E /* Pods-WispNote.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WispNote.debug.xcconfig"; path = "Target Support Files/Pods-WispNote/Pods-WispNote.debug.xcconfig"; sourceTree = "<group>"; };
+		CDDD56672742E7C767A9BD2A /* WispNoteShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WispNoteShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF3391EA91397680D1010688 /* Pods-WispNote.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WispNote.release.xcconfig"; path = "Target Support Files/Pods-WispNote/Pods-WispNote.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = WispNote/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748432D0307B40044C1D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = WispNote/SceneDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* WispNote-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "WispNote-Bridging-Header.h"; path = "WispNote/WispNote-Bridging-Header.h"; sourceTree = "<group>"; };
 		F1BE893BAC33A03D45519865 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-WispNote/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		F37AEAC907A02552E573FA6E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -40,6 +70,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				520E16376A35DB4BE17D5111 /* libPods-WispNote.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BBE989AD6A577076120732D9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -66,6 +103,7 @@
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				3371EF1F3EAFDFA159137722 /* libPods-WispNote.a */,
+				DDDE4EC428B67DC366CB1120 /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -103,6 +141,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				58F4454671C3DFE492160B50 /* Pods */,
 				4BF71AEB36BDC20E8138FF87 /* ExpoModulesProviders */,
+				9E5B2CE5DBF3079D16AABF73 /* WispNoteShare */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -113,6 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* WispNote.app */,
+				CDDD56672742E7C767A9BD2A /* WispNoteShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -125,6 +165,16 @@
 			name = WispNote;
 			sourceTree = "<group>";
 		};
+		9E5B2CE5DBF3079D16AABF73 /* WispNoteShare */ = {
+			isa = PBXGroup;
+			children = (
+				636C6FE5A830AED80335AD9E /* ShareViewController.swift */,
+				64D4A65573713726BF662CA3 /* Info.plist */,
+			);
+			name = WispNoteShare;
+			path = WispNoteShare;
+			sourceTree = "<group>";
+		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
 			isa = PBXGroup;
 			children = (
@@ -132,6 +182,14 @@
 			);
 			name = Supporting;
 			path = WispNote/Supporting;
+			sourceTree = "<group>";
+		};
+		DDDE4EC428B67DC366CB1120 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				F37AEAC907A02552E573FA6E /* Foundation.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -146,6 +204,7 @@
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
+				441B40113E286C2741D4BF55 /* Embed Foundation Extensions */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
 				E433AD32EF3B446CB531AA23 /* [Expo Dev Launcher] Strip Local Network Keys for Release */,
@@ -154,11 +213,29 @@
 			buildRules = (
 			);
 			dependencies = (
+				75BE66660723628ABF6AFBB2 /* PBXTargetDependency */,
 			);
 			name = WispNote;
 			productName = WispNote;
 			productReference = 13B07F961A680F5B00A75B9A /* WispNote.app */;
 			productType = "com.apple.product-type.application";
+		};
+		BFBCD304F06FEF4493CC79EF /* WispNoteShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A644F9D9880A4B6EA6709D2 /* Build configuration list for PBXNativeTarget "WispNoteShare" */;
+			buildPhases = (
+				3FABEBFF46A044FCC39E5E1F /* Sources */,
+				BBE989AD6A577076120732D9 /* Frameworks */,
+				F9A29993197FEE04BD45499F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WispNoteShare;
+			productName = WispNoteShare;
+			productReference = CDDD56672742E7C767A9BD2A /* WispNoteShare.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -187,6 +264,7 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* WispNote */,
+				BFBCD304F06FEF4493CC79EF /* WispNoteShare */,
 			);
 		};
 /* End PBXProject section */
@@ -200,6 +278,13 @@
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
 				904203661143331AA749BBE0 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9A29993197FEE04BD45499F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -378,7 +463,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3FABEBFF46A044FCC39E5E1F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2BE9D9FCA5BBEA06014B27F /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		75BE66660723628ABF6AFBB2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WispNoteShare;
+			target = BFBCD304F06FEF4493CC79EF /* WispNoteShare */;
+			targetProxy = 1ABB33BD943B231D4FC68A54 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
@@ -388,7 +490,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = WispNote/WispNote.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = M88W5ZZ79M;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = WispNote/Info.plist;
@@ -398,7 +500,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.4;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -422,7 +524,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = WispNote/WispNote.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = M88W5ZZ79M;
 				INFOPLIST_FILE = WispNote/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
@@ -431,7 +533,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.4;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -581,6 +683,58 @@
 			};
 			name = Release;
 		};
+		932F20F4E50763E91C157B06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = M88W5ZZ79M;
+				INFOPLIST_FILE = WispNoteShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wispnote.mobile.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		ACC3DCC5DB9EDCDD46A734BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = M88W5ZZ79M;
+				INFOPLIST_FILE = WispNoteShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wispnote.mobile.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -589,6 +743,15 @@
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
 				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A644F9D9880A4B6EA6709D2 /* Build configuration list for PBXNativeTarget "WispNoteShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				932F20F4E50763E91C157B06 /* Release */,
+				ACC3DCC5DB9EDCDD46A734BB /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
